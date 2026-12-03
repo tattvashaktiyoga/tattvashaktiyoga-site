@@ -3,6 +3,7 @@
 // USD rule: about 1.5 x INR at ~Rs 88/$; Rs 1,100 items stay at $15.
 
 export const promise = [
+  { t: "Focus on the Pancha Tattvas", d: "Every class works with the five elements, earth, water, fire, air and space, in body and mind, so you understand why a practice helps and how to tailor it to your own make-up." },
   { t: "Small batches", d: "No more than 20 people in a class, so the teacher can see everyone." },
   { t: "Personal attention", d: "The teacher watches you and corrects you by name. You are not a small tile on a laptop screen that nobody looks at." },
   { t: "Talk to your teacher", d: "Ask questions before and after class, share how your body feels, and get an answer the same day, in class or on WhatsApp." },
@@ -38,24 +39,24 @@ export const plans = [
 export const founding = { inr: 799, usd: 12, months: 3, window: "15 Jan – 14 Feb 2027", cap: 50 };
 
 export const workshops = [
-  { name: "The Breath", len: "1 hr", inr: null, usd: null, often: "Every 2 months", what: "How breathing works, why it shapes stress, sleep and focus, and Yogic Breathing taught and practised in full.", next: "Leads to the Nadi Shodhana workshop, a Yoga for All trial, and Swara Yoga with the Masters.", href: "/events/" },
+  { name: "The Breath", len: "1 hr", inr: null, usd: null, often: "Every 2 months", what: "How breathing works, why it shapes stress, sleep and focus, and Yogic Breathing taught and practised in full.", next: "Leads to the Nadi Shodhana workshop, a Pancha Tattva Yoga (Basic) trial, and Swara Yoga with the Masters.", href: "/events/" },
   { name: "Nadi Shodhana · The Healing Breath", len: "1 hr", inr: null, usd: null, often: "Every 2 months", what: "The classical alternate-nostril breath: the Nadis, the mudra, the technique, the practice and the cautions.", next: "Leads to the Pranayama and Chanting course.", href: "/nadi-shodhana/" },
-  { name: "Yoga Nidra", len: "45 min", inr: null, usd: null, often: "Monthly", what: "Guided yogic sleep for deep rest and a quieter mind.", next: "Leads to the Yoga Nidra series and the Stress Relief course.", href: "/events/" },
+  { name: "Yoga Nidra", len: "45 min", inr: null, usd: null, often: "Monthly", what: "Guided yogic sleep for deep rest and a quieter mind.", next: "Leads to the Pancha Tattva Yoga Nidra and the Stress Relief course.", href: "/events/" },
   { name: "Women Wellness Awareness", len: "1 hr", inr: null, usd: null, often: "Every 2 months", what: "Awareness of women's health through the stages of life, with gentle practices.", next: "Leads to the Women Wellness course.", href: "/events/" },
   { name: "Pancha Mahabhuta Shakti Kriya", len: "2 × 2 hrs, one weekend", inr: 1100, usd: 15, often: "Monthly", what: "Practices to balance the five elements, earth, water, fire, air and space, in body and mind.", next: "Open to all; leads to Tattva Shakti Vigyaan with the Masters, 1:1 guidance and retreats.", href: "/events/" }
 ];
 
 export const specials = [
   { name: "Moon Meditation", when: "On selected full-moon days", len: "30 min", who: "Members, alumni and newcomers" },
-  { name: "Pancha Tattva Dharana Kriya", when: "Once in 3 months", len: "45 min", who: "Pancha Tattva Yoga students and alumni" }
+  { name: "Pancha Tattva Dharana Kriya", when: "Once in 3 months", len: "45 min", who: "Pancha Tattva Yoga (Intermediate) students and alumni" }
 ];
 
 export const courses = [
   { name: "Pranayama and Chanting", len: "2 months", sched: "Mon · Wed · Fri, 7:00–7:30 AM IST", inr: 2000, usd: 27, alt: "or ₹1,100 / $15 a month", who: "Only for those who have learnt Nadi Shodhana with us" },
-  { name: "Pancha Tattva Yoga", len: "2 months", sched: "Weekends", inr: 2000, usd: 27, alt: "or ₹1,100 / $15 a month", who: "Open: the next step after Yoga for All, leading to Pancha Mahabhuta Shakti Kriya and Tattva Shakti Vigyaan" },
+  { name: "Pancha Tattva Yoga (Intermediate)", len: "2 months", sched: "Weekends", inr: 2000, usd: 27, alt: "or ₹1,100 / $15 a month", who: "Open: the next step after Pancha Tattva Yoga (Basic), leading to Pancha Mahabhuta Shakti Kriya and Tattva Shakti Vigyaan" },
   { name: "Women Wellness", len: "1 month", sched: "Weekends", inr: 1100, usd: 15, alt: "", who: "Women, after the FREE awareness workshop" },
   { name: "Stress Relief", len: "1 month", sched: "Weekends", inr: 1100, usd: 15, alt: "", who: "Open to all" },
-  { name: "Yoga Nidra series", len: "4 sessions of 45 min", sched: "Weekends", inr: 499, usd: 8, alt: "", who: "Open, after the FREE Yoga Nidra" }
+  { name: "Pancha Tattva Yoga Nidra", len: "4 sessions of 45 min", sched: "Weekends", inr: 499, usd: 8, alt: "", who: "Open, after the FREE Yoga Nidra" }
 ];
 
 export const personal = [
@@ -89,4 +90,12 @@ export const webinars = [
   { name: "Women's Health and Hormonal Balance", len: "60 min" },
   { name: "Yoga beyond Exercise: the Ancient Science of Wellbeing", len: "45 min" },
   { name: "International Yoga Day Live", len: "45 min" }
+];
+
+// The offer ladder: what you practise and what you gain at each step (mirrors the doc's diagram).
+export const path = [
+  { step: "Step 1 · FREE", name: "Discover", href: "#start", items: ["Trial class", "The Breath", "Nadi Shodhana", "Yoga Nidra", "Women Wellness talk"], gain: ["Calmer breath, from day one", "A first practice to take home", "A feel for how we teach"] },
+  { step: "Step 2 · Membership", name: "Practise", href: "#classes", items: ["Pancha Tattva Yoga (Basic)", "Mon · Wed · Fri, 45 min", "Two slots: India and US mornings"], gain: ["Strength and flexibility", "Better sleep and a calmer mind", "A steady daily habit"], main: true },
+  { step: "Step 3 · Courses", name: "Deepen", href: "#courses", items: ["Pancha Tattva Yoga (Intermediate)", "Pranayama and Chanting", "Women Wellness · Stress Relief", "Pancha Tattva Yoga Nidra"], gain: ["Practice fitted to your make-up", "Knowing why each practice works", "Lasting change"] },
+  { step: "Step 4 · Deeper", name: "Go deeper", href: "#personal", items: ["Pancha Mahabhuta Shakti Kriya", "1:1 and Yoga therapy", "Retreats", "Learn with the Masters"], gain: ["The five elements in balance", "Personal guidance", "A living lineage"] }
 ];

@@ -6,7 +6,7 @@ export const teachers = [
     id: "aghdas",
     name: "Aghdas Lotfizadeh",
     role: "Yoga teacher & energy healer",
-    teaches: "Yoga for All (US slot, lead) · Energy healing",
+    teaches: "Pancha Tattva Yoga (Basic), US slot, lead · Energy healing",
     photo: "/assets/teachers/aghdas.jpg",
     short: "A lifetime yogi and energy healer who has studied with masters in Iran, India and the United States.",
     bio: [
@@ -27,7 +27,7 @@ export const teachers = [
     id: "alpna",
     name: "Alpna",
     role: "Yoga instructor · Yoga Nidra · Yoga therapy",
-    teaches: "Yoga Nidra (lead) · Yoga for All (India slot) · Personal guidance",
+    teaches: "Yoga Nidra (lead) · Pancha Tattva Yoga (Basic), India slot · Personal guidance",
     photo: null,
     short: "A disciple of Tattva Shakti Vigyaan who reinvented herself as a Yoga Instructor after a rewarding corporate career in IT.",
     bio: [
@@ -46,7 +46,7 @@ export const teachers = [
     id: "ashish",
     name: "Ashish Anant",
     role: "Yoga teacher & Tantra practitioner",
-    teaches: "Yoga for All (India slot, lead) · Nadi Shodhana & The Breath workshops · Pranayama",
+    teaches: "Pancha Tattva Yoga (Basic), India slot, lead · Nadi Shodhana & The Breath workshops · Pranayama",
     photo: "/assets/teachers/ashish.jpg",
     short: "Brings together traditional yogic learning and the realities of contemporary life.",
     bio: [
@@ -61,9 +61,9 @@ export const teachers = [
     id: "preethi",
     name: "Preethi",
     role: "Yoga teacher",
-    teaches: "Yoga for All (US slot)",
+    teaches: "Pancha Tattva Yoga (Basic), US slot",
     photo: null,
-    short: "Teaches the Yoga for All classes in the US-morning slot.",
+    short: "Teaches the Pancha Tattva Yoga (Basic) classes in the US-morning slot.",
     bio: ["Full profile coming soon."],
     credentials: [],
     link: null

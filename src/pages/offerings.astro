@@ -2,14 +2,14 @@
 import Base from '../layouts/Base.astro';
 import { site } from '../data/site.js';
 import { teachers } from '../data/teachers.js';
-import { promise, slots, classShape, calendar, plans, founding, workshops, specials, courses, personal, retreats, corporate, webinars } from '../data/offerings.js';
+import { path, promise, slots, classShape, calendar, plans, founding, workshops, specials, courses, personal, retreats, corporate, webinars } from '../data/offerings.js';
 const inr = (n) => '₹' + Number(n).toLocaleString('en-IN');
 const P = (o) => (o.inr == null ? null : { inr: o.inr, usd: o.usd });
 const photo = (first) => (teachers.find((t) => t.name.startsWith(first)) || {}).photo;
 const mail = site.contact.general;
-const sections = [["start","Start here"],["classes","Classes"],["workshops","Workshops"],["courses","Courses"],["personal","1:1"],["retreats","Retreats"],["masters","Masters"],["corporate","Corporate"]];
+const sections = [["path","Your path"],["start","Start here"],["classes","Classes"],["workshops","Workshops"],["courses","Courses"],["personal","1:1"],["retreats","Retreats"],["masters","Masters"],["corporate","Corporate"]];
 ---
-<Base title="Offerings · Tattva Shakti Yoga" description="Live Yoga for All classes, FREE workshops, courses, 1:1 guidance, retreats and corporate sessions, taught by a family of teachers in the Guru–Shishya Parampara." active="/offerings/">
+<Base title="Offerings · Tattva Shakti Yoga" description="Live Pancha Tattva Yoga (Basic) classes, FREE workshops, courses, 1:1 guidance, retreats and corporate sessions, taught by a family of teachers in the Guru–Shishya Parampara." active="/offerings/">
   <header class="ohero">
     <div class="oin">
       <div class="kicker">Offerings</div>
@@ -31,12 +31,34 @@ const sections = [["start","Start here"],["classes","Classes"],["workshops","Wor
   </nav>
 
   <main class="offer-page">
+    <section id="path" class="oband pathband">
+      <div class="oin">
+        <div class="kicker">Your path</div>
+        <h2>Each step brings a deeper benefit</h2>
+        <p class="lede">From a FREE first class to the Masters: what you practise, and what you gain, at every step.</p>
+        <ol class="ladder">
+          {path.map((p, i) => (
+            <li class={`rung r${i + 1} ${p.main ? 'main' : ''}`}>
+              <a href={p.href}>
+                <span class="rstep">{p.step}</span>
+                <span class="rname">{p.name}</span>
+                <ul class="ritems">{p.items.map((x) => <li>{x}</li>)}</ul>
+                <span class="rgain">You gain</span>
+                <ul class="rgains">{p.gain.map((x) => <li>{x}</li>)}</ul>
+              </a>
+            </li>
+          ))}
+        </ol>
+        <p class="note">Corporate workshops and webinars bring new people in at step 1.</p>
+      </div>
+    </section>
+
     <section id="start" class="oband">
       <div class="oin">
         <h2>Start here, FREE</h2>
         <p class="lede">Two easy ways to begin, before you pay anything.</p>
         <div class="two">
-          <a class="ocard link" href="/sessions/yoga/?src=offerings"><span class="free">FREE</span><h3>Your first Yoga for All class</h3><p>One FREE class per person, in either slot. Book through the website so the teacher knows you are new.</p><span class="go">Book a trial class →</span></a>
+          <a class="ocard link" href="/sessions/yoga/?src=offerings"><span class="free">FREE</span><h3>Your first Pancha Tattva Yoga (Basic) class</h3><p>One FREE class per person, in either slot. Book through the website so the teacher knows you are new.</p><span class="go">Book a trial class →</span></a>
           <a class="ocard link" href="/events/"><span class="free">FREE</span><h3>A FREE workshop</h3><p>The Breath, Nadi Shodhana, Yoga Nidra or Women Wellness Awareness. One workshop most weekends.</p><span class="go">See upcoming dates →</span></a>
         </div>
       </div>
@@ -45,7 +67,7 @@ const sections = [["start","Start here"],["classes","Classes"],["workshops","Wor
     <section id="classes" class="oband alt">
       <div class="oin">
         <div class="kicker">Membership</div>
-        <h2>Yoga for All</h2>
+        <h2>Pancha Tattva Yoga (Basic)</h2>
         <p class="lede">Live classes three times a week, in two slots. Join any class in your slot, or the other slot if you miss one.</p>
         <div class="promise">{promise.map((p) => <div><b>{p.t}</b><span>{p.d}</span></div>)}</div>
 
@@ -244,6 +266,26 @@ const sections = [["start","Start here"],["classes","Classes"],["workshops","Wor
   </script>
 
   <style>
+    .pathband { background: linear-gradient(180deg, #fff 0%, var(--cream) 100%); }
+    .ladder { list-style: none; padding: 0; margin: 8px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; align-items: end; counter-reset: none; }
+    .rung a { display: flex; flex-direction: column; text-decoration: none; color: var(--ink); background: #fff; border: .5px solid var(--line); border-radius: 16px; padding: 18px 16px; position: relative; transition: border-color .15s, transform .15s; }
+    .rung a:hover { border-color: var(--maroon); transform: translateY(-2px); }
+    .rung.r2 a { margin-top: 0; } 
+    .rung.r1 a { min-height: 330px; } .rung.r2 a { min-height: 370px; } .rung.r3 a { min-height: 410px; } .rung.r4 a { min-height: 450px; }
+    .rung.main a { background: var(--maroon); border-color: var(--maroon); color: #FAF6EF; }
+    .rstep { font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold-ink); }
+    .rung.main .rstep { color: var(--gold); }
+    .rname { font-family: 'Marcellus', Georgia, serif; font-size: 26px; color: var(--maroon); margin: 4px 0 10px; }
+    .rung.main .rname { color: #FAF6EF; }
+    .ritems, .rgains { list-style: none; padding: 0; margin: 0; }
+    .ritems li { font-size: 14px; line-height: 1.5; padding: 2px 0; }
+    .rgain { margin-top: auto; padding-top: 14px; border-top: .5px solid var(--line); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #1a7a4f; font-weight: 600; }
+    .rung.main .rgain { color: var(--gold); border-color: rgba(250, 246, 239, .3); }
+    .rgains li { font-size: 14px; line-height: 1.5; padding: 3px 0 3px 18px; position: relative; }
+    .rgains li::before { content: ''; position: absolute; left: 2px; top: 10px; width: 7px; height: 7px; border-radius: 50%; background: var(--gold); }
+    .rung:not(:last-child) a::after { content: '→'; position: absolute; right: -13px; top: 22px; color: var(--gold-ink); font-size: 14px; z-index: 1; }
+    @media (max-width: 900px) { .ladder { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; } .rung a { min-height: 0 !important; height: 100%; } .rung a::after { display: none; } }
+    @media (max-width: 560px) { .ladder { grid-template-columns: minmax(0, 1fr); } }
     .oin { max-width: 1120px; margin: 0 auto; padding-left: max(5vw, 18px); padding-right: max(5vw, 18px); }
     .ohero { background: var(--maroon); color: #FAF6EF; padding: 46px 0 34px; }
     .ohero .kicker { color: var(--gold); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; }
