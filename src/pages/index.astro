@@ -284,12 +284,13 @@ const eventsUrl = site.eventsCsvUrl || '';
   .el-shape :global(svg) { width: 100%; height: auto; display: block; }
   .el-dev { font-family: 'Mukta', sans-serif; font-size: clamp(14px, 3.6vw, 18px); color: #FFF8EC; line-height: 1.1; }
   .el-name { font-size: clamp(9.5px, 2.4vw, 11px); letter-spacing: .08em; color: #E9D8BF; white-space: nowrap; }
-  /* pentagon positions, space at the top, then clockwise */
+  /* positions rise from the densest element to the subtlest: earth bottom left, water bottom right,
+     fire left and air right as we move up, space at the top */
   .el-akasha  { left: 35%; top: -1%; }
   .el-vayu    { left: 70%; top: 24%; }
-  .el-agni    { left: 58%; top: 66%; }
-  .el-jala    { left: 12%; top: 66%; }
-  .el-prithvi { left: 0%;  top: 24%; }
+  .el-agni    { left: 0%;  top: 24%; }
+  .el-jala    { left: 58%; top: 66%; }
+  .el-prithvi { left: 12%; top: 66%; }
   .el-akasha .el-shape  { color: #B9B4E0; }
   .el-vayu .el-shape    { color: #8FB7D6; }
   .el-agni .el-shape    { color: #F07A4F; }
