@@ -1,4 +1,4 @@
-// Teachers of Tattva Shakti Yoga, in the order shown on the site.
+// Teachers of Tattva Shakti Yoga, in the order shown on the site (Ashish last).
 // photo: null = emblem placeholder until a photo is supplied.
 // Sources: Alpna's "About Tattva Shakti Yoga" input (Dec 2026), supremelighthealing.com (Aghdas), ashishanant.com (Ashish).
 export const teachers = [
@@ -43,21 +43,6 @@ export const teachers = [
     link: null
   },
   {
-    id: "ashish",
-    name: "Ashish Anant",
-    role: "Yoga teacher & Tantra practitioner",
-    teaches: "Pancha Tattva Yoga (Basic), India slot · Nadi Shodhana & The Breath workshops · Pranayama",
-    photo: "/assets/teachers/ashish.jpg",
-    short: "Brings together traditional yogic learning and the realities of contemporary life.",
-    bio: [
-      "Ashish Anant is a Yoga teacher and a Tantra practitioner whose journey brings together traditional yogic learning and the realities of contemporary life. He is a disciple of Ma Shakti Devpriya Anandnath ji and Acharya Agyaatadarshan Anandnath ji, and has received the blessings of Yoga Param Guru Shri Balendu Giri Maharaj ji.",
-      "His study and sadhana are complemented by a corporate background that brings a practical, grounded perspective to his teaching, making traditional Yogic wisdom relevant to modern life.",
-      "His teaching is grounded, progressive and experiential, drawing from traditional practices, classical teachings and contemporary research while remaining rooted in the lineage from which he has learnt. He also volunteers with initiatives of Shri Anand Shakti Ashram and The Shakti Multiversity towards making authentic yogic knowledge accessible to sincere seekers."
-    ],
-    credentials: [],
-    link: { label: "YouTube: @tattvashaktiyoga", href: "https://www.youtube.com/@tattvashaktiyoga" }
-  },
-  {
     id: "preethi",
     name: "Preethi",
     role: "Yoga teacher",
@@ -78,5 +63,20 @@ export const teachers = [
     bio: ["Full profile coming soon."],
     credentials: [],
     link: null
+  },
+  {
+    id: "ashish",
+    name: "Ashish Anant",
+    role: "Yoga teacher & Tantra practitioner",
+    teaches: "Pancha Tattva Yoga (Basic), India slot · Nadi Shodhana & The Breath workshops · Pranayama",
+    photo: "/assets/teachers/ashish.jpg",
+    short: "Brings together traditional yogic learning and the realities of contemporary life.",
+    bio: [
+      "Ashish Anant is a Yoga teacher and a Tantra practitioner whose journey brings together traditional yogic learning and the realities of contemporary life. He is a disciple of Ma Shakti Devpriya Anandnath ji and Acharya Agyaatadarshan Anandnath ji, and has received the blessings of Yoga Param Guru Shri Balendu Giri Maharaj ji.",
+      "His study and sadhana are complemented by a corporate background that brings a practical, grounded perspective to his teaching, making traditional Yogic wisdom relevant to modern life.",
+      "His teaching is grounded, progressive and experiential, drawing from traditional practices, classical teachings and contemporary research while remaining rooted in the lineage from which he has learnt. He also volunteers with initiatives of Shri Anand Shakti Ashram and The Shakti Multiversity towards making authentic yogic knowledge accessible to sincere seekers."
+    ],
+    credentials: [],
+    link: { label: "YouTube: @tattvashaktiyoga", href: "https://www.youtube.com/@tattvashaktiyoga" }
   }
 ];
