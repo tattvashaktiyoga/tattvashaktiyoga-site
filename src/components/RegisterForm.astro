@@ -1,0 +1,276 @@
+---
+// Native registration form — Yoga Sessions (type "shakti") and Nadi Shodhana workshop (type "heal").
+// Posts to the Apps Script Web App (site.WEBAPP_URL); the script logs it to Database_Log and,
+// if an email is given, emails the WhatsApp group link as a backup.
+import { site, SRC_MAP } from '../data/site.js';
+const { type = 'shakti', button = 'Register →' } = Astro.props;
+const reg = site.registration[type];
+const WEBAPP_URL = site.WEBAPP_URL || '';
+const defaultSource = reg.defaultSource;
+const waGroup = reg.waGroup || '';
+const waDirect = site.whatsappDirect;
+const heal = type === 'heal';
+const shareUrl = 'https://wa.me/?text=' + encodeURIComponent((heal
+  ? 'I just registered for the FREE Nadi Shodhana workshop with Ashish Anant. Join me: https://ashishanant.com/nadi-shodhana/register/?src=share'
+  : 'I just joined the complimentary live yoga sessions with Ashish Anant. Join me: https://ashishanant.com/sessions/register/?src=share'));
+const ages = ['18-24', '25-34', '35-44', '45-54', '55-64', '65+'];
+const codes = ['+91', '+1', '+44', '+971', '+65', '+61'];
+const reasons = ['Stress/anxiety', 'BP/Hypertension', 'Weight', 'Flexibility/mobility', 'General wellness', 'Other'];
+const fid = 'rf-' + type;
+const MoreTag = heal ? 'details' : 'div';
+// One-tap WhatsApp registration (generic wording, no date, so it works for every workshop / session)
+const waNumber = (String(waDirect).match(/wa\.me\/(\d+)/) || [])[1] || '';
+const waRegister = waNumber ? 'https://wa.me/' + waNumber + '?text=' + encodeURIComponent(heal
+  ? "Namaste \uD83D\uDE4F I'd like to join the next FREE Nadi Shodhana workshop. My name is "
+  : "Namaste \uD83D\uDE4F I'd like to join the FREE live yoga sessions. My name is ") : '';  // workshop form: only name + WhatsApp + consent up front
+const waIcon = '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1-.6.8-.8 1-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.6-1.2.1-.2 0-.3 0-.5s-.5-1.3-.7-1.7-.4-.4-.5-.4h-.5a1 1 0 0 0-.7.3A3 3 0 0 0 6 8.9c0 1.8 1.3 3.5 1.5 3.7s2.6 4 6.3 5.4c2.3.9 2.3.6 2.7.6s1.4-.6 1.6-1.1.2-1 .1-1.1z"/></svg>';
+---
+<div class="rform-wrap" id={fid}>
+  <form class="rform" novalidate>
+    <label class="fld">
+      <span>Full name <b class="req" aria-hidden="true">*</b></span>
+      <input name="name" type="text" autocomplete="name" maxlength="80" required />
+    </label>
+
+    <div class="fld">
+      <span id={fid + '-ph'}>WhatsApp number <b class="req" aria-hidden="true">*</b></span>
+      <div class="phone" role="group" aria-labelledby={fid + '-ph'}>
+        <select name="cc" aria-label="Country code" required>
+          {codes.map((c) => <option value={c}>{c}</option>)}
+          <option value="other">Other</option>
+        </select>
+        <input name="ccOther" type="text" inputmode="numeric" maxlength="4" placeholder="e.g. 63" aria-label="Your country dialing code (digits)" hidden />
+        <input name="mobile" type="tel" autocomplete="tel-national" inputmode="numeric" maxlength="15" placeholder="Mobile number" aria-label="Mobile number" required />
+      </div>
+      <small class="hint">Your active WhatsApp number — without the country code, no spaces. This is how we'll send you the joining details.</small>
+    </div>
+
+    <MoreTag class="more">
+    {heal && <summary>Add more details <em>(optional)</em></summary>}
+    <label class="fld">
+      <span>Email <em>(optional)</em></span>
+      <input name="email" type="email" autocomplete="email" inputmode="email" maxlength="120" />
+      <small class="hint">We'll email you the WhatsApp group link too, in case you need it again.</small>
+    </label>
+
+    <div class="row2">
+      <label class="fld">
+        <span>City <em>(optional)</em></span>
+        <input name="city" type="text" autocomplete="address-level2" maxlength="60" />
+      </label>
+      <label class="fld">
+        <span>Age group {heal ? <em>(optional)</em> : <b class="req" aria-hidden="true">*</b>}</span>
+        <select name="age" required={!heal}>
+          <option value="">Select…</option>
+          {ages.map((a) => <option value={a}>{a}</option>)}
+        </select>
+      </label>
+    </div>
+
+    <label class="fld">
+      <span>What brings you here? <em>(optional)</em></span>
+      <select name="reason">
+        <option value="">Select…</option>
+        {reasons.map((r) => <option value={r}>{r}</option>)}
+      </select>
+    </label>
+
+    <label class="fld">
+      <span>Any health conditions we should know about? <em>(optional)</em></span>
+      <textarea name="health" rows="3" maxlength="500" placeholder="e.g., BP, past surgery, injuries"></textarea>
+      <small class="hint">This helps us guide you safely. It stays private and is used only for that.</small>
+    </label>
+
+    </MoreTag>
+
+    <label class="consent">
+      <input name="consent" type="checkbox" required />
+      <span>I agree that Tattva Shakti Yoga may contact me on WhatsApp about this {heal ? 'workshop' : 'programme'}, and I've read the <a href="/privacy/">privacy policy</a>.</span>
+    </label>
+
+    <!-- honeypot: hidden from humans, catches bots -->
+    <input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+    <p class="err" role="alert" hidden></p>
+    <button class="btn rbtn" type="submit">{button}</button>
+    {waRegister && (
+      <div class="wa-alt">
+        <span class="or">or</span>
+        <a class="btn wa-btn" href={waRegister} target="_blank" rel="noopener"><Fragment set:html={waIcon} /> Register on WhatsApp</a>
+        <small class="hint">One tap opens a chat with Ashish. Just add your name and send.</small>
+      </div>
+    )}
+    <p class="fineprint">We'll only use your details for this registration and occasional practice invitations. No spam — unsubscribe anytime.</p>
+  </form>
+
+  <div class="rthanks" hidden tabindex="-1">
+    <h2>Namaste<span class="t-name"></span> 🙏</h2>
+    <p class="t-lead">You're registered for {heal ? 'the Nadi Shodhana workshop' : 'the Live Yoga Sessions'}.</p>
+    <ol class="t-steps">
+      <li><span class="dot ok" aria-hidden="true">✓</span><div><b>Registered</b><div class="small">Your details are saved.<span class="t-mailnote" hidden> We've also emailed you the group link.</span></div></div></li>
+      {waGroup && (
+        <li><span class="dot" aria-hidden="true">2</span><div><b>Join the WhatsApp group</b>
+          <div class="small">{heal ? 'The invite and joining link are shared there.' : 'The joining link for each class is shared there.'}</div>
+          <div class="t-act"><a class="cta wa" href={waGroup} target="_blank" rel="noopener"><Fragment set:html={waIcon} /> Join the WhatsApp group</a></div></div></li>
+      )}
+      <li data-save hidden><span class="dot" aria-hidden="true">3</span><div><b>Save the date</b>
+        <div class="t-date" data-save-line></div>
+        <div class="t-act" data-cal-buttons></div>
+        {!heal && <div class="small">Each button adds a repeating weekly event, so every session is blocked in one go.</div>}</div></li>
+    </ol>
+    {waGroup ? <p class="t-note">Important: the {heal ? 'Zoom' : 'joining'} link is shared only in this group. Please join now, before you close this page.</p>
+             : <p>We'll message you on WhatsApp shortly with the group link and joining details.</p>}
+    {heal && <p>We are glad that you have chosen this step in your yogic journey. 🌿</p>}
+    {!heal && <p>See you on the mat 🧘‍♂️</p>}
+    <p class="t-sign">In the service of divinity within you,<br /><b>Ashish Anant</b></p>
+    <div class="t-act"><a class="btn ghost" href={shareUrl} target="_blank" rel="noopener"><Fragment set:html={waIcon} /> Invite a friend</a></div>
+    <p class="note">Questions? <a href={waDirect} target="_blank" rel="noopener">Message us on WhatsApp</a>.</p>
+  </div>
+</div>
+
+<script define:vars={{ fid, type, WEBAPP_URL, SRC_MAP, defaultSource }}>
+  (function () {
+    var wrap = document.getElementById(fid);
+    if (!wrap) return;
+    var form = wrap.querySelector('form');
+    var err = wrap.querySelector('.err');
+    var btn = wrap.querySelector('.rbtn');
+    var thanks = wrap.querySelector('.rthanks');
+    var label = btn.textContent;
+
+    // SOURCE: known ?src shortcut -> SRC_MAP; otherwise a safe tag passes through (e.g. Website-Events)
+    var qs = new URLSearchParams(location.search);
+    var raw = qs.get('src') || '';
+    var source = SRC_MAP[raw.toLowerCase()] || (/^[A-Za-z0-9-]{2,40}$/.test(raw) ? raw : defaultSource);
+    // Lead ID from a comment→DM link (?ref=L…) so the engine updates that lead instead of adding a new one
+    var ref = qs.get('ref') || '';
+    if (!/^[A-Za-z0-9-]{3,40}$/.test(ref)) ref = '';
+    var lastReg = null; // set after a successful registration; used to track the WhatsApp join click
+
+    // WhatsApp join-click tracking (12 Oct 2026): tells the funnel engine this registrant tapped
+    // "Join the WhatsApp group", so their Database_Log row moves Form_Submitted -> WA_Confirmed.
+    wrap.querySelectorAll('.rthanks .cta.wa').forEach(function (a) {
+      a.addEventListener('click', function () {
+        if (!WEBAPP_URL || !lastReg) return;
+        try { navigator.sendBeacon(WEBAPP_URL + '?ping=wa', JSON.stringify(lastReg)); } catch (e1) {}
+        try { if (window.gtag) window.gtag('event', 'join_whatsapp', { offer: type }); } catch (e2) {}
+      });
+    });
+
+    form.cc.addEventListener('change', function () {
+      var o = form.cc.value === 'other';
+      form.ccOther.hidden = !o;
+      if (o) form.ccOther.focus();
+    });
+
+    function fail(msg, el) { err.textContent = msg; err.hidden = false; if (el) el.focus(); }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      err.hidden = true;
+      if (form.company.value) return; // bot
+
+      var name = form.name.value.trim();
+      var cc = form.cc.value === 'other' ? form.ccOther.value.replace(/\D/g, '') : form.cc.value.replace('+', '');
+      var mobile = form.mobile.value.replace(/\D/g, '').replace(/^0+/, '');
+      var email = form.email.value.trim();
+      if (!name) return fail('Please enter your name.', form.name);
+      if (!cc) return fail('Please type your country dialing code (digits only).', form.ccOther);
+      if (mobile.length < 6 || mobile.length > 14) return fail('Please enter your WhatsApp number (digits only, without the country code).', form.mobile);
+      if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return fail('Please check your email address, or leave it empty.', form.email);
+      if (type !== 'heal' && !form.age.value) return fail('Please choose your age group.', form.age);
+      if (!form.consent.checked) return fail('Please tick the box so we can contact you on WhatsApp.', form.consent);
+      if (!WEBAPP_URL) return fail('Registration is not connected yet — please message us on WhatsApp.');
+
+      btn.disabled = true; btn.textContent = 'Registering…';
+      var payload = {
+        type: type,
+        name: name.slice(0, 80),
+        countryCode: '+' + cc,
+        mobile: mobile,
+        whatsapp: '+' + cc + mobile,
+        email: email.slice(0, 120),
+        city: form.city.value.trim().slice(0, 60),
+        ageGroup: form.age.value,
+        reason: form.reason.value,
+        health: form.health.value.trim().slice(0, 500),
+        consent: true,
+        source: source,
+        ref: ref,
+        page: location.pathname
+      };
+
+      fetch(WEBAPP_URL, {
+        method: 'POST', mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      }).then(function () {
+        lastReg = { type: type, whatsapp: payload.whatsapp, ref: ref, page: location.pathname };
+        try { if (window.trackLead) window.trackLead(type === 'heal' ? 'nadi-shodhana' : 'yoga-sessions', source); } catch (e2) {}
+        var first = name.split(/\s+/)[0];
+        thanks.querySelector('.t-name').textContent = first ? ', ' + first : '';
+        if (email) thanks.querySelector('.t-mailnote').hidden = false;
+        var root = wrap.closest('.reg-root'); if (root) root.classList.add('is-done');
+        form.hidden = true;
+        thanks.hidden = false;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        thanks.focus();
+      }).catch(function () {
+        btn.disabled = false; btn.textContent = label;
+        fail('Something went wrong sending your details. Please try again, or message us on WhatsApp.');
+      });
+    });
+  })();
+</script>
+
+<style>
+  details.more { margin: 4px 0 14px; }
+  details.more > summary { cursor: pointer; font-weight: 600; color: var(--teal, #0E4A5E); padding: 8px 0; }
+  details.more[open] > summary { margin-bottom: 8px; }
+  .rform .fld { display: block; margin-bottom: 14px; }
+  .rform .fld > span { display: block; font-weight: 500; font-size: 14px; margin-bottom: 5px; color: var(--ink); }
+  .rform em { color: var(--muted); font-style: normal; font-weight: 400; }
+  .rform .req { color: #a3341f; font-weight: 500; }
+  .rform input[type=text], .rform input[type=tel], .rform input[type=email], .rform select, .rform textarea {
+    width: 100%; padding: 11px 13px; border: 1px solid var(--line); border-radius: 10px;
+    font: inherit; color: var(--ink); background: #fff; box-sizing: border-box;
+  }
+  .rform textarea { resize: vertical; min-height: 76px; }
+  .rform input:focus, .rform select:focus, .rform textarea:focus { outline: none; border-color: var(--teal); box-shadow: 0 0 0 3px rgba(14,74,94,.12); }
+  .rform .phone { display: flex; gap: 8px; }
+  .rform .phone select { flex: 0 0 96px; width: 96px; }
+  .rform .phone input[name=ccOther] { flex: 0 0 84px; width: 84px; }
+  .rform .phone input[name=mobile] { flex: 1 1 auto; min-width: 0; }
+  .rform .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
+  .rform .hint { display: block; color: var(--muted); font-size: 12px; margin-top: 4px; line-height: 1.45; }
+  .rform .consent { display: flex; gap: 10px; align-items: flex-start; font-size: 13.5px; line-height: 1.5; margin: 4px 0 14px; }
+  .rform .consent input { margin-top: 3px; width: 18px; height: 18px; flex: 0 0 18px; accent-color: var(--teal); }
+  .rform .consent a { color: var(--teal); }
+  .rform .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+  .rform .err { color: #a3341f; font-size: 14px; margin: 4px 0 10px; }
+  .rform .rbtn { width: 100%; }
+  .wa-alt { text-align: center; margin-top: 12px; }
+  .wa-alt .or { display: block; font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+  .wa-alt .wa-btn { width: 100%; background: transparent; border-color: #1E8E4E; color: #1E8E4E; font-weight: 600; }
+  .wa-alt .wa-btn:hover { background: #1E8E4E; color: #fff; }
+  .wa-alt .hint { display: block; margin-top: 6px; }
+  .rform .fineprint { color: var(--muted); font-size: 12px; margin-top: 10px; line-height: 1.5; }
+  .rthanks h2 { margin: 0 0 4px; font-size: 24px; font-weight: 400; }
+  .rthanks:focus { outline: none; }
+  .rthanks .t-lead { font-size: 16px; margin: 0 0 6px; }
+  .rthanks .t-steps { list-style: none; margin: 16px 0 6px; padding: 0; display: grid; gap: 16px; }
+  .rthanks .t-steps li { display: grid; grid-template-columns: 30px 1fr; gap: 12px; align-items: start; }
+  .rthanks .t-steps b { font-weight: 500; }
+  .rthanks .dot { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 500; border: 1.5px solid var(--gold); color: var(--gold-ink); background: #fff; }
+  .rthanks .dot.ok { background: #1f8f4e; border-color: #1f8f4e; color: #fff; }
+  .rthanks .small { font-size: 13px; color: var(--muted); }
+  .rthanks .t-date { margin-top: 4px; font-variant-numeric: tabular-nums; }
+  .rthanks .t-act { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 4px; }
+  .rthanks .t-act .btn, .rthanks .t-act .cta { margin: 0; }
+  .rthanks .cta.wa { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: #1f8f4e; font-weight: 500; white-space: nowrap; padding: 11px 20px; }
+  .rthanks .btn.ghost { display: inline-flex; align-items: center; gap: 8px; }
+  .rthanks .btn.cal { white-space: nowrap; font-size: 14px; padding: 9px 16px; }
+  .rthanks .t-note { font-size: 14px; font-weight: 500; color: #a3341f; margin-top: 10px; }
+  .rthanks .t-sign { margin-top: 14px; }
+  @media (max-width: 560px) { .rform .row2 { grid-template-columns: 1fr; } }
+</style>

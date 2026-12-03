@@ -1,0 +1,107 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../data/site.js';
+const jsonld = JSON.stringify({
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://ashishanant.com/#org",
+      "name": "Yoga Shakti with Ashish Anant",
+      "url": "https://ashishanant.com/",
+      "logo": "https://ashishanant.com/assets/logo-full.png",
+      "email": site.contact.general,
+      "sameAs": site.socials.map((s) => s.href)
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://ashishanant.com/#website",
+      "url": "https://ashishanant.com/",
+      "name": "Yoga Shakti with Ashish Anant",
+      "publisher": { "@id": "https://ashishanant.com/#org" }
+    }
+  ]
+});
+const {
+  title = "Yoga Shakti with Ashish Anant",
+  description = "Free live yoga rooted in Tantra and the classical texts — complimentary sessions, a healing-breath workshop, and a breathing guide.",
+  bodyClass = "",
+  active = "",
+  ogImage = "https://ashishanant.com/assets/og.jpg",
+  ogImageAlt = "Ashish Anant — Awaken the Shakti within. Yoga, breath, awareness; rooted in the Yogic & Tantric traditions."
+} = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <script type="application/ld+json" set:html={jsonld} />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:image" content={ogImage} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content={ogImageAlt} />
+  <meta property="og:url" content={canonical} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content={ogImage} />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#0E4A5E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500&family=Mukta:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tabler-icons/2.47.0/iconfont/tabler-icons.min.css" />
+  <script is:inline>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ dataLayer.push(arguments); }
+    gtag('consent','default',{'analytics_storage':'denied'});
+  </script>
+  <script>
+    import '../scripts/site-client.js';
+  </script>
+</head>
+<body class={bodyClass}>
+  <a class="skip-link" href="#maincontent">Skip to content</a>
+  <Header active={active} />
+  <div id="maincontent" tabindex="-1"><slot /></div>
+  <Footer />
+
+  <aside id="consent" aria-label="Cookie choice">
+    <div class="row">
+      <span>May we use cookies to understand what helps visitors and to measure our posts and ads (Google, Meta)? Only if you're comfortable. <a href="/privacy/">Privacy note</a>.</span>
+      <span>
+        <button class="yes" onclick="setConsent(true)">Yes, that's fine</button>
+        <button class="no" onclick="setConsent(false)">No, thanks</button>
+      </span>
+    </div>
+  </aside>
+
+  <script is:inline>
+    (function(){
+      var nav=document.getElementById('siteNav');
+      if(!nav || nav.getAttribute('data-home')!=='1') return;
+      var hero=document.querySelector('.hv-frame') || document.querySelector('.home-hero');
+      function upd(){
+        if(!hero){nav.classList.add('show-logo');return;}
+        var b=hero.getBoundingClientRect().bottom;
+        if(b <= nav.offsetHeight + 4) nav.classList.add('show-logo'); else nav.classList.remove('show-logo');
+      }
+      window.addEventListener('scroll',upd,{passive:true});
+      window.addEventListener('resize',upd);
+      upd();
+    })();
+  </script>
+</body>
+</html>

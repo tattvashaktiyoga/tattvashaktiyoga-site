@@ -1,0 +1,24 @@
+---
+const { active = "" } = Astro.props;
+const nav = [
+  { label: "About", href: "/about/" },
+  { label: "Lineage", href: "/lineage/" },
+  { label: "Sessions", href: "/sessions/" },
+  { label: "Nadi Shodhana", href: "/nadi-shodhana/" },
+  { label: "Schedule", href: "/events/" },
+  { label: "Resources", href: "/resources/" },
+  { label: "Contact", href: "/contact/" }
+];
+---
+<header class="site-nav" id="siteNav" data-home={active === "/" ? "1" : "0"}>
+  <div class="navwrap">
+    <a class="brandmark" href="/" aria-label="Yoga Shakti with Ashish Anant">
+      <img src="/assets/logo-full.png" alt="Yoga Shakti with Ashish Anant" />
+    </a>
+    <button class="menutoggle" aria-label="Menu" aria-controls="menu" aria-expanded="false" onclick="this.setAttribute('aria-expanded', document.getElementById('menu').classList.toggle('open'))">☰</button>
+    <nav class="menu" id="menu" aria-label="Main">
+      {nav.map((n) => <a href={n.href} class={active === n.href ? 'active' : ''}>{n.label}</a>)}
+      <a class="btn-teal" href="/sessions/yoga/">Join</a>
+    </nav>
+  </div>
+</header>

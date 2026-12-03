@@ -1,0 +1,58 @@
+name: Deploy tattvashaktiyoga.com to GitHub Pages
+
+on:
+  # Auto-publish: the site rebuilds and goes live automatically on every push to main.
+  # (You can also still trigger it manually from the Actions tab.)
+  # To go back to manual-only publishing, comment out the two "push" lines below.
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Build
+        run: npm run build
+        env:
+          # PREVIEW: remove these 3 env lines (and the next step) when tattvashaktiyoga.com is connected
+          PUBLIC_PREVIEW: "1"
+          SITE_URL: https://tattvashaktiyoga.github.io
+          BASE_PATH: /tattvashaktiyoga-site
+      - name: Preview fixes (links, noindex, robots)
+        run: node scripts/preview-postbuild.mjs
+        env:
+          BASE_PATH: /tattvashaktiyoga-site
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
