@@ -5,7 +5,7 @@
 // =================================================================
 export const site = {
   name: "TATTVA SHAKTI YOGA",
-  sub: "with Ashish Anant",
+  sub: "Guru · Shishya · Parampara",
   tagline: "Yoga rooted in Tantra and the classical texts — breath, calm, and healing.",
   signoff: "॥ SHIVOHAM ॥",
 
@@ -66,9 +66,9 @@ export const site = {
 
   links: [
     { id: "about",   label: "About Tattva Shakti Yoga", type: "page", href: "/about/" },
-    { id: "shakti",  label: "Free Live Yoga Sessions", sub: "Live, with me · complimentary", type: "page", href: "/sessions/" },
-    { id: "heal",    label: "Nadi Shodhana — The Healing Breath", sub: "Complimentary workshop", type: "page", href: "/nadi-shodhana/" },
-    { id: "breathe", label: "Yogic Breathing Guide", sub: "Complimentary PDF + workshop invite", type: "page", href: "/guide/" }
+    { id: "shakti",  label: "Book a FREE class", sub: "Live online · Mon · Wed · Fri", type: "page", href: "/sessions/register/" },
+    { id: "heal",    label: "Nadi Shodhana — The Healing Breath", sub: "FREE workshop", type: "page", href: "/nadi-shodhana/" },
+    { id: "breathe", label: "Yogic Breathing Guide", sub: "FREE PDF + workshop invite", type: "page", href: "/guide/" }
   ],
 
   socials: [

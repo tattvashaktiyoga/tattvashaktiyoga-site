@@ -27,13 +27,15 @@ const jsonld = JSON.stringify({
 });
 const {
   title = "Tattva Shakti Yoga",
-  description = "Free live yoga rooted in Tantra and the classical texts — complimentary sessions, a healing-breath workshop, and a breathing guide.",
+  description = "Tattva Shakti Yoga: authentic Yoga, Pranayama and Tantra, taught live in small groups by a family of teachers. Start with a FREE class.",
   bodyClass = "",
   active = "",
-  ogImage = new URL("assets/brand/og-tattva-shakti-yoga.jpg", Astro.site || "https://tattvashaktiyoga.com/").href,
+  ogImage: ogImageIn = "/assets/brand/og-tattva-shakti-yoga.jpg",
   ogImageAlt = "Tattva Shakti Yoga: Yoga, Pranayama and Tantra in the Guru–Shishya Parampara, taught live."
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
+// Share images: pass a site path ("/assets/og/og-nadi.jpg"); it becomes a full URL on the current domain.
+const ogImage = /^https?:/.test(ogImageIn) ? ogImageIn : new URL(ogImageIn.replace(/^\//, ''), Astro.site || 'https://tattvashaktiyoga.com/').href;
 ---
 <!doctype html>
 <html lang="en">

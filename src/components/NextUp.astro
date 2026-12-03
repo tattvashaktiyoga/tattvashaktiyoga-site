@@ -7,9 +7,10 @@ const { type = 'shakti' } = Astro.props;   // 'shakti' = weekly sessions · 'hea
 const heal = type === 'heal';
 const scheduleUrl = heal ? '' : (site.scheduleCsvUrl || '');
 const eventsUrl = heal ? (site.eventsCsvUrl || '') : '';
+const SITE = (Astro.site ? Astro.site.href : 'https://tattvashaktiyoga.com/');
 const fallback = heal ? [] : site.schedule.filter((s) => s.show).map((s) => ({ name: s.name, days: s.days, time: s.time }));
 ---
-<script define:vars={{ type, scheduleUrl, eventsUrl, fallback }}>
+<script define:vars={{ type, scheduleUrl, eventsUrl, fallback, SITE }}>
   (function () {
     var root = document.querySelector('.reg-root'); if (!root) return;
     var IST = 330, DAY = 864e5;
@@ -42,7 +43,7 @@ const fallback = heal ? [] : site.schedule.filter((s) => s.show).map((s) => ({ n
       return n <= 0 ? 'today' : n === 1 ? 'tomorrow' : 'in ' + n + ' days'; }
     function gcal(t, dur, title, byday) { var z = function (d) { return d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, ''); };
       var u = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(title) + '&dates=' + z(t) + '/' + z(new Date(t.getTime() + dur * 60000)) +
-        '&details=' + encodeURIComponent('The joining link is shared in the Tattva Shakti Yoga WhatsApp group before each ' + (type === 'heal' ? 'workshop.' : 'session.') + '\nhttps://ashishanant.com');
+        '&details=' + encodeURIComponent('The joining link is shared in the Tattva Shakti Yoga WhatsApp group before each ' + (type === 'heal' ? 'workshop.' : 'session.') + '\n' + SITE);
       if (byday) u += '&recur=' + encodeURIComponent('RRULE:FREQ=WEEKLY;BYDAY=' + byday); return u; }
     var CAL = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>';
     function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c]; }); }

@@ -1,0 +1,15 @@
+---
+// A retired page: sends visitors on to its replacement. Works on the preview sub-path too
+// (the link below is rewritten by preview-postbuild.mjs, and the script follows the link).
+import Base from '../layouts/Base.astro';
+const { to = '/', label = 'Continue' } = Astro.props;
+---
+<Base title="Moved · Tattva Shakti Yoga" description="This page has moved.">
+  <main class="wrap page">
+    <h1>This page has moved</h1>
+    <p class="hero-tag">You are being taken to the new page. If nothing happens, <a id="moved" href={to} style="color:var(--maroon)">{label}</a>.</p>
+  </main>
+  <script is:inline>
+    (function () { var a = document.getElementById('moved'); if (!a) return; var u = new URL(a.href); new URLSearchParams(location.search).forEach(function (v, k) { u.searchParams.set(k, v); }); location.replace(u.href); })();
+  </script>
+</Base>
