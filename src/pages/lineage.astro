@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Leaf from '../components/Leaf.astro';
 ---
 <Base title="Guru Mandala · Tattva Shakti Yoga" description="The Guru Mandala behind Tattva Shakti Yoga — a living stream of grace and knowledge in the Sri Vidya Krama and Tantra tradition." bodyClass="theme-guru" active="/lineage/">
   <main class="wrap page guru">
@@ -15,7 +16,7 @@ import Base from '../layouts/Base.astro';
 
     <div class="section">
       <p>To understand a <span class="master">Guru</span> is beyond us — but it can be said that the Guru is not just a mere teacher. People use the word “Guru” loosely; it is a sacred word, and must be respected.</p>
-      <img class="shloka-img" src="/assets/guru-shloka.png" alt="न गुरोरधिकं तत्त्वं न गुरोरधिकं तपः। तत्त्वज्ञानात् परं नास्ति तस्मै श्रीगुरवे नमः॥ — Guru Stotram" />
+      <Leaf leaf="guru" source="गुरु स्तोत्रम्" lines={["न गुरोरधिकं तत्त्वं न गुरोरधिकं तपः।", "तत्त्वज्ञानात् परं नास्ति तस्मै श्रीगुरवे नमः॥"]} />
       <p class="verse-tr">“There is no principle higher than the Guru, no austerity greater than the Guru. There is nothing higher than the knowledge of Truth. Salutations to that revered Guru.”<br /><span class="verse-src">— Guru Stotram (from the Guru Gita), verse 11</span></p>
     </div>
 

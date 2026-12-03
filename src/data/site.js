@@ -37,6 +37,11 @@ export const site = {
   // the "Watch on YouTube" (red, primary) + "Join Free" (teal outline) hero CTA. false = single Join Free button.
   heroYouTubeCta: false,
 
+  // Tattva Shakti Yoga Home hero: the Pancha Tattva video (space → air → fire → water → earth → emblem).
+  // Blank = the animated tattva wheel is shown instead. Put the file in /public/assets/ and set the path, e.g. "/assets/tsy-hero.mp4".
+  tsyHeroVideo: "",
+  tsyHeroPoster: "",
+
   forms: {
     shakti: { url: "https://docs.google.com/forms/d/e/1FAIpQLSdF5ib8TpBWRSy9AC2S5EigYn1itvVHiPHT8XaBpkOXQBxCsw/viewform", entry: "entry.1379156727" },
     heal:   { url: "https://docs.google.com/forms/d/e/1FAIpQLSc7w2bCU0zpoVQRrd5SDrQ2QstUF_4MHDyXXBCN5R1-6e0i8Q/viewform", entry: "entry.1672993159" }

@@ -1,0 +1,22 @@
+---
+// A shloka typed on a palm-leaf background, so the Sanskrit is real text: searchable, selectable and read by screen readers.
+// lines: the verse lines (Devanagari). source: the attribution shown at the bottom right.
+// leaf: "verse" (wide, 4 lines) or "guru" (2 lines).
+const { lines = [], source = '', leaf = 'verse', lang = 'sa' } = Astro.props;
+const bg = { verse: { src: '/assets/leaf/leaf-blank-1.webp', ratio: '1313 / 408' }, guru: { src: '/assets/leaf/leaf-blank-guru.webp', ratio: '1100 / 272' } }[leaf];
+---
+<figure class={`leaf leaf-${leaf}`} style={`background-image:url(${bg.src});aspect-ratio:${bg.ratio}`}>
+  <blockquote lang={lang}>
+    {lines.map((l) => <span class="ll">{l}</span>)}
+  </blockquote>
+  {source && <figcaption lang={lang}>({source})</figcaption>}
+</figure>
+<style>
+  .leaf { container-type: inline-size; position: relative; width: 100%; max-width: 640px; margin: 16px auto; background-size: 100% 100%; background-repeat: no-repeat; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; }
+  .leaf blockquote { margin: 0; padding: 0 9cqw 0 11cqw; font-family: 'Mukta', 'Noto Sans Devanagari', sans-serif; font-weight: 500; color: #3B2814; text-shadow: 0 1px 0 rgba(255,240,210,.45), 0 -1px 0 rgba(60,35,10,.25); text-align: left; }
+  .leaf .ll { display: block; white-space: nowrap; }
+  .leaf-verse blockquote { font-size: 4.1cqw; line-height: 1.36; padding-bottom: 3cqw; }
+  .leaf-guru blockquote { font-size: 4.9cqw; line-height: 1.4; padding: 0 6cqw 3cqw 7cqw; }
+  .leaf figcaption { position: absolute; right: 13cqw; bottom: 5.5cqw; font-family: 'Mukta', sans-serif; font-weight: 500; color: #3B2814; font-size: 3.6cqw; }
+  .leaf-guru figcaption { right: 8cqw; bottom: 3.5cqw; font-size: 3.9cqw; }
+</style>

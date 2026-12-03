@@ -91,7 +91,7 @@ const sections = [["path","Your path"],["start","Start here"],["classes","Classe
 
         <details class="cal">
           <summary>The monthly calendar: every month runs the same way</summary>
-          <div class="scroll"><table>
+          <div class="scroll" tabindex="0" role="region" aria-label="Monthly class calendar"><table>
             <thead><tr>{calendar.head.map((h) => <th>{h}</th>)}</tr></thead>
             <tbody>{calendar.rows.map((r) => <tr>{r.map((c) => <td>{c}</td>)}</tr>)}</tbody>
           </table></div>
@@ -208,7 +208,7 @@ const sections = [["path","Your path"],["start","Start here"],["classes","Classe
         <div class="kicker">For teams</div>
         <h2>Corporate workshops and webinars</h2>
         <p class="lede">Live and interactive, never a recorded video. Simple practices people can do at their desk, built around your team's stress, sleep and posture. Priced per session, quoted on request.</p>
-        <div class="scroll"><table class="ctable">
+        <div class="scroll" tabindex="0" role="region" aria-label="Corporate sessions"><table class="ctable">
           <thead><tr><th>Session</th><th>Length</th><th>Format</th><th>What people take away</th></tr></thead>
           <tbody>{corporate.map((c) => <tr><td><b>{c.name}</b></td><td class="nw">{c.len}</td><td>{c.fmt}</td><td>{c.what}</td></tr>)}</tbody>
         </table></div>

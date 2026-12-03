@@ -2,170 +2,333 @@
 import Base from '../layouts/Base.astro';
 import { site } from '../data/site.js';
 import { testimonials } from '../data/testimonials.js';
-const heal = site.forms.heal;
-const guide = '/guide/?src=Website';
-const yt = "https://www.youtube.com/@tattvashaktiyoga?sub_confirmation=1";
-import ScheduleFeed from '../components/ScheduleFeed.astro';
-const morning = site.schedule[0];
-const money = (n) => (n ? '₹' + Number(n).toLocaleString('en-IN') + '/mo' : '');
+import { teachers } from '../data/teachers.js';
+import { promise, path } from '../data/offerings.js';
+// Home page, Tattva Shakti Yoga brand (Dec 2026).
+// Hero: the five tattvas light up in the order of creation (Taittiriya Upanishad 2.1: space, air, fire, water, earth),
+// then the emblem. When the hero video is ready, set site.tsyHeroVideo and it replaces the animation.
+const elements = [
+  { key: 'akasha', dev: 'आकाश', name: 'Akasha', en: 'space' },
+  { key: 'vayu', dev: 'वायु', name: 'Vayu', en: 'air' },
+  { key: 'agni', dev: 'अग्नि', name: 'Agni', en: 'fire' },
+  { key: 'jala', dev: 'जल', name: 'Jala', en: 'water' },
+  { key: 'prithvi', dev: 'पृथ्वी', name: 'Prithvi', en: 'earth' }
+];
+// Classical tattva forms (Swara Yoga): space formless/dots, air circle, fire triangle, water crescent, earth square.
+const shape = {
+  akasha: '<svg viewBox="0 0 40 40" aria-hidden="true"><g fill="currentColor"><circle cx="20" cy="20" r="2.4"/><circle cx="11" cy="14" r="1.6"/><circle cx="29" cy="13" r="1.6"/><circle cx="12" cy="27" r="1.6"/><circle cx="28" cy="28" r="1.6"/><circle cx="20" cy="9" r="1.2"/><circle cx="20" cy="31" r="1.2"/></g></svg>',
+  vayu: '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="12" fill="currentColor"/></svg>',
+  agni: '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 7 L33 31 H7 Z" fill="currentColor"/></svg>',
+  jala: '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M7 15 A13 13 0 0 0 33 15 A13 9 0 0 1 7 15 Z" fill="currentColor"/></svg>',
+  prithvi: '<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="9" y="9" width="22" height="22" fill="currentColor"/></svg>'
+};
+const usps = promise.filter((p) => p.t !== 'Talk to your teacher');
+const homeTestimonials = testimonials.filter((t) => t.home !== false);
+const trial = '/sessions/yoga/';
+const eventsUrl = site.eventsCsvUrl || '';
 ---
-<Base active="/">
-  <section class="home-hero">
-    {site.heroVideo ? (
-      <div class="hero-vsplit">
-        <div class="hv-frame" id="heroMedia">
-          <video autoplay muted playsinline webkit-playsinline preload="auto" poster="/assets/hero-endingimage_v4.jpg">
-            <source src={site.heroVideo} type="video/mp4" />
+<Base active="/" description="Tattva Shakti Yoga: authentic Yoga, Pranayama and Tantra, taught live in small groups by a family of teachers in the Guru–Shishya Parampara. Start with a FREE class.">
+  <section class="tsy-hero">
+    <div class="th-inner">
+      <div class="th-media">
+        {site.tsyHeroVideo ? (
+          <video class="th-video" autoplay muted playsinline loop preload="metadata" poster={site.tsyHeroPoster || ''} aria-label="The five elements arise one from another, and come to rest in the Tattva Shakti Yoga emblem">
+            <source src={site.tsyHeroVideo} type="video/mp4" />
           </video>
-          <img class="hero-still" src="/assets/hero-endingimage_v4.jpg" alt="Tattva Shakti Yoga" />
-        </div>
-        <div class="hero-text">
-          <h1>Awaken the Shakti within.</h1>
-          <p class="lead">Ancient wisdom rooted in the Yogic and Tantric traditions — for body, mind and spirit.</p>
-          <div class="hero-cta">
-            {site.heroYouTubeCta ? (
-              <>
-                <a class="btn red" href={yt} target="_blank" rel="noopener"><i class="ti ti-brand-youtube" aria-hidden="true"></i> Watch on YouTube</a>
-                <a class="btn teal ghost-teal" href="/sessions/yoga/">Join FREE</a>
-              </>
-            ) : (
-              <a class="btn teal" href="/sessions/yoga/">Join FREE</a>
-            )}
+        ) : (
+          <div class="wheel" role="img" aria-label="The five elements, space, air, fire, water and earth, arise one from another and come to rest in the Tattva Shakti Yoga emblem">
+            <div class="halo"></div>
+            <img class="w-emblem" src="/assets/brand/emblem-256.png" width="150" height="150" alt="" />
+            {elements.map((e, i) => (
+              <div class={`el el-${e.key}`} style={`--i:${i}`}>
+                <span class="el-shape" set:html={shape[e.key]}></span>
+                <span class="el-dev">{e.dev}</span>
+                <span class="el-name">{e.name} · {e.en}</span>
+              </div>
+            ))}
           </div>
-        </div>
+        )}
       </div>
-    ) : (
-      <div class="hero-inner">
-        <img class="hero-photo" src="/assets/ashish.jpg" alt="Ashish Anant" />
-        <div class="hero-text">
-          <h1>Awaken the Shakti within.</h1>
-          <p class="lead">Ancient wisdom rooted in the Yogic and Tantric traditions — for body, mind and spirit.</p>
-          <div class="hero-cta">
-            {site.heroYouTubeCta ? (
-              <>
-                <a class="btn red" href={yt} target="_blank" rel="noopener"><i class="ti ti-brand-youtube" aria-hidden="true"></i> Watch on YouTube</a>
-                <a class="btn teal ghost-teal" href="/sessions/yoga/">Join FREE</a>
-              </>
-            ) : (
-              <a class="btn teal" href="/sessions/yoga/">Join FREE</a>
-            )}
-          </div>
+      <div class="th-text">
+        <div class="th-kicker">Yoga · Pranayama · Tantra</div>
+        <h1>Find your balance through the five elements.</h1>
+        <p class="th-lead">Authentic Yoga, Pranayama and Tantra, taught live in small groups by a family of teachers.</p>
+        <div class="th-cta">
+          <a class="btn gold" href={trial}>Book a FREE trial class</a>
+          <a class="btn ghost-light" href="/offerings/">See our offerings</a>
         </div>
+        <p class="th-note">Live classes Mon · Wed · Fri, in India and US mornings. Times are shown in your own time zone.</p>
       </div>
-    )}
+    </div>
   </section>
 
-  <section class="section alt">
+  <section class="section">
     <div class="inner intro">
       <div class="atha"><span class="dev">अथ</span> Tattva Shakti Yoga</div>
       <p class="lead-line">Tattva Shakti Yoga is a space to come back to yourself — to restore your natural state of balance, and create the conditions for healing.</p>
-      <p>Through movement, breath, stillness and the practical wisdom of the classical yogic texts, the journey begins with the body and breath — and gradually turns awareness towards the deeper dimensions of our being. Grounded, systematic and unhurried, and accessible to all ages and levels, from first steps to seasoned practice.</p>
-      <div class="cta-row"><a class="btn ghost" href="/about/">Know more →</a></div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="inner">
-      <div class="kicker">Restore your natural balance</div>
-      <h2>What your practice supports</h2>
-      <div class="rule"></div>
-      <div class="grid cols-4">
-        <div class="bcard"><h3>Stronger body</h3><div class="bchips">Strength · Flexibility · Mobility</div><p>Build strength, ease stiffness and joint tightness, and move with greater stability and freedom.</p></div>
-        <div class="bcard"><h3>Balanced energy</h3><div class="bchips">Breath · Vitality · Balance</div><p>Deepen breath awareness and bring greater balance to your energy through conscious yogic practice.</p></div>
-        <div class="bcard"><h3>Calmer mind</h3><div class="bchips">Stress · Sleep · Focus · Calm</div><p>Release accumulated stress, support restful sleep, and cultivate focus, clarity and inner calm.</p></div>
-        <div class="bcard"><h3>Metabolic &amp; hormonal wellbeing</h3><div class="bchips">Metabolism · Blood sugar · BP · Hormones</div><p>A supportive, complementary practice for metabolic, cardiovascular and hormonal health.</p></div>
-      </div>
-      <div class="cta-row"><a class="btn" href="/sessions/">Explore the practice →</a></div>
+      <p>Every class works with the Pancha Tattvas, the five elements of earth, water, fire, air and space, in the body and the mind. You learn not just what to practise, but why it helps and how to fit it to your own make-up. Grounded, systematic and unhurried, from first steps to seasoned practice.</p>
+      <div class="cta-row"><a class="btn ghost" href="/about/">Why Tattva Shakti Yoga →</a></div>
     </div>
   </section>
 
   <section class="section alt">
     <div class="inner">
-      <div class="kicker">Ways to practise</div>
+      <div class="kicker">What makes us different</div>
+      <h2>Taught live, by teachers who know you</h2>
       <div class="rule"></div>
       <div class="grid cols-3">
-        <div class="card">
-          <span class="badge">Live · Weekly</span>
-          <h3>Yoga Sessions</h3>
-          <div class="price-mini" data-sched={morning.key}><span class="was" data-f="was" hidden={!morning.was}>{money(morning.was)}</span><span class="free" data-f="now">{morning.now}</span></div>
-          <p>Live, guided practice — experience transformation through breath, movement and stillness, in real time, together.</p>
-          <a class="btn ghost" href="/sessions/yoga/">Learn more →</a>
-        </div>
-        <div class="card">
-          <span class="badge">Free workshop</span>
-          <h3>Nadi Shodhana — The Healing Breath</h3>
-          <p>The yogic cleansing breath that calms the nerves, clears the mind, and prepares the body to heal.</p>
-          <a class="btn ghost" href="/nadi-shodhana/">Learn more →</a>
-        </div>
-        <div class="card">
-          <span class="badge">Complimentary</span>
-          <h3>Guides &amp; resources</h3>
-          <p>Simple yet powerful tools — starting with the Yogic Breathing Guide.</p>
-          <a class="btn ghost" href="/resources/">Browse resources →</a>
-        </div>
+        {usps.map((u, i) => (
+          <div class={`uspcard${i === 0 ? ' first' : ''}`}><h3>{u.t}</h3><p>{u.d}</p></div>
+        ))}
       </div>
     </div>
   </section>
 
   <section class="section">
     <div class="inner">
-      <div class="kicker">In their words</div>
+      <div class="kicker">Your path</div>
+      <h2>Each step brings a deeper benefit</h2>
       <div class="rule"></div>
-      <div class="tcarousel">
-        <button class="tnav tprev" type="button" aria-label="Previous testimonials">‹</button>
-        <div class="tctrack" id="tctrack" tabindex="0" role="region" aria-label="Testimonials">
-          {testimonials.filter((t) => t.home !== false).map((t) => (
-            <div class="tcard">
-              <div class="q">“{t.quote}”</div>
-              <div class="who">{t.photo ? (<img src={t.photo} alt={t.name} />) : (<span class="avatar" aria-hidden="true">{t.name.charAt(0)}</span>)}<div><b>{t.name}</b><span>{t.place}</span></div></div>
-            </div>
-          ))}
-        </div>
-        <button class="tnav tnext" type="button" aria-label="Next testimonials">›</button>
-      </div>
-      <div class="tdots" id="tdots" role="tablist" aria-label="Testimonials"></div>
-      <div class="cta-row"><a class="btn ghost" href="/testimonials/">Read all →</a></div>
-
-      <script is:inline>
-        (function () {
-          var track = document.getElementById('tctrack'); if (!track) return;
-          var cards = [].slice.call(track.querySelectorAll('.tcard'));
-          var prev = document.querySelector('.tprev'), next = document.querySelector('.tnext');
-          var dotsWrap = document.getElementById('tdots');
-          cards.forEach(function (c, i) {
-            var b = document.createElement('button'); b.setAttribute('role', 'tab');
-            b.setAttribute('aria-label', 'Go to testimonial ' + (i + 1));
-            b.addEventListener('click', function () { track.scrollTo({ left: c.offsetLeft - track.offsetLeft, behavior: 'smooth' }); });
-            dotsWrap.appendChild(b);
-          });
-          var dots = [].slice.call(dotsWrap.children);
-          function step() { return cards[0].getBoundingClientRect().width + 18; }
-          if (prev) prev.addEventListener('click', function () { track.scrollBy({ left: -step(), behavior: 'smooth' }); });
-          if (next) next.addEventListener('click', function () { track.scrollBy({ left: step(), behavior: 'smooth' }); });
-          function update() {
-            var i = Math.round(track.scrollLeft / step());
-            i = Math.max(0, Math.min(cards.length - 1, i));
-            dots.forEach(function (d, di) { d.setAttribute('aria-selected', di === i ? 'true' : 'false'); });
-            if (prev) prev.disabled = track.scrollLeft <= 2;
-            if (next) next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
-          }
-          track.addEventListener('scroll', function () { window.requestAnimationFrame(update); }, { passive: true });
-          window.addEventListener('resize', update); update();
-        })();
-      </script>
+      <ol class="steps">
+        {path.map((s, i) => (
+          <li class={s.main ? 'main' : ''}>
+            <a href={`/offerings/${s.href}`}>
+              <span class="snum">{i + 1}</span>
+              <span class="sstep">{s.step}</span>
+              <b class="sname">{s.name}</b>
+              <span class="sgain">{s.gain.join(' · ')}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+      <div class="cta-row"><a class="btn" href="/offerings/">See all offerings and prices →</a></div>
     </div>
   </section>
 
-  <script>
-    const hm = document.getElementById('heroMedia');
-    if (hm) {
-      const v = hm.querySelector('video');
-      if (v) {
-        v.addEventListener('ended', () => hm.classList.add('ended'));
-        const p = v.play();
-        if (p && p.catch) p.catch(() => hm.classList.add('ended'));
+  <section class="section alt">
+    <div class="inner">
+      <div class="kicker">Coming up</div>
+      <h2>FREE workshops</h2>
+      <div class="rule"></div>
+      <div class="wslist" id="wslist" data-events={eventsUrl}>
+        <p class="wsnone" id="wsnone">New dates are announced on the <a href="/events/">Schedule</a> page and in our WhatsApp community.</p>
+      </div>
+      <div class="cta-row"><a class="btn ghost" href="/events/">Full schedule →</a></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="inner">
+      <div class="kicker">A family of teachers</div>
+      <h2>Learn from teachers in a living lineage</h2>
+      <div class="rule"></div>
+      <div class="tstrip">
+        {teachers.map((t) => (
+          <a class="tchip" href={`/teachers/#${t.id}`}>
+            {t.photo ? <img src={t.photo} alt="" loading="lazy" /> : <span class="ph"><img src="/assets/brand/emblem-128.png" alt="" /></span>}
+            <b>{t.name.split(' ')[0]}</b>
+          </a>
+        ))}
+      </div>
+      <p class="lineage-line">Disciples of Ma Shakti Devpriya Anandnath ji and Acharya Agyaatadarshan Anandnath ji. <a href="/lineage/">Our lineage →</a></p>
+      <div class="cta-row"><a class="btn ghost" href="/teachers/">Meet the teachers →</a></div>
+    </div>
+  </section>
+
+  {homeTestimonials.length > 0 && (
+    <section class="section alt">
+      <div class="inner">
+        <div class="kicker">In their words</div>
+        <div class="rule"></div>
+        <div class="tcarousel">
+          <button class="tnav tprev" type="button" aria-label="Previous testimonials">‹</button>
+          <div class="tctrack" id="tctrack" tabindex="0" role="region" aria-label="Testimonials">
+            {homeTestimonials.map((t) => (
+              <div class="tcard">
+                <div class="q">“{t.quote}”</div>
+                <div class="who">{t.photo ? (<img src={t.photo} alt={t.name} />) : (<span class="avatar" aria-hidden="true">{t.name.charAt(0)}</span>)}<div><b>{t.name}</b><span>{t.place}</span></div></div>
+              </div>
+            ))}
+          </div>
+          <button class="tnav tnext" type="button" aria-label="Next testimonials">›</button>
+        </div>
+        <div class="tdots" id="tdots" role="tablist" aria-label="Testimonials"></div>
+        <div class="cta-row"><a class="btn ghost" href="/testimonials/">Read all →</a></div>
+      </div>
+    </section>
+  )}
+
+  <section class="endband">
+    <div class="inner">
+      <h2>Not sure where to begin?</h2>
+      <p>Start with a FREE class or a FREE workshop. Your teacher will suggest the next step.</p>
+      <div class="th-cta center">
+        <a class="btn gold" href={trial}>Book a FREE trial class</a>
+        <a class="btn ghost-light" href={site.whatsappDirect} target="_blank" rel="noopener">Ask us on WhatsApp</a>
+      </div>
+      <div class="signoff">॥ Shivoham ॥</div>
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      var track = document.getElementById('tctrack'); if (!track) return;
+      var cards = [].slice.call(track.querySelectorAll('.tcard'));
+      var prev = document.querySelector('.tprev'), next = document.querySelector('.tnext');
+      var dotsWrap = document.getElementById('tdots');
+      cards.forEach(function (c, i) {
+        var b = document.createElement('button'); b.setAttribute('role', 'tab');
+        b.setAttribute('aria-label', 'Go to testimonial ' + (i + 1));
+        b.addEventListener('click', function () { track.scrollTo({ left: c.offsetLeft - track.offsetLeft, behavior: 'smooth' }); });
+        dotsWrap.appendChild(b);
+      });
+      var dots = [].slice.call(dotsWrap.children);
+      function step() { return cards[0].getBoundingClientRect().width + 18; }
+      if (prev) prev.addEventListener('click', function () { track.scrollBy({ left: -step(), behavior: 'smooth' }); });
+      if (next) next.addEventListener('click', function () { track.scrollBy({ left: step(), behavior: 'smooth' }); });
+      function update() {
+        var i = Math.round(track.scrollLeft / step());
+        i = Math.max(0, Math.min(cards.length - 1, i));
+        dots.forEach(function (d, di) { d.setAttribute('aria-selected', di === i ? 'true' : 'false'); });
+        if (prev) prev.disabled = track.scrollLeft <= 2;
+        if (next) next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
       }
-    }
+      track.addEventListener('scroll', function () { window.requestAnimationFrame(update); }, { passive: true });
+      window.addEventListener('resize', update); update();
+    })();
   </script>
-  <ScheduleFeed />
+
+  <script is:inline>
+    // Next FREE workshops from the YS Events sheet (Events tab): up to 3 upcoming, not cancelled.
+    (function () {
+      var box = document.getElementById('wslist'); if (!box) return;
+      var url = box.getAttribute('data-events'); if (!url) return;
+      var IST = 330, MON = { jan:0,feb:1,mar:2,apr:3,may:4,jun:5,jul:6,aug:7,sep:8,oct:9,nov:10,dec:11 };
+      function csv(t) { var rows = [], row = [], cur = '', q = false;
+        for (var i = 0; i < t.length; i++) { var c = t[i];
+          if (q) { if (c === '"') { if (t[i+1] === '"') { cur += '"'; i++; } else q = false; } else cur += c; }
+          else if (c === '"') q = true; else if (c === ',') { row.push(cur); cur = ''; }
+          else if (c === '\n') { row.push(cur); rows.push(row); row = []; cur = ''; } else if (c !== '\r') cur += c; }
+        if (cur !== '' || row.length) { row.push(cur); rows.push(row); } return rows; }
+      function col(o, n) { for (var k in o) if (k.indexOf(n) === 0) return o[k]; return ''; }
+      function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c]; }); }
+      function parseTime(s) { var m = String(s).match(/(\d{1,2})(?::(\d{2}))?\s*(AM|PM)/i); if (!m) return { h: 19, m: 0 };
+        var h = +m[1] % 12; if (m[3].toUpperCase() === 'PM') h += 12; return { h: h, m: +(m[2] || 0) }; }
+      function fmt(t, tz) { var o = { weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', hour12: true }; if (tz) o.timeZone = tz;
+        return new Intl.DateTimeFormat('en-GB', o).format(t).replace(',', ''); }
+      fetch(url + (url.indexOf('?') > -1 ? '&' : '?') + 'cb=' + Date.now()).then(function (r) { return r.ok ? r.text() : Promise.reject(); }).then(function (txt) {
+        var rows = csv(txt), h = rows.findIndex(function (r) { var l = r.map(function (x) { return x.toLowerCase().trim(); }); return l.some(function (x) { return x.indexOf('title') === 0; }) && l.some(function (x) { return x.indexOf('date') === 0; }); });
+        if (h < 0) return; var H = rows[h].map(function (x) { return x.toLowerCase().trim(); }), now = new Date(), list = [];
+        rows.slice(h + 1).forEach(function (r) { var o = {}; H.forEach(function (k, i) { o[k] = (r[i] || '').trim(); });
+          if ((col(o, 'status') || '').toLowerCase() === 'cancelled') return;
+          var ty = (col(o, 'type') || '').toLowerCase(); if (ty && ty !== 'workshop') return;
+          var ds = col(o, 'date'), m = ds.match(/^(\d{1,2})[-\/\s]([A-Za-z]{3,})[-\/\s](\d{4})$/), y, mo, d;
+          if (m && MON[m[2].slice(0,3).toLowerCase()] != null) { d = +m[1]; mo = MON[m[2].slice(0,3).toLowerCase()]; y = +m[3]; }
+          else if ((m = ds.match(/^(\d{4})-(\d{2})-(\d{2})$/))) { y = +m[1]; mo = +m[2] - 1; d = +m[3]; } else return;
+          var tm = parseTime(col(o, 'time')), t = new Date(Date.UTC(y, mo, d, tm.h, tm.m) - IST * 60000); if (t < now) return;
+          list.push({ t: t, title: col(o, 'title') || 'Workshop', mode: col(o, 'location') }); });
+        list.sort(function (a, b) { return a.t - b.t; }); list = list.slice(0, 3); if (!list.length) return;
+        var nonIST = now.getTimezoneOffset() !== -IST;
+        box.innerHTML = list.map(function (w) {
+          var nadi = /nadi/i.test(w.title), href = nadi ? '/nadi-shodhana/register/?src=Home' : '/events/';
+          return '<a class="wscard" href="' + href + '"><span class="wsbadge">FREE</span><b>' + esc(w.title) + '</b>' +
+            '<span class="wswhen">' + esc(fmt(w.t, 'Asia/Kolkata')) + ' IST</span>' +
+            (nonIST ? '<span class="wslocal">Your time: ' + esc(fmt(w.t)) + '</span>' : '') +
+            '<span class="wsgo">' + (nadi ? 'Register →' : 'Details →') + '</span></a>';
+        }).join('');
+      }).catch(function () {});
+    })();
+  </script>
 </Base>
+
+<style>
+  .tsy-hero { background: radial-gradient(ellipse at 30% 40%, #7d1a2c 0%, var(--maroon-deep) 62%, #33070f 100%); color: #FAF6EF; }
+  .th-inner { max-width: 1120px; margin: 0 auto; padding: 34px 22px 42px; display: flex; flex-direction: column; align-items: center; gap: 26px; text-align: center; }
+  .th-media { width: 100%; max-width: 420px; }
+  .th-video { width: 100%; border-radius: 18px; display: block; }
+  .th-kicker { font-size: 11.5px; letter-spacing: .22em; text-transform: uppercase; color: #E3C77E; margin-bottom: 10px; }
+  .th-text h1 { font-family: 'Marcellus', Georgia, serif; font-weight: 400; font-size: clamp(30px, 6vw, 48px); line-height: 1.15; margin: 0 0 14px; color: #FFF8EC; }
+  .th-lead { font-size: clamp(16px, 3.4vw, 19px); font-weight: 300; line-height: 1.6; margin: 0; color: #F3E6D3; }
+  .th-cta { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-top: 24px; }
+  .th-cta .btn { font-size: 16px; padding: 13px 24px; }
+  .btn.gold { background: var(--gold); border-color: var(--gold); color: #3A2A08; }
+  .btn.ghost-light { background: transparent; color: #FFF8EC; border-color: rgba(255,248,236,.6); }
+  .btn.ghost-light:hover { border-color: #FFF8EC; }
+  .th-note { font-size: 13px; color: #E9D8BF; margin: 16px 0 0; line-height: 1.6; }
+
+  /* The tattva wheel: emblem in the centre, the five elements around it, lighting up in the order of creation */
+  .wheel { position: relative; width: min(76vw, 380px); aspect-ratio: 1; margin: 0 auto; }
+  .halo { position: absolute; inset: 14%; border-radius: 50%; border: 1px solid rgba(227,199,126,.35); box-shadow: 0 0 0 1px rgba(227,199,126,.08) inset; }
+  .w-emblem { position: absolute; left: 50%; top: 50%; width: 38%; height: auto; transform: translate(-50%, -50%); border-radius: 50%; filter: drop-shadow(0 0 0 rgba(227,199,126,0)); animation: settle 10s ease-in-out infinite; }
+  .el { position: absolute; width: 30%; display: flex; flex-direction: column; align-items: center; gap: 2px; opacity: .28; animation: glow 10s ease-in-out infinite; animation-delay: calc(var(--i) * 1.3s); }
+  .el-shape { width: 34%; display: block; }
+  .el-shape :global(svg) { width: 100%; height: auto; display: block; }
+  .el-dev { font-family: 'Mukta', sans-serif; font-size: clamp(14px, 3.6vw, 18px); color: #FFF8EC; line-height: 1.1; }
+  .el-name { font-size: clamp(9.5px, 2.4vw, 11px); letter-spacing: .08em; color: #E9D8BF; white-space: nowrap; }
+  /* pentagon positions, space at the top, then clockwise */
+  .el-akasha  { left: 35%; top: -1%; }
+  .el-vayu    { left: 70%; top: 24%; }
+  .el-agni    { left: 58%; top: 66%; }
+  .el-jala    { left: 12%; top: 66%; }
+  .el-prithvi { left: 0%;  top: 24%; }
+  .el-akasha .el-shape  { color: #B9B4E0; }
+  .el-vayu .el-shape    { color: #8FB7D6; }
+  .el-agni .el-shape    { color: #F07A4F; }
+  .el-jala .el-shape    { color: #E8EEF2; }
+  .el-prithvi .el-shape { color: #E7C14B; }
+  @keyframes glow { 0% { opacity: .28; transform: scale(.96); } 8% { opacity: 1; transform: scale(1.04); } 55% { opacity: 1; transform: scale(1); } 88% { opacity: .28; transform: scale(.96); } 100% { opacity: .28; } }
+  @keyframes settle { 0%, 52% { filter: drop-shadow(0 0 0 rgba(227,199,126,0)); transform: translate(-50%, -50%) scale(1); } 64% { filter: drop-shadow(0 0 22px rgba(227,199,126,.75)); transform: translate(-50%, -50%) scale(1.06); } 80%, 100% { filter: drop-shadow(0 0 6px rgba(227,199,126,.25)); transform: translate(-50%, -50%) scale(1); } }
+  @media (prefers-reduced-motion: reduce) { .el, .w-emblem { animation: none; opacity: 1; } }
+
+  @media (min-width: 860px) {
+    .th-inner { flex-direction: row; text-align: left; gap: 54px; padding: 54px 22px 60px; }
+    .th-media { flex: 0 0 44%; max-width: 460px; }
+    .th-text { flex: 1; }
+    .th-cta { justify-content: flex-start; }
+  }
+
+  .uspcard { background: #fff; border: .5px solid var(--line); border-radius: 14px; padding: 18px 18px 16px; text-align: left; }
+  .section.alt .uspcard { background: var(--cream); }
+  .uspcard h3 { font-family: 'Marcellus', Georgia, serif; font-weight: 400; font-size: 19px; color: var(--maroon); margin: 0 0 6px; }
+  .uspcard p { font-size: 14px; line-height: 1.6; color: #4a4640; margin: 0; }
+  .uspcard.first { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold) inset; }
+
+  .steps { list-style: none; padding: 0; margin: 0 auto; max-width: 1040px; display: grid; gap: 12px; grid-template-columns: 1fr; text-align: left; }
+  @media (min-width: 720px) { .steps { grid-template-columns: repeat(4, 1fr); align-items: end; } .steps li:nth-child(1) a { min-height: 150px; } .steps li:nth-child(2) a { min-height: 175px; } .steps li:nth-child(3) a { min-height: 200px; } .steps li:nth-child(4) a { min-height: 225px; } }
+  .steps a { display: flex; flex-direction: column; gap: 4px; background: #fff; border: .5px solid var(--line); border-radius: 14px; padding: 16px; text-decoration: none; color: var(--ink); height: 100%; box-sizing: border-box; }
+  .steps a:hover { border-color: var(--maroon); }
+  .steps li.main a { border: 1.5px solid var(--maroon); }
+  .snum { width: 28px; height: 28px; border-radius: 50%; background: var(--maroon); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 500; }
+  .sstep { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold-ink); margin-top: 6px; }
+  .sname { font-family: 'Marcellus', Georgia, serif; font-weight: 400; font-size: 20px; color: var(--maroon); }
+  .sgain { font-size: 13px; line-height: 1.55; color: #4a4640; }
+
+  .wslist { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; max-width: 980px; margin: 0 auto; }
+  .wslist :global(.wscard) { flex: 1 1 260px; max-width: 320px; }
+  .wsnone { font-size: 15px; color: #4a4640; }
+  .wsnone a { color: var(--maroon); }
+  .wslist :global(.wscard) { display: flex; flex-direction: column; gap: 4px; text-align: left; background: var(--cream); border: .5px solid var(--line); border-radius: 14px; padding: 16px; text-decoration: none; color: var(--ink); }
+  .wslist :global(.wscard:hover) { border-color: var(--maroon); }
+  .wslist :global(.wsbadge) { align-self: flex-start; font-size: 11px; color: #1a6b45; background: #E3F2EA; padding: 2px 10px; border-radius: 20px; }
+  .wslist :global(.wscard b) { font-weight: 500; font-size: 16px; }
+  .wslist :global(.wswhen) { font-size: 14px; color: var(--maroon); }
+  .wslist :global(.wslocal) { font-size: 12.5px; color: var(--muted); }
+  .wslist :global(.wsgo) { margin-top: 6px; font-size: 14px; font-weight: 500; color: var(--maroon); }
+
+  .tstrip { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
+  .tchip { display: flex; flex-direction: column; align-items: center; gap: 6px; text-decoration: none; color: var(--ink); font-size: 14px; width: 86px; }
+  .tchip img, .tchip .ph { width: 78px; height: 78px; border-radius: 50%; object-fit: cover; border: 2px solid var(--gold); background: #fff; display: flex; align-items: center; justify-content: center; }
+  .tchip .ph img { width: 46px; height: 46px; border: 0; }
+  .tchip b { font-weight: 500; }
+  .lineage-line { font-size: 14.5px; color: #4a4640; margin: 18px auto 0; max-width: 640px; line-height: 1.7; }
+  .lineage-line a { color: var(--maroon); }
+
+  .section .kicker { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-ink); margin-bottom: 6px; }
+  .cta-row { margin-top: 22px; }
+  .endband { background: var(--maroon-deep); color: #FAF6EF; padding: 44px 0 40px; text-align: center; }
+  .endband .inner { max-width: 760px; margin: 0 auto; padding: 0 22px; }
+  .endband h2 { font-family: 'Marcellus', Georgia, serif; font-weight: 400; font-size: clamp(24px, 5vw, 32px); margin: 0 0 8px; color: #FFF8EC; }
+  .endband p { font-size: 16px; color: #F3E6D3; margin: 0; line-height: 1.6; }
+  .th-cta.center { justify-content: center; }
+  .signoff { margin-top: 22px; letter-spacing: .16em; font-size: 13px; color: #E3C77E; }
+</style>

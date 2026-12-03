@@ -1,0 +1,87 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site.js';
+import { slots, classShape } from '../data/offerings.js';
+// FAQ, Dec 2026. Only settled answers appear here. Open points (payments, refunds, pauses, recordings,
+// pregnancy, children) are tracked as decisions in the Offerings Framework doc (Go-live tab) and added once agreed.
+const india = slots.find((s) => s.key === 'india');
+const us = slots.find((s) => s.key === 'us');
+const groups = [
+  { title: 'Getting started', items: [
+    { q: 'Who are the classes for?', a: 'Adults at every level, from people taking their very first steps in Yoga to seasoned practitioners who want to go deeper. The practice meets you where you are.' },
+    { q: 'How do I start?', a: 'Book one <b>FREE</b> Pancha Tattva Yoga (Basic) class in either slot, or join a <b>FREE</b> workshop such as The Breath or Nadi Shodhana. Your teacher will suggest the next step. <a href="/sessions/yoga/">Book a FREE trial class →</a>' },
+    { q: 'Do I need any experience?', a: 'No. Mondays are general full-body classes where newcomers join, and your teacher will show you easier versions of every pose.' },
+    { q: 'What do I need for an online class?', a: 'A yoga mat, a quiet space with room to stretch, comfortable clothes, and a phone, tablet or laptop with a camera and a steady internet connection. Practise on a light stomach, about two hours after a meal.' }
+  ]},
+  { title: 'Classes', items: [
+    { q: 'When are the classes?', a: `Monday, Wednesday and Friday, in two slots: the India morning at ${india.label} (in ${india.lang}) and the US morning at ${us.label} (in ${us.lang}). The <a href="/offerings/#classes">Offerings page</a> shows both in your own time zone.` },
+    { q: 'How long is a class, and what happens in it?', a: `Each class is ${classShape}` },
+    { q: 'How many people are in a class?', a: 'No more than 20, so your teacher can see everyone and correct you by name.' },
+    { q: 'Should I keep my camera on?', a: 'We recommend it, so your teacher can watch your practice and keep you safe. It is your choice.' },
+    { q: 'What is taught each week?', a: 'Mondays are a full-body class. Wednesdays focus on one part of the body (for example the spine, or the hips) and Fridays on one practice (for example balance, or pranayama). The themes follow a fixed monthly plan, so each week builds on the last.' },
+    { q: 'I missed my class. What can I do?', a: 'Join the other slot the same day.' },
+    { q: 'How do I get the joining link?', a: 'Once you have booked, you receive the joining link on WhatsApp before each class.' },
+    { q: 'Who teaches the classes?', a: 'Each slot has its own small team of teachers who know the plan and know you. <a href="/teachers/">Meet the teachers →</a>' }
+  ]},
+  { title: 'Health and safety', items: [
+    { q: 'I have a health condition. Can I join?', a: 'Please tell your teacher about any health condition before your first class, so they can adapt the practice for you. Yoga supports medical care but does not replace it. For heart conditions, high blood pressure and similar, please check with your doctor first. Your health details stay with your teacher.' },
+    { q: 'Can I get one-to-one guidance?', a: 'Yes. Personal guidance and Yoga therapy always start with a consultation and a written plan. <a href="/offerings/#personal">See 1:1 options →</a>' }
+  ]},
+  { title: 'Workshops, courses and retreats', items: [
+    { q: 'Which workshops are FREE?', a: 'The Breath, Nadi Shodhana · The Healing Breath, Yoga Nidra and Women Wellness Awareness are FREE. Pancha Mahabhuta Shakti Kriya is a paid weekend workshop. <a href="/events/">See upcoming dates →</a>' },
+    { q: 'Who can join a course?', a: 'Each course lists who can join on the <a href="/offerings/#courses">Offerings page</a>. For example, Pranayama and Chanting is for those who have learnt Nadi Shodhana with us.' },
+    { q: 'Do you run retreats?', a: 'Yes: an online home retreat, weekend retreats in India, a Himalayan retreat at Anand Shakti Ashram and a women\'s retreat. Dates are announced once each venue is booked. <a href="/offerings/#retreats">See retreats →</a>' },
+    { q: 'Do you offer sessions for companies?', a: 'Yes: live workshops and webinars for teams, online or on-site, quoted on request. <a href="/offerings/#corporate">See the corporate menu →</a>' }
+  ]},
+  { title: 'Prices and membership', items: [
+    { q: 'How much does it cost?', a: 'All prices are on the <a href="/offerings/">Offerings page</a>, in ₹ for visitors in India and in $ everywhere else. You can switch the currency on the page.' },
+    { q: 'How do payments, pauses and refunds work?', a: `We will publish the details here before membership opens. Until then, please <a href="${site.whatsappDirect}" target="_blank" rel="noopener">message us on WhatsApp</a>.` }
+  ]},
+  { title: 'About us', items: [
+    { q: 'What does Tattva Shakti Yoga mean?', a: 'Tattva means the true essence of things: the elements of existence. Shakti is the dynamic power of life. Our practice works with the Pancha Tattvas, the five elements, in body and mind. <a href="/about/">Read more →</a>' },
+    { q: 'Which tradition do you follow?', a: 'Our teachers are disciples of Ma Shakti Devpriya Anandnath ji and Acharya Agyaatadarshan Anandnath ji, in the Guru–Shishya Parampara. <a href="/lineage/">Our lineage →</a>' }
+  ]}
+];
+const strip = (h) => h.replace(/<[^>]+>/g, '').replace(/\s*→/g, '').replace(/\s+/g, ' ').trim();
+const ld = JSON.stringify({
+  '@context': 'https://schema.org', '@type': 'FAQPage',
+  mainEntity: groups.flatMap((g) => g.items).map((i) => ({ '@type': 'Question', name: i.q, acceptedAnswer: { '@type': 'Answer', text: strip(i.a) } }))
+});
+---
+<Base title="FAQ · Tattva Shakti Yoga" description="Answers to common questions about Tattva Shakti Yoga: starting with a FREE class, class times in your time zone, what you need, health, workshops, courses and prices." active="/faq/">
+  <main class="wrap page">
+    <div class="kicker">Questions</div>
+    <h1>Frequently asked questions</h1>
+    <p class="hero-tag">Can't find your answer? <a href={site.whatsappDirect} target="_blank" rel="noopener" style="color:var(--maroon)">Message us on WhatsApp</a> and we'll reply the same day where we can.</p>
+
+    <nav class="faqjump" aria-label="FAQ sections">
+      {groups.map((g, i) => <a href={`#faq-${i}`}>{g.title}</a>)}
+    </nav>
+
+    {groups.map((g, i) => (
+      <div class="section" id={`faq-${i}`}>
+        <h2>{g.title}</h2>
+        <div class="faq">
+          {g.items.map((it) => (
+            <details>
+              <summary>{it.q}</summary>
+              <p set:html={it.a}></p>
+            </details>
+          ))}
+        </div>
+      </div>
+    ))}
+
+    <div class="section">
+      <div class="cta-row"><a class="cta" href="/sessions/yoga/">Book a FREE trial class</a> <a class="cta gold" href="/offerings/">See our offerings</a></div>
+    </div>
+  </main>
+  <script type="application/ld+json" set:html={ld}></script>
+  <style>
+    .faqjump { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+    .faqjump a { font-size: 13px; color: var(--maroon); background: #fff; border: .5px solid var(--line); border-radius: 20px; padding: 6px 12px; text-decoration: none; }
+    .faqjump a:hover { border-color: var(--maroon); }
+    .faq :global(details p a) { color: var(--maroon); }
+    .cta-row { display: flex; gap: 10px; flex-wrap: wrap; }
+  </style>
+</Base>

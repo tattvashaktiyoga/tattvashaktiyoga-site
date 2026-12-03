@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { teachers } from '../data/teachers.js';
+import Leaf from '../components/Leaf.astro';
 // Content: Alpna's inputs (04_Content/Inputs from Alpna: About Tattva Shakti Yoga, AboutTSY_3), Dec 2026.
 const tiers = [
   { n: 1, name: "Purusha", note: "pure consciousness, the witness" },
@@ -17,9 +18,17 @@ let count = 0;
 ---
 <Base title="About · Tattva Shakti Yoga" description="Tattva Shakti Yoga: a space for sincere practitioners to learn authentic Yoga, rooted in the Yogic and Tantric traditions and the Guru–Shishya Parampara." active="/about/">
   <main class="wrap page about">
-    <figure class="about-hero"><img src="/assets/about-hero.jpg" alt="A serene Himalayan sunrise over misty hills with a temple diya and flowers" /></figure>
-    <div class="kicker">Guru–Shishya Parampara</div>
-    <h1>About Tattva Shakti Yoga</h1>
+    <div class="about-top">
+      <figure class="about-painting">
+        <img src="/assets/tattva-painting-sonal.jpg" width="900" height="900" alt="Painting of the five elements: fire, water, earth, air and space flowing around two figures" />
+        <figcaption><i>The Power of Five Elements</i>, a painting by Sonal, a Tattva Shakti Vigyaan practitioner.</figcaption>
+      </figure>
+      <div class="about-title">
+        <div class="kicker">Guru–Shishya Parampara</div>
+        <h1>About Tattva Shakti Yoga</h1>
+        <p class="hero-tag">Authentic Yoga, Pranayama and Tantra, rooted in the Pancha Tattvas, the five elements of earth, water, fire, air and space.</p>
+      </div>
+    </div>
 
     <div class="section">
       <h2>What is Tattva Shakti Yoga</h2>
@@ -32,10 +41,6 @@ let count = 0;
 
     <div class="section">
       <h2>Why is it called Tattva Shakti Yoga</h2>
-      <figure class="float-figure tattva-fig">
-        <img src="/assets/tattva-painting-sonal.jpg" alt="Painting of the five elements: fire, water, earth, air and space flowing around two figures" />
-        <figcaption><i>The Power of Five Elements</i>, a painting by Sonal, a Tattva Shakti Vigyaan practitioner.</figcaption>
-      </figure>
       <h3>Tattva</h3>
       <p><b>Tattva</b> (तत्त्व) literally means "thatness": truth, or the true essence of things (from <i>tat</i>, "that", with <i>-tva</i>, a suffix denoting quality or state). Across Indian philosophies, tattvas are the fundamental principles or elements of existence that build the universe and shape human experience.</p>
       <p>Systematised by Patanjali, Yoga is a practical, methodical path toward perfection that works through the hierarchy of tattvas, the gross and subtle elements of existence. Rooted in Samkhya philosophy, the Yoga system works within the framework of the <a href="#tattvas">25 tattvas</a>.</p>
@@ -46,11 +51,10 @@ let count = 0;
       </ul>
       <p>Today, Asana and Pranayama are widely practised for physical and mental wellbeing. Yet their benefits become far deeper and more sustainable when practitioners understand what happens beneath the surface. By decoding the underlying processes of <b>Nadi Shuddhi</b> (purification of the energy channels) and <b>Tattva Shuddhi</b> (purification of our physical and mental composite elements), Tattva Shakti Yoga gives sincere learners the clarity to experience these practices in their fullest depth, and weave them into daily life with genuine intention.</p>
       <p>Walking this path through Asana and Pranayama, one can balance the Pancha Mahabhutas (the Pancha Tattvas: Prithvi, Jala, Agni, Vayu and Akasha) in the gross and subtle bodies.</p>
-      <div style="clear:both"></div>
 
       <h3>Shakti</h3>
       <p>In the Yogic and Tantric traditions, <b>Shakti</b> is the dynamic power of life: the force through which consciousness manifests, moves and transforms.</p>
-      <img class="shakti-img" src="/assets/Shloka1.png" alt="Saundarya Lahari, Verse 1, in Sanskrit" />
+      <Leaf leaf="verse" source="सौन्दर्य लहरी" lines={["शिवः शक्त्या युक्तो यदि भवति शक्तः प्रभवितुं", "न चेदेवं देवो न खलु कुशलः स्पन्दितुमपि ।", "अतस्त्वामाराध्यां हरिहरविरिञ्चादिभिरपि प्रणन्तुं", "स्तोतुं वा कथमकृतपुण्यः प्रभवति ॥ १ ॥"]} />
       <p class="verse">"It is through Shakti that Shiva, the pure consciousness, manifests; without Shakti, Shiva cannot even stir. Such is the greatness of the Divine Mother Shakti, worshipped even by the highest of the Gods, that to bow before Her or sing Her praise is itself the fruit of great merit."</p>
       <p class="verse-attr">Saundarya Lahari (Sri Adi Shankaracharya), Verse 1</p>
       <p>Yoga practices at Tattva Shakti Yoga are rooted in the wisdom of the Yogic and Tantric traditions, and guided with the intention to empower you with a deeper understanding and experience of the practices.</p>
@@ -93,13 +97,13 @@ let count = 0;
   </main>
 
   <style>
-    .about-hero { margin: 0 0 22px; border-radius: 16px; overflow: hidden; }
-    .about-hero img { display: block; width: 100%; height: auto; }
+    .about-top { display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center; margin-bottom: 8px; }
+    .about-painting { margin: 0; width: min(78vw, 340px); }
+    .about-painting img { display: block; width: 100%; height: auto; border-radius: 50%; }
+    .about-painting figcaption { font-size: 11.5px; color: var(--muted); line-height: 1.5; margin-top: 8px; text-align: center; }
+    @media (min-width: 760px) { .about-top { flex-direction: row; text-align: left; gap: 40px; } .about-painting { flex: 0 0 320px; } }
     .about h3 { font-family: 'Marcellus', Georgia, serif; font-weight: 400; font-size: 20px; color: var(--maroon); margin: 22px 0 4px; }
     .pullline { font-family: 'Marcellus', Georgia, serif; color: var(--maroon) !important; font-size: 18px !important; }
-    .tattva-fig { max-width: 300px; }
-    .tattva-fig img { border-radius: 50%; }
-    .tattva-fig figcaption { font-size: 11.5px; color: var(--muted); line-height: 1.5; margin-top: 6px; text-align: center; }
     .frames { padding-left: 18px; margin: 10px 0; }
     .frames li { font-size: 15px; line-height: 1.7; color: #4a4640; font-weight: 300; margin-bottom: 6px; }
     .ladder { list-style: none; padding: 0; margin: 14px 0 0; border-top: .5px solid var(--line); }
@@ -115,6 +119,5 @@ let count = 0;
     .tchip .ph img { width: 46px; height: 46px; border: 0; }
     .tchip b { font-weight: 500; }
     .cta.ghostish { background: transparent; color: var(--maroon); border: 1.5px solid var(--maroon); }
-    @media (max-width: 560px) { .tattva-fig { float: none; width: 100%; margin: 6px auto 14px; } }
   </style>
 </Base>
