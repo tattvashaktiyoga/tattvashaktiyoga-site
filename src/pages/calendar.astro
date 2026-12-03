@@ -1,0 +1,124 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site.js';
+import { calendar } from '../data/calendar.js';
+// Calendar of classes, workshops, courses and special days.
+// Source: the "TSY Calendar" tab of the YS Events sheet (site.calendarCsvUrl). Built-in copy = src/data/calendar.js.
+// Past rows hide themselves; rows with "Show on site" = No never appear. The internal "last Sunday" rule is never shown.
+const csvUrl = site.calendarCsvUrl || '';
+const fallback = calendar;
+---
+<Base title="Calendar · Tattva Shakti Yoga" description="Upcoming FREE workshops, courses, classes and special days at Tattva Shakti Yoga, with times in your own time zone." active="/calendar/">
+  <main class="wrap page cal-root">
+    <div class="kicker">What's coming up</div>
+    <h1>Calendar</h1>
+    <p class="hero-tag">FREE workshops, courses, live classes and special days. Times are shown in IST; where a time is set, your own time is shown too.</p>
+
+    <div class="cal-filter" role="group" aria-label="Show">
+      <button type="button" data-f="all" aria-pressed="true">All</button>
+      <button type="button" data-f="Workshop" aria-pressed="false">Workshops</button>
+      <button type="button" data-f="Course" aria-pressed="false">Courses</button>
+      <button type="button" data-f="Class" aria-pressed="false">Classes</button>
+      <button type="button" data-f="Special" aria-pressed="false">Special days</button>
+    </div>
+
+    <div id="cal" class="cal-list" aria-live="polite"></div>
+    <p class="cal-none" id="calNone" hidden>No dates in this view yet. New dates are announced in our WhatsApp community.</p>
+
+    <div class="section">
+      <div class="cta-row"><a class="cta" href="/sessions/register/">Book a FREE class</a> <a class="cta gold" href="/offerings/">See all offerings</a></div>
+    </div>
+  </main>
+
+  <script define:vars={{ csvUrl, fallback }}>
+    (function () {
+      var box = document.getElementById('cal'), none = document.getElementById('calNone');
+      var IST = 330, filter = 'all', rows = [];
+      var MN = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+      var WD = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+      function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]; }); }
+      function csv(t) { var out = [], row = [], cur = '', q = false;
+        for (var i = 0; i < t.length; i++) { var c = t[i];
+          if (q) { if (c === '"') { if (t[i+1] === '"') { cur += '"'; i++; } else q = false; } else cur += c; }
+          else if (c === '"') q = true; else if (c === ',') { row.push(cur); cur = ''; }
+          else if (c === '\n') { row.push(cur); out.push(row); row = []; cur = ''; } else if (c !== '\r') cur += c; }
+        if (cur !== '' || row.length) { row.push(cur); out.push(row); } return out; }
+      function fromCsv(t) {
+        var r = csv(t), h = r.findIndex(function (x) { return x.some(function (v) { return v.trim().toLowerCase() === 'date'; }) && x.some(function (v) { return v.trim().toLowerCase() === 'title'; }); });
+        if (h < 0) return null;
+        var H = r[h].map(function (v) { return v.trim().toLowerCase(); });
+        var map = { 'date': 'date', 'end date': 'end', 'shown as': 'shown', 'time': 'time', 'title': 'title', 'type': 'type', 'price': 'price', 'register': 'register', 'teachers': 'teachers', 'status': 'status', 'show on site': 'show', 'notes': 'notes' };
+        return r.slice(h + 1).map(function (x) { var o = {}; H.forEach(function (k, i) { if (map[k]) o[map[k]] = (x[i] || '').trim(); }); return o; }).filter(function (o) { return o.date && o.title; });
+      }
+      function ymd(s) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ''); return m ? { y: +m[1], m: +m[2] - 1, d: +m[3] } : null; }
+      function localTime(o) {
+        var m = /^(\d{1,2})(?::(\d{2}))?\s*(AM|PM)\s*IST$/i.exec(o.time || ''), d = ymd(o.date);
+        if (!m || !d || new Date().getTimezoneOffset() === -IST) return '';
+        var h = +m[1] % 12 + (m[3].toUpperCase() === 'PM' ? 12 : 0);
+        var t = new Date(Date.UTC(d.y, d.m, d.d, h, +(m[2] || 0)) - IST * 60000);
+        return 'Your time: ' + new Intl.DateTimeFormat(undefined, { weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }).format(t);
+      }
+      function when(o) {
+        if (o.shown) return o.shown;
+        var a = ymd(o.date), b = ymd(o.end); if (!a) return o.date;
+        var wa = WD[new Date(Date.UTC(a.y, a.m, a.d)).getUTCDay()];
+        if (b) return wa + ' ' + a.d + '–' + WD[new Date(Date.UTC(b.y, b.m, b.d)).getUTCDay()] + ' ' + b.d + ' ' + MN[b.m].slice(0, 3);
+        return wa + ' ' + a.d + ' ' + MN[a.m].slice(0, 3);
+      }
+      function upcoming(o) {
+        if ((o.show || 'yes').toLowerCase() === 'no' || /cancel/i.test(o.status || '')) return false;
+        var e = ymd(o.end) || ymd(o.date); if (!e) return false;
+        var n = new Date(Date.now() + IST * 60000), today = Date.UTC(n.getUTCFullYear(), n.getUTCMonth(), n.getUTCDate());
+        var last = Date.UTC(e.y, e.m, e.d);
+        if (o.shown && /^starts/i.test(o.shown)) last = Date.UTC(e.y, e.m + 1, 0);   // a course shown by month stays until that month ends
+        return last >= today;
+      }
+      function paint() {
+        var list = rows.filter(upcoming).filter(function (o) { return filter === 'all' || o.type === filter; });
+        none.hidden = list.length > 0;
+        var html = '', month = '';
+        list.forEach(function (o) {
+          var d = ymd(o.date), mk = d ? MN[d.m] + ' ' + d.y : '';
+          if (mk !== month) { html += '<h2 class="cal-month">' + esc(mk) + '</h2>'; month = mk; }
+          var free = /free/i.test(o.price || ''), lt = localTime(o), tbc = /confirm/i.test(o.status || '');
+          html += '<article class="cal-row t-' + esc((o.type || '').toLowerCase()) + '">' +
+            '<div class="cal-when">' + esc(when(o)) + '</div>' +
+            '<div class="cal-what"><span class="cal-type">' + esc(o.type) + '</span>' + (o.price ? '<span class="cal-price' + (free ? ' free' : '') + '">' + esc(o.price) + '</span>' : '') +
+            '<h3>' + esc(o.title) + '</h3>' +
+            (o.time ? '<p class="cal-time">' + esc(o.time) + '</p>' : (tbc ? '' : '')) +
+            (lt ? '<p class="cal-local">' + esc(lt) + '</p>' : '') +
+            (tbc ? '<p class="cal-tbc">' + esc(o.status) + '</p>' : '') +
+            (o.notes && !/^launch|^confirm/i.test(o.notes) ? '<p class="cal-note">' + esc(o.notes) + '</p>' : '') + '</div>' +
+            (o.register ? '<a class="cal-go" href="' + esc(o.register) + '">' + (/register/.test(o.register) ? 'Register' : 'Details') + ' →</a>' : '<span></span>') +
+            '</article>';
+        });
+        box.innerHTML = html;
+      }
+      document.querySelectorAll('.cal-filter button').forEach(function (b) {
+        b.addEventListener('click', function () { filter = b.getAttribute('data-f'); document.querySelectorAll('.cal-filter button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); paint(); });
+      });
+      rows = fallback.slice().sort(function (a, b) { return a.date < b.date ? -1 : 1; }); paint();
+      if (csvUrl) fetch(csvUrl + (csvUrl.indexOf('?') > -1 ? '&' : '?') + 'cb=' + Date.now()).then(function (r) { return r.ok ? r.text() : Promise.reject(); })
+        .then(function (t) { var x = fromCsv(t); if (x && x.length) { rows = x.sort(function (a, b) { return a.date < b.date ? -1 : 1; }); paint(); } }).catch(function () {});
+    })();
+  </script>
+  <style>
+    .cal-filter { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 6px; }
+    .cal-filter button { font: inherit; font-size: 14px; padding: 8px 14px; border-radius: 20px; border: 1px solid var(--line); background: #fff; color: var(--ink); cursor: pointer; min-height: 40px; }
+    .cal-filter button[aria-pressed="true"] { background: var(--maroon); border-color: var(--maroon); color: #fff; }
+    .cal-list :global(.cal-month) { font-family: 'Marcellus', Georgia, serif; font-weight: 400; font-size: 24px; color: var(--maroon); margin: 30px 0 8px; }
+    .cal-list :global(.cal-row) { display: grid; grid-template-columns: minmax(0, 130px) minmax(0, 1fr) auto; gap: 16px; align-items: start; background: #fff; border: .5px solid var(--line); border-radius: 14px; padding: 16px 18px; margin-bottom: 10px; }
+    .cal-list :global(.cal-when) { font-weight: 500; color: var(--maroon); font-size: 15px; }
+    .cal-list :global(.cal-type) { font-size: 12px; color: var(--gold-ink); background: #F5EAD0; border-radius: 20px; padding: 2px 9px; margin-right: 6px; }
+    .cal-list :global(.cal-price) { font-size: 12px; color: #4a4640; border: 1px solid var(--line); border-radius: 20px; padding: 1px 9px; }
+    .cal-list :global(.cal-price.free) { color: #1a6b45; background: #E3F2EA; border-color: #E3F2EA; }
+    .cal-list :global(.cal-what h3) { font-size: 17px; font-weight: 500; margin: 8px 0 4px; }
+    .cal-list :global(.cal-what p) { margin: 2px 0 0; font-size: 14px; color: #4a4640; line-height: 1.55; }
+    .cal-list :global(.cal-local) { color: var(--muted) !important; font-size: 13px !important; }
+    .cal-list :global(.cal-tbc) { color: var(--gold-ink) !important; font-size: 13px !important; }
+    .cal-list :global(.cal-go) { white-space: nowrap; font-size: 14px; font-weight: 500; color: var(--maroon); text-decoration: none; align-self: center; }
+    .cal-none { font-size: 15px; color: #4a4640; margin-top: 18px; }
+    .cta-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    @media (max-width: 560px) { .cal-list :global(.cal-row) { grid-template-columns: 1fr; gap: 6px; } }
+  </style>
+</Base>

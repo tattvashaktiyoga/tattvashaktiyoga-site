@@ -26,6 +26,8 @@ export const site = {
     { key: "morning", name: "Morning sessions (Hinglish)", days: "Mon, Wed & Fri", time: "6:00–7:00 AM IST", was: 2000, now: "FREE", show: true },
     { key: "evening", name: "Sunday evening (English)",    days: "Sunday",         time: "5:00 PM IST",      was: 1000, now: "FREE", show: true }
   ],
+  // New-site calendar: published CSV of the "TSY Calendar" tab of the YS Events sheet. Blank = the built-in copy in src/data/calendar.js.
+  calendarCsvUrl: "",
   statsCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQurwDFxEAjf94Per8cVx0Uo3xmliRXFq2DRg_98H7yaBg0OZ_RUQaHVEAiXPVniyPBLsdJyGiUOn8K/pub?gid=1155328677&single=true&output=csv",      // published CSV of the "Stats" tab (for a future "by the numbers" section)
 
   // Hero video: drop a calm 6–10s muted clip at /public/assets/hero.mp4 and set the path
@@ -38,9 +40,9 @@ export const site = {
   heroYouTubeCta: false,
 
   // Tattva Shakti Yoga Home hero: the Pancha Tattva video (space → air → fire → water → earth → emblem).
-  // Blank = the animated tattva wheel is shown instead. Put the file in /public/assets/ and set the path, e.g. "/assets/tsy-hero.mp4".
-  tsyHeroVideo: "",
-  tsyHeroPoster: "",
+  // It plays once, then fades into the animated tattva wheel. Blank = the wheel only. Put the file in /public/assets/ and set the path, e.g. "/assets/tsy-hero.mp4".
+  tsyHeroVideo: "/assets/hero/tsy-hero-a.mp4",
+  tsyHeroPoster: "/assets/hero/tsy-hero-a-poster.jpg",
 
   forms: {
     shakti: { url: "https://docs.google.com/forms/d/e/1FAIpQLSdF5ib8TpBWRSy9AC2S5EigYn1itvVHiPHT8XaBpkOXQBxCsw/viewform", entry: "entry.1379156727" },

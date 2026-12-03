@@ -6,7 +6,9 @@ import { teachers } from '../data/teachers.js';
 import { promise, path } from '../data/offerings.js';
 // Home page, Tattva Shakti Yoga brand (Dec 2026).
 // Hero: the five tattvas light up in the order of creation (Taittiriya Upanishad 2.1: space, air, fire, water, earth),
-// then the emblem. When the hero video is ready, set site.tsyHeroVideo and it replaces the animation.
+// then the emblem. If site.tsyHeroVideo is set, that video (concept A, "out of the void") plays once first and then
+// fades into this same wheel. Both use /assets/brand/emblem-256.png, so a new logo file updates the wheel at once;
+// the video is re-rendered from 01_Brand/Hero_Video/_source (see its README).
 const elements = [
   { key: 'akasha', dev: 'आकाश', name: 'Akasha', en: 'space' },
   { key: 'vayu', dev: 'वायु', name: 'Vayu', en: 'air' },
@@ -31,22 +33,21 @@ const eventsUrl = site.eventsCsvUrl || '';
   <section class="tsy-hero">
     <div class="th-inner">
       <div class="th-media">
-        {site.tsyHeroVideo ? (
-          <video class="th-video" autoplay muted playsinline loop preload="metadata" poster={site.tsyHeroPoster || ''} aria-label="The five elements arise one from another, and come to rest in the Tattva Shakti Yoga emblem">
+        <div class="wheel" id="wheel" role="img" aria-label="The five elements, space, air, fire, water and earth, arise one from another and come to rest in the Tattva Shakti Yoga emblem">
+          <div class="halo"></div>
+          <img class="w-emblem" src="/assets/brand/emblem-256.png" width="150" height="150" alt="" />
+          {elements.map((e, i) => (
+            <div class={`el el-${e.key}`} style={`--i:${i}`}>
+              <span class="el-shape" set:html={shape[e.key]}></span>
+              <span class="el-dev">{e.dev}</span>
+              <span class="el-name">{e.name} · {e.en}</span>
+            </div>
+          ))}
+        </div>
+        {site.tsyHeroVideo && (
+          <video class="th-video" id="heroVid" muted playsinline preload="auto" poster={site.tsyHeroPoster || ''} aria-hidden="true">
             <source src={site.tsyHeroVideo} type="video/mp4" />
           </video>
-        ) : (
-          <div class="wheel" role="img" aria-label="The five elements, space, air, fire, water and earth, arise one from another and come to rest in the Tattva Shakti Yoga emblem">
-            <div class="halo"></div>
-            <img class="w-emblem" src="/assets/brand/emblem-256.png" width="150" height="150" alt="" />
-            {elements.map((e, i) => (
-              <div class={`el el-${e.key}`} style={`--i:${i}`}>
-                <span class="el-shape" set:html={shape[e.key]}></span>
-                <span class="el-dev">{e.dev}</span>
-                <span class="el-name">{e.name} · {e.en}</span>
-              </div>
-            ))}
-          </div>
         )}
       </div>
       <div class="th-text">
@@ -111,9 +112,9 @@ const eventsUrl = site.eventsCsvUrl || '';
       <h2>FREE workshops</h2>
       <div class="rule"></div>
       <div class="wslist" id="wslist" data-events={eventsUrl}>
-        <p class="wsnone" id="wsnone">New dates are announced on the <a href="/events/">Schedule</a> page and in our WhatsApp community.</p>
+        <p class="wsnone" id="wsnone">New dates are announced on the <a href="/calendar/">Calendar</a> page and in our WhatsApp community.</p>
       </div>
-      <div class="cta-row"><a class="btn ghost" href="/events/">Full schedule →</a></div>
+      <div class="cta-row"><a class="btn ghost" href="/calendar/">Full calendar →</a></div>
     </div>
   </section>
 
@@ -169,6 +170,20 @@ const eventsUrl = site.eventsCsvUrl || '';
       <div class="signoff">॥ Shivoham ॥</div>
     </div>
   </section>
+
+  <script is:inline>
+    // Hero: play the creation video once, then fade into the tattva wheel (which keeps looping).
+    (function () {
+      var v = document.getElementById('heroVid'), m = v && v.parentNode;
+      if (!v) return;
+      if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { v.remove(); return; }
+      m.classList.add('playing');
+      function done() { v.classList.add('done'); m.classList.remove('playing'); setTimeout(function () { v.remove(); }, 1400); }
+      v.addEventListener('ended', done); v.addEventListener('error', done, true);
+      var p = v.play(); if (p && p.catch) p.catch(done);
+      setTimeout(function () { if (v.isConnected && v.currentTime === 0) done(); }, 4000);
+    })();
+  </script>
 
   <script is:inline>
     (function () {
@@ -244,8 +259,12 @@ const eventsUrl = site.eventsCsvUrl || '';
 <style>
   .tsy-hero { background: radial-gradient(ellipse at 30% 40%, #7d1a2c 0%, var(--maroon-deep) 62%, #33070f 100%); color: #FAF6EF; }
   .th-inner { max-width: 1120px; margin: 0 auto; padding: 34px 22px 42px; display: flex; flex-direction: column; align-items: center; gap: 26px; text-align: center; }
-  .th-media { width: 100%; max-width: 420px; }
-  .th-video { width: 100%; border-radius: 18px; display: block; }
+  .th-media { width: 100%; max-width: 420px; position: relative; }
+  .th-video { position: absolute; left: 50%; top: 50%; width: 112%; height: auto; transform: translate(-50%, -50%); display: block; -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 60%, transparent 70%); mask-image: radial-gradient(circle at 50% 50%, #000 60%, transparent 70%); transition: opacity 1.2s ease; pointer-events: none; }
+  .th-video.done { opacity: 0; }
+  .playing .wheel { opacity: 0; }
+  .wheel { transition: opacity 1.2s ease; }
+  .playing .wheel .el, .playing .wheel .w-emblem { animation-play-state: paused; }
   .th-kicker { font-size: 11.5px; letter-spacing: .22em; text-transform: uppercase; color: #E3C77E; margin-bottom: 10px; }
   .th-text h1 { font-family: 'Marcellus', Georgia, serif; font-weight: 400; font-size: clamp(30px, 6vw, 48px); line-height: 1.15; margin: 0 0 14px; color: #FFF8EC; }
   .th-lead { font-size: clamp(16px, 3.4vw, 19px); font-weight: 300; line-height: 1.6; margin: 0; color: #F3E6D3; }
