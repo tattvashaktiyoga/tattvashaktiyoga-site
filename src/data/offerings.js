@@ -1,0 +1,92 @@
+// Offerings of Tattva Shakti Yoga. Source: "Offerings Framework" Claude Doc (Dec 2026).
+// Prices are the doc's suggested prices: change them here only. inr / usd as numbers; null = FREE.
+// USD rule: about 1.5 x INR at ~Rs 88/$; Rs 1,100 items stay at $15.
+
+export const promise = [
+  { t: "Small batches", d: "No more than 20 people in a class, so the teacher can see everyone." },
+  { t: "Personal attention", d: "The teacher watches you and corrects you by name. You are not a small tile on a laptop screen that nobody looks at." },
+  { t: "Talk to your teacher", d: "Ask questions before and after class, share how your body feels, and get an answer the same day, in class or on WhatsApp." },
+  { t: "A teacher who knows you", d: "The same teachers in your slot every week, who know your name, your level and any health condition you have told them about." },
+  { t: "Never miss out", d: "Missed the morning class? Join the other slot the same day." },
+  { t: "Authentic teaching", d: "Rooted in the Guru–Shishya Parampara and the classical texts, not a fitness routine with Sanskrit names." }
+];
+
+// Times as IANA zone + local hour/minute so the page can show each visitor their own time.
+export const slots = [
+  { key: "india", name: "India morning", days: "Mon · Wed · Fri", tz: "Asia/Kolkata", h: 6, m: 0, label: "6:00 AM IST", lang: "Hinglish", lead: "Ashish", backup: "Alpna", suits: "Also suits US evenings (the day before)" },
+  { key: "us", name: "US morning", days: "Mon · Wed · Fri", tz: "America/New_York", h: 7, m: 0, label: "7:00 AM US Eastern", lang: "English", lead: "Aghdas", backup: "Preethi", suits: "Also suits India evenings and UAE afternoons" }
+];
+
+export const classShape = "45 minutes: 2–3 min settle and breath, 30 min asana for the day's theme, 10 min pranayama and/or relaxation, 2 min closing chant.";
+
+export const calendar = {
+  head: ["Week", "Monday · General (newcomers join)", "Wednesday · Body theme", "Friday · Practice theme"],
+  rows: [
+    ["Week 1", "Full-body class", "Spine and back", "Strength and stamina"],
+    ["Week 2", "Full-body class", "Hips and lower body", "Flexibility and stretching"],
+    ["Week 3", "Full-body class", "Balance and core", "Pranayama and meditation"],
+    ["Week 4", "Full-body class", "Neck, shoulders and upper body", "Relaxation and restorative practice"],
+    ["Week 5", "Full-body class", "Joints and mobility", "Surya Namaskar flow"]
+  ]
+};
+
+export const plans = [
+  { key: "monthly", name: "Monthly", inr: 1100, usd: 15, per: "1 month", note: "" },
+  { key: "quarterly", name: "Quarterly", inr: 2999, usd: 41, per: "3 months", note: "Save about 9%" },
+  { key: "halfyearly", name: "Half-yearly", inr: 5499, usd: 75, per: "6 months", note: "Save about 17%" }
+];
+export const founding = { inr: 799, usd: 12, months: 3, window: "15 Jan – 14 Feb 2027", cap: 50 };
+
+export const workshops = [
+  { name: "The Breath", len: "1 hr", inr: null, usd: null, often: "Every 2 months", what: "How breathing works, why it shapes stress, sleep and focus, and Yogic Breathing taught and practised in full.", next: "Leads to the Nadi Shodhana workshop, a Yoga for All trial, and Swara Yoga with the Masters.", href: "/events/" },
+  { name: "Nadi Shodhana · The Healing Breath", len: "1 hr", inr: null, usd: null, often: "Every 2 months", what: "The classical alternate-nostril breath: the Nadis, the mudra, the technique, the practice and the cautions.", next: "Leads to the Pranayama and Chanting course.", href: "/nadi-shodhana/" },
+  { name: "Yoga Nidra", len: "45 min", inr: null, usd: null, often: "Monthly", what: "Guided yogic sleep for deep rest and a quieter mind.", next: "Leads to the Yoga Nidra series and the Stress Relief course.", href: "/events/" },
+  { name: "Women Wellness Awareness", len: "1 hr", inr: null, usd: null, often: "Every 2 months", what: "Awareness of women's health through the stages of life, with gentle practices.", next: "Leads to the Women Wellness course.", href: "/events/" },
+  { name: "Pancha Mahabhuta Shakti Kriya", len: "2 × 2 hrs, one weekend", inr: 1100, usd: 15, often: "Monthly", what: "Practices to balance the five elements, earth, water, fire, air and space, in body and mind.", next: "Open to all; leads to Tattva Shakti Vigyaan with the Masters, 1:1 guidance and retreats.", href: "/events/" }
+];
+
+export const specials = [
+  { name: "Moon Meditation", when: "On selected full-moon days", len: "30 min", who: "Members, alumni and newcomers" },
+  { name: "Pancha Tattva Dharana Kriya", when: "Once in 3 months", len: "45 min", who: "Pancha Tattva Yoga students and alumni" }
+];
+
+export const courses = [
+  { name: "Pranayama and Chanting", len: "2 months", sched: "Mon · Wed · Fri, 7:00–7:30 AM IST", inr: 2000, usd: 27, alt: "or ₹1,100 / $15 a month", who: "Only for those who have learnt Nadi Shodhana with us" },
+  { name: "Pancha Tattva Yoga", len: "2 months", sched: "Weekends", inr: 2000, usd: 27, alt: "or ₹1,100 / $15 a month", who: "Open: the next step after Yoga for All, leading to Pancha Mahabhuta Shakti Kriya and Tattva Shakti Vigyaan" },
+  { name: "Women Wellness", len: "1 month", sched: "Weekends", inr: 1100, usd: 15, alt: "", who: "Women, after the FREE awareness workshop" },
+  { name: "Stress Relief", len: "1 month", sched: "Weekends", inr: 1100, usd: 15, alt: "", who: "Open to all" },
+  { name: "Yoga Nidra series", len: "4 sessions of 45 min", sched: "Weekends", inr: 499, usd: 8, alt: "", who: "Open, after the FREE Yoga Nidra" }
+];
+
+export const personal = [
+  { name: "Consultation", what: "60 min: health history, goals and a first practice plan", inr: 1500, usd: 25 },
+  { name: "Guided practice", what: "4 × 60 min over a month, with a written practice plan", inr: 5000, usd: 85 },
+  { name: "Yoga therapy", what: "8 × 60 min over 6–8 weeks, plan adjusted each week, WhatsApp check-ins", inr: 9000, usd: 150 }
+];
+
+export const retreats = [
+  { name: "Home retreat (online)", len: "1 day, Sunday", where: "Online", core: "Morning asana, Nadi Shodhana, Yoga Nidra, silence, evening satsang" },
+  { name: "Weekend retreat", len: "2 days, 1 night", where: "India (venue to be announced)", core: "Introduction to the yogic lifestyle, cleansing practices, silence, pranayama and chanting, Nadi Shodhana, satsang" },
+  { name: "Himalayan retreat", len: "5 days", where: "Anand Shakti Ashram, near Dehradun", core: "Ashram living, daily sadhana, silence, nature walks, Pancha Mahabhuta Shakti Kriya, Tantra and the classical texts, seva, satsang with the Masters" },
+  { name: "Women's retreat", len: "3 days", where: "To be announced", core: "Women's wellness practices, Yoga Nidra, circle sharing" }
+];
+
+export const corporate = [
+  { name: "Breathe and Reset", len: "30 min", fmt: "Online", what: "Yogic Breathing, a 3-minute reset before meetings, two desk stretches, a wind-down breath for sleep, a practice card" },
+  { name: "Stress to Calm", len: "60 min", fmt: "Online or on-site", what: "Yogic Breathing and Yoga Nidra; why breath calms the nervous system" },
+  { name: "Desk Yoga", len: "30 min", fmt: "Online or on-site", what: "Release for neck, shoulders, eyes and back at the desk" },
+  { name: "Focus for Leaders", len: "60–90 min", fmt: "On-site", what: "Breath for focus and decisions; Nadi Shodhana basics" },
+  { name: "Women's Wellness (8 March)", len: "60 min", fmt: "Online or on-site", what: "Women's health practices and awareness" },
+  { name: "International Yoga Day (21 June)", len: "45–60 min", fmt: "On-site or online", what: "A full guided practice for all staff" },
+  { name: "4-week Wellness Series", len: "4 × 45 min", fmt: "Online", what: "One session a week, with a practice sheet each week" }
+];
+
+export const webinars = [
+  { name: "Breathe Your Way out of Stress", len: "45 min" },
+  { name: "Sleep Better, the Yogic Way", len: "45 min" },
+  { name: "Healthy Spine for Desk Workers", len: "45 min" },
+  { name: "Focus and Calm with Nadi Shodhana", len: "60 min" },
+  { name: "Women's Health and Hormonal Balance", len: "60 min" },
+  { name: "Yoga beyond Exercise: the Ancient Science of Wellbeing", len: "45 min" },
+  { name: "International Yoga Day Live", len: "45 min" }
+];

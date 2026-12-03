@@ -1,0 +1,330 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site.js';
+import { teachers } from '../data/teachers.js';
+import { promise, slots, classShape, calendar, plans, founding, workshops, specials, courses, personal, retreats, corporate, webinars } from '../data/offerings.js';
+const inr = (n) => '₹' + Number(n).toLocaleString('en-IN');
+const P = (o) => (o.inr == null ? null : { inr: o.inr, usd: o.usd });
+const photo = (first) => (teachers.find((t) => t.name.startsWith(first)) || {}).photo;
+const mail = site.contact.general;
+const sections = [["start","Start here"],["classes","Classes"],["workshops","Workshops"],["courses","Courses"],["personal","1:1"],["retreats","Retreats"],["masters","Masters"],["corporate","Corporate"]];
+---
+<Base title="Offerings · Tattva Shakti Yoga" description="Live Yoga for All classes, FREE workshops, courses, 1:1 guidance, retreats and corporate sessions, taught by a family of teachers in the Guru–Shishya Parampara." active="/offerings/">
+  <header class="ohero">
+    <div class="oin">
+      <div class="kicker">Offerings</div>
+      <h1>Authentic Yoga, Pranayama and Tantra, taught live by a family of teachers</h1>
+      <div class="ohero-cta">
+        <a class="btn teal" href="/sessions/yoga/?src=offerings">Book a FREE trial class</a>
+        <a class="btn ghost" href="#workshops">See the FREE workshops</a>
+      </div>
+      <div class="cur" role="group" aria-label="Currency">
+        <span>Prices in</span>
+        <button type="button" data-cur="inr" aria-pressed="true">₹ INR</button>
+        <button type="button" data-cur="usd" aria-pressed="false">$ USD</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="osub" aria-label="Offerings sections">
+    <div class="oin">{sections.map(([id, l]) => <a href={`#${id}`}>{l}</a>)}</div>
+  </nav>
+
+  <main class="offer-page">
+    <section id="start" class="oband">
+      <div class="oin">
+        <h2>Start here, FREE</h2>
+        <p class="lede">Two easy ways to begin, before you pay anything.</p>
+        <div class="two">
+          <a class="ocard link" href="/sessions/yoga/?src=offerings"><span class="free">FREE</span><h3>Your first Yoga for All class</h3><p>One FREE class per person, in either slot. Book through the website so the teacher knows you are new.</p><span class="go">Book a trial class →</span></a>
+          <a class="ocard link" href="/events/"><span class="free">FREE</span><h3>A FREE workshop</h3><p>The Breath, Nadi Shodhana, Yoga Nidra or Women Wellness Awareness. One workshop most weekends.</p><span class="go">See upcoming dates →</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section id="classes" class="oband alt">
+      <div class="oin">
+        <div class="kicker">Membership</div>
+        <h2>Yoga for All</h2>
+        <p class="lede">Live classes three times a week, in two slots. Join any class in your slot, or the other slot if you miss one.</p>
+        <div class="promise">{promise.map((p) => <div><b>{p.t}</b><span>{p.d}</span></div>)}</div>
+
+        <div class="slots">
+          {slots.map((s) => (
+            <div class="slot" data-tz={s.tz} data-h={s.h} data-m={s.m}>
+              <div class="sname">{s.name}</div>
+              <div class="stime">{s.label}</div>
+              <div class="slocal" hidden>Your time: <b></b></div>
+              <div class="sdays">{s.days} · 45 min · {s.lang}</div>
+              <div class="steach">
+                {[s.lead, s.backup].map((n, i) => (
+                  <span>{photo(n) ? <img src={photo(n)} alt="" /> : <img class="em" src="/assets/brand/emblem-128.png" alt="" />}{n}{i === 0 ? ' (lead)' : ''}</span>
+                ))}
+              </div>
+              <div class="ssuits">{s.suits}</div>
+            </div>
+          ))}
+        </div>
+        <p class="note">Class shape, {classShape}</p>
+
+        <details class="cal">
+          <summary>The monthly calendar: every month runs the same way</summary>
+          <div class="scroll"><table>
+            <thead><tr>{calendar.head.map((h) => <th>{h}</th>)}</tr></thead>
+            <tbody>{calendar.rows.map((r) => <tr>{r.map((c) => <td>{c}</td>)}</tr>)}</tbody>
+          </table></div>
+          <p class="note">Mondays are a general full-body class where newcomers join. Festival weeks (Mahashivratri, Navratri, International Yoga Day) can take that flavour on Friday.</p>
+        </details>
+
+        <div class="plans">
+          {plans.map((p) => (
+            <div class={`plan ${p.key === 'quarterly' ? 'feat' : ''}`}>
+              <div class="pname">{p.name}</div>
+              <div class="pprice"><span class="pr" data-inr={p.inr} data-usd={p.usd}>{inr(p.inr)}</span></div>
+              <div class="pper">{p.per}</div>
+              {p.note && <div class="psave">{p.note}</div>}
+            </div>
+          ))}
+        </div>
+        <div class="founding">
+          <b>Founding members:</b> join between {founding.window} and pay <span class="pr" data-inr={founding.inr} data-usd={founding.usd}>{inr(founding.inr)}</span> a month for your first {founding.months} months (first {founding.cap} members).
+        </div>
+        <div class="cta-row"><a class="btn teal" href="/sessions/yoga/?src=offerings">First class FREE: book now</a></div>
+      </div>
+    </section>
+
+    <section id="workshops" class="oband">
+      <div class="oin">
+        <div class="kicker">Learn one practice properly</div>
+        <h2>Workshops</h2>
+        <p class="lede">One technique per workshop, taught step by step with the why, the how and the cautions. Practise it live with correction, and leave with a home practice.</p>
+        <div class="grid3">
+          {workshops.map((w) => (
+            <div class="ocard">
+              {P(w) ? <span class="paid"><span class="pr" data-inr={w.inr} data-usd={w.usd}>{inr(w.inr)}</span></span> : <span class="free">FREE</span>}
+              <h3>{w.name}</h3>
+              <div class="meta">{w.len} · {w.often}</div>
+              <p>{w.what}</p>
+              <p class="next">{w.next}</p>
+              <a class="go" href={w.href}>Next date and registration →</a>
+            </div>
+          ))}
+        </div>
+        <h3 class="minor">Special sessions</h3>
+        <div class="two">
+          {specials.map((s) => (
+            <div class="ocard"><span class="free">FREE</span><h3>{s.name}</h3><div class="meta">{s.when} · {s.len}</div><p>{s.who}</p></div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section id="courses" class="oband alt">
+      <div class="oin">
+        <div class="kicker">Fixed batches</div>
+        <h2>Courses</h2>
+        <p class="lede">A small group, no more than 20, from start to finish. Each week builds on the last, and your teacher checks in on your progress.</p>
+        <div class="grid3">
+          {courses.map((c) => (
+            <div class="ocard">
+              <span class="paid"><span class="pr" data-inr={c.inr} data-usd={c.usd}>{inr(c.inr)}</span></span>
+              <h3>{c.name}</h3>
+              <div class="meta">{c.len} · {c.sched}</div>
+              {c.alt && <p class="alt-price">Price for the full course; {c.alt}.</p>}
+              <p class="who"><b>Who can join:</b> {c.who}</p>
+            </div>
+          ))}
+        </div>
+        <div class="cta-row"><a class="btn ghost" href="/events/">See the next start dates</a></div>
+      </div>
+    </section>
+
+    <section id="personal" class="oband">
+      <div class="oin">
+        <div class="kicker">Personal guidance and Yoga therapy</div>
+        <h2>1:1 with a teacher</h2>
+        <p class="lede">Always starting with a consultation: a plan written for you after a proper intake, a teacher who stays with you across sessions, and practice that fits your day.</p>
+        <div class="grid3">
+          {personal.map((p) => (
+            <div class="ocard"><span class="paid"><span class="pr" data-inr={p.inr} data-usd={p.usd}>{inr(p.inr)}</span></span><h3>{p.name}</h3><p>{p.what}</p></div>
+          ))}
+        </div>
+        <p class="note">Yoga therapy supports medical care and does not replace it. For heart conditions, high blood pressure and similar, please check with your doctor first. Your health details stay with your teacher only.</p>
+        <div class="cta-row"><a class="btn teal" href={`mailto:${mail}?subject=Book%20a%20consultation`}>Book a consultation</a></div>
+        <p class="note">Or write to {mail}</p>
+      </div>
+    </section>
+
+    <section id="retreats" class="oband alt">
+      <div class="oin">
+        <div class="kicker">A living lineage, not a holiday with yoga</div>
+        <h2>Retreats</h2>
+        <p class="lede">Practice and satsang with the teachers and the Masters, in small groups. Dates are announced once each venue is booked.</p>
+        <div class="grid2">
+          {retreats.map((r) => (
+            <div class="ocard"><h3>{r.name}</h3><div class="meta">{r.len} · {r.where}</div><p>{r.core}</p></div>
+          ))}
+        </div>
+        <div class="cta-row"><a class="btn teal" href={`mailto:${mail}?subject=Retreat%20interest%20list`}>Join the interest list</a></div>
+      </div>
+    </section>
+
+    <section id="masters" class="oband">
+      <div class="oin masters">
+        <img src="/assets/guru-mandala.jpg" alt="The Guru Mandala" loading="lazy" />
+        <div>
+          <div class="kicker">Go deeper</div>
+          <h2>Learn with the Masters</h2>
+          <p>Deeper learning and Tantric practices for the modern seeker with Ma Shakti Devpriya Anandnath ji and Acharya Agyaatadarshan Anandnath ji: Tattva Shakti Vigyaan, Swara Yoga, weekly Satsangs on the Yogic and Tantric scriptures, and annual retreats at The Shakti Multiversity.</p>
+          <div class="cta-row"><a class="btn ghost" href="/lineage/">Our Guru Mandala</a> <a class="btn teal" href={`mailto:${mail}?subject=Learn%20with%20the%20Masters`}>Contact us</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="corporate" class="oband alt">
+      <div class="oin">
+        <div class="kicker">For teams</div>
+        <h2>Corporate workshops and webinars</h2>
+        <p class="lede">Live and interactive, never a recorded video. Simple practices people can do at their desk, built around your team's stress, sleep and posture. Priced per session, quoted on request.</p>
+        <div class="scroll"><table class="ctable">
+          <thead><tr><th>Session</th><th>Length</th><th>Format</th><th>What people take away</th></tr></thead>
+          <tbody>{corporate.map((c) => <tr><td><b>{c.name}</b></td><td class="nw">{c.len}</td><td>{c.fmt}</td><td>{c.what}</td></tr>)}</tbody>
+        </table></div>
+        <h3 class="minor">Webinars for the whole company</h3>
+        <p class="lede small">A talk with a short guided practice, cameras off, questions in the chat, recording for those who miss it.</p>
+        <ul class="webs">{webinars.map((w) => <li>{w.name} <span>{w.len}</span></li>)}</ul>
+        <div class="cta-row"><a class="btn teal" href={`mailto:${mail}?subject=Corporate%20proposal`}>Request a proposal</a></div>
+      </div>
+    </section>
+
+    <section class="oband">
+      <div class="oin center">
+        <h2>Not sure where to begin?</h2>
+        <p class="lede">Start with a FREE class or a FREE workshop. Your teacher will suggest the next step.</p>
+        <div class="cta-row"><a class="btn teal" href="/sessions/yoga/?src=offerings">Book a FREE trial class</a> <a class="btn ghost" href="/teachers/">Meet the teachers</a></div>
+      </div>
+    </section>
+  </main>
+
+  <script is:inline>
+    (function () {
+      var KEY = 'tsy-cur';
+      function fmt(cur, el) {
+        var v = Number(el.getAttribute('data-' + cur));
+        el.textContent = cur === 'inr' ? '₹' + v.toLocaleString('en-IN') : '$' + v.toLocaleString('en-US');
+      }
+      function setCur(cur) {
+        document.querySelectorAll('.pr').forEach(function (el) { fmt(cur, el); });
+        document.querySelectorAll('[data-cur]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-cur') === cur ? 'true' : 'false'); });
+        try { localStorage.setItem(KEY, cur); } catch (e) {}
+      }
+      var tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+      var saved = null; try { saved = localStorage.getItem(KEY); } catch (e) {}
+      setCur(saved || (tz === 'Asia/Kolkata' || tz === 'Asia/Calcutta' ? 'inr' : 'usd'));
+      document.querySelectorAll('[data-cur]').forEach(function (b) { b.addEventListener('click', function () { setCur(b.getAttribute('data-cur')); }); });
+
+      // Show each class slot in the visitor's own time zone
+      function offsetMin(zone, d) {
+        var p = new Intl.DateTimeFormat('en-US', { timeZone: zone, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }).formatToParts(d);
+        var g = function (t) { return Number(p.find(function (x) { return x.type === t; }).value); };
+        return (Date.UTC(g('year'), g('month') - 1, g('day'), g('hour'), g('minute')) - d.getTime()) / 60000;
+      }
+      document.querySelectorAll('.slot').forEach(function (s) {
+        try {
+          var zone = s.getAttribute('data-tz'); if (zone === tz) return;
+          var now = new Date(); var off = offsetMin(zone, now);
+          var t = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), Number(s.getAttribute('data-h')), Number(s.getAttribute('data-m'))) - off * 60000);
+          var txt = t.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+          var day = t.toLocaleDateString([], { weekday: 'short' }); var ref = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), 12) - off * 60000).toLocaleDateString([], { weekday: 'short' });
+          var box = s.querySelector('.slocal'); box.querySelector('b').textContent = txt + (day !== ref ? ' (the day before)' : '');
+          box.hidden = false;
+        } catch (e) {}
+      });
+    })();
+  </script>
+
+  <style>
+    .oin { max-width: 1120px; margin: 0 auto; padding-left: max(5vw, 18px); padding-right: max(5vw, 18px); }
+    .ohero { background: var(--maroon); color: #FAF6EF; padding: 46px 0 34px; }
+    .ohero .kicker { color: var(--gold); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; }
+    .ohero h1 { font-family: 'Marcellus', Georgia, serif; font-weight: 400; font-size: clamp(28px, 4.4vw, 46px); line-height: 1.12; margin: 10px 0 20px; max-width: 820px; }
+    .ohero-cta { display: flex; flex-wrap: wrap; gap: 10px; }
+    .ohero .btn.teal { background: var(--gold); border-color: var(--gold); color: #3A2A08; }
+    .ohero .btn.ghost { color: #FAF6EF; border-color: rgba(250, 246, 239, .5); }
+    .cur { margin-top: 22px; display: flex; align-items: center; gap: 8px; font-size: 13px; color: #e9dcc6; }
+    .cur button { font: inherit; font-size: 13px; padding: 6px 12px; border-radius: 16px; border: 1px solid rgba(250, 246, 239, .45); background: transparent; color: #FAF6EF; cursor: pointer; min-height: 36px; }
+    .cur button[aria-pressed="true"] { background: #FAF6EF; color: var(--maroon); border-color: #FAF6EF; }
+    .osub { position: sticky; top: 83px; z-index: 10; background: rgba(250, 246, 239, .96); border-bottom: .5px solid var(--line); }
+    .osub .oin { display: flex; gap: 18px; overflow-x: auto; padding-top: 10px; padding-bottom: 10px; scrollbar-width: none; }
+    .osub a { font-size: 14px; color: var(--ink); text-decoration: none; white-space: nowrap; }
+    .osub a:hover { color: var(--maroon); }
+    .oband { padding: 46px 0; scroll-margin-top: 130px; }
+    .oband.alt { background: #fff; }
+    .oband h2 { font-family: 'Marcellus', Georgia, serif; font-weight: 400; font-size: clamp(26px, 3.4vw, 36px); color: var(--maroon); margin: 4px 0 6px; }
+    .oband .kicker { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; }
+    .lede { font-size: 16px; color: #4a4640; font-weight: 300; line-height: 1.7; max-width: 760px; margin: 0 0 20px; }
+    .lede.small { font-size: 14.5px; }
+    .center { text-align: center; } .center .lede { margin-left: auto; margin-right: auto; }
+    .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .ocard { position: relative; background: #fff; border: .5px solid var(--line); border-radius: 14px; padding: 20px 18px 18px; display: flex; flex-direction: column; text-decoration: none; color: var(--ink); }
+    .oband.alt .ocard { background: var(--cream); }
+    .ocard h3 { font-size: 17px; font-weight: 500; color: var(--maroon); margin: 6px 0 4px; padding-right: 80px; }
+    .ocard p { font-size: 14px; line-height: 1.6; color: #4a4640; font-weight: 300; margin: 6px 0 0; }
+    .ocard .meta { font-size: 12.5px; color: var(--gold-ink); }
+    .ocard .next { font-size: 13px; color: var(--muted); }
+    .ocard .go { margin-top: auto; padding-top: 12px; font-size: 14px; color: var(--maroon); text-decoration: none; font-weight: 500; }
+    .ocard.link:hover { border-color: var(--maroon); }
+    .free, .paid { position: absolute; top: 16px; right: 16px; font-size: 12.5px; font-weight: 600; border-radius: 14px; padding: 4px 10px; white-space: nowrap; }
+    .free { background: #e6f5ec; color: #1a7a4f; letter-spacing: .06em; }
+    .paid { background: #f5e9ea; color: var(--maroon); }
+    .ocard .who, .ocard .alt-price { font-size: 13.5px; }
+    .minor { font-size: 18px; font-weight: 500; color: var(--ink); margin: 30px 0 10px; }
+    .promise { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 22px; margin: 6px 0 24px; }
+    .promise div { border-left: 2px solid var(--gold); padding-left: 12px; }
+    .promise b { display: block; color: var(--maroon); font-weight: 500; font-size: 15px; }
+    .promise span { font-size: 13.5px; color: #4a4640; font-weight: 300; line-height: 1.55; }
+    .slots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .slot { background: var(--cream); border: .5px solid var(--line); border-radius: 14px; padding: 18px; }
+    .sname { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-ink); }
+    .stime { font-family: 'Marcellus', Georgia, serif; font-size: 28px; color: var(--maroon); margin-top: 4px; }
+    .slocal { font-size: 14px; color: var(--ink); margin-top: 2px; }
+    .sdays { font-size: 14px; color: #4a4640; margin-top: 6px; }
+    .steach { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 12px; }
+    .steach span { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+    .steach img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; border: 1.5px solid var(--gold); background: #fff; }
+    .steach img.em { padding: 4px; }
+    .ssuits { font-size: 12.5px; color: var(--muted); margin-top: 10px; }
+    .note { font-size: 13px; color: var(--muted); line-height: 1.6; margin-top: 12px; }
+    .cal { margin-top: 16px; background: var(--cream); border: .5px solid var(--line); border-radius: 12px; padding: 12px 16px; }
+    .cal summary { cursor: pointer; font-size: 15px; color: var(--maroon); font-weight: 500; }
+    .scroll { overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; margin-top: 10px; font-size: 14px; }
+    th, td { text-align: left; padding: 9px 10px; border-bottom: .5px solid var(--line); vertical-align: top; }
+    th { font-weight: 500; color: var(--maroon); font-size: 13px; }
+    .nw { white-space: nowrap; }
+    .plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 24px; }
+    .plan { border: .5px solid var(--line); border-radius: 14px; padding: 18px; text-align: center; background: var(--cream); }
+    .plan.feat { border: 1.5px solid var(--gold); }
+    .pname { font-size: 14px; color: var(--gold-ink); letter-spacing: .08em; text-transform: uppercase; }
+    .pprice { font-family: 'Marcellus', Georgia, serif; font-size: 34px; color: var(--maroon); margin: 6px 0 2px; white-space: nowrap; }
+    .pper { font-size: 13px; color: var(--muted); }
+    .psave { font-size: 12.5px; color: #1a7a4f; margin-top: 4px; }
+    .founding { margin-top: 14px; font-size: 14.5px; background: #fbf3e2; border: .5px solid #ead9b0; border-radius: 12px; padding: 12px 14px; line-height: 1.6; }
+    .masters { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 28px; align-items: center; }
+    .masters img { width: 100%; border-radius: 14px; display: block; }
+    .masters p { font-size: 15px; line-height: 1.75; color: #4a4640; font-weight: 300; }
+    .webs { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 22px; }
+    .webs li { padding: 9px 0; border-bottom: .5px solid var(--line); font-size: 14.5px; display: flex; justify-content: space-between; gap: 12px; }
+    .webs span { color: var(--muted); white-space: nowrap; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+    .center .cta-row { justify-content: center; }
+    @media (max-width: 900px) { .grid3, .promise { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 1024px) { .osub { top: 83px; } }
+    @media (max-width: 620px) {
+      .two, .grid2, .grid3, .promise, .slots, .plans, .webs, .masters { grid-template-columns: minmax(0, 1fr); }
+      .oband { padding: 34px 0; }
+    }
+  </style>
+</Base>

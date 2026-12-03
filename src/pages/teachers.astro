@@ -1,0 +1,64 @@
+---
+import Base from '../layouts/Base.astro';
+import { teachers } from '../data/teachers.js';
+---
+<Base title="Teachers · Tattva Shakti Yoga" description="Meet the teachers of Tattva Shakti Yoga: disciples in the Guru–Shishya Parampara who teach live, in small groups, in India and the US." active="/teachers/">
+  <main class="wrap page teachers">
+    <div class="kicker">A family of teachers</div>
+    <h1>Our teachers</h1>
+    <p class="hero-tag">Every class has a lead and a named backup who knows the plan, so you always learn from someone who knows you.</p>
+
+    <nav class="tjump" aria-label="Teachers">
+      {teachers.map((t) => <a href={`#${t.id}`}>{t.name.split(' ')[0]}</a>)}
+    </nav>
+
+    {teachers.map((t) => (
+      <article class="tcardx" id={t.id}>
+        <div class="tphoto">
+          {t.photo
+            ? <img src={t.photo} alt={`${t.name}`} loading="lazy" />
+            : <div class="tph" aria-hidden="true"><img src="/assets/brand/emblem-256.png" alt="" /><span>Photo coming soon</span></div>}
+        </div>
+        <div class="tbody">
+          <h2>{t.name}</h2>
+          <div class="trole">{t.role}</div>
+          <div class="tteaches"><span>Teaches</span> {t.teaches}</div>
+          {t.bio.map((p) => <p>{p}</p>)}
+          {t.credentials.length > 0 && (
+            <ul class="creds">{t.credentials.map((c) => <li>{c}</li>)}</ul>
+          )}
+          {t.link && <a class="tlink" href={t.link.href} target="_blank" rel="noopener">{t.link.label} ↗</a>}
+        </div>
+      </article>
+    ))}
+
+    <div class="section">
+      <h2>Learn with us</h2>
+      <p>Join a FREE trial class, a FREE workshop, or a course with the teacher who suits you.</p>
+      <div class="cta-row"><a class="cta" href="/offerings/">See our offerings</a> <a class="cta gold" href="/sessions/yoga/">Try a FREE class</a></div>
+    </div>
+  </main>
+
+  <style>
+    .teachers { max-width: 920px; }
+    .tjump { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 6px; }
+    .tjump a { font-size: 14px; color: var(--maroon); text-decoration: none; border: .5px solid var(--line); background: #fff; padding: 7px 14px; border-radius: 20px; }
+    .tjump a:hover { border-color: var(--maroon); }
+    .tcardx { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 28px; padding: 30px 0; border-bottom: .5px solid var(--line); scroll-margin-top: 100px; }
+    .tphoto img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 14px; display: block; }
+    .tph { aspect-ratio: 4 / 5; border-radius: 14px; background: #fff; border: .5px solid var(--line); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
+    .tph img { width: 96px; height: 96px; opacity: .9; }
+    .tph span { font-size: 12px; color: var(--muted); letter-spacing: .08em; text-transform: uppercase; }
+    .tbody h2 { font-family: 'Marcellus', Georgia, serif; font-weight: 400; font-size: 28px; color: var(--maroon); margin: 0; }
+    .trole { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-ink); margin-top: 4px; }
+    .tteaches { margin: 12px 0 4px; font-size: 14px; color: var(--ink); background: #fff; border: .5px solid var(--line); border-radius: 10px; padding: 9px 12px; }
+    .tteaches span { font-weight: 500; color: var(--maroon); margin-right: 6px; }
+    .creds { margin: 10px 0 0; padding-left: 18px; }
+    .creds li { font-size: 14px; color: #4a4640; line-height: 1.6; font-weight: 300; margin-bottom: 4px; }
+    .tlink { display: inline-block; margin-top: 12px; font-size: 14px; color: var(--maroon); }
+    @media (max-width: 640px) {
+      .tcardx { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+      .tphoto { max-width: 260px; }
+    }
+  </style>
+</Base>
