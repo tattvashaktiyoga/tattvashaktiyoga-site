@@ -6,7 +6,7 @@ import { teachers } from '../data/teachers.js';
   <main class="wrap page teachers">
     <div class="kicker">A family of teachers</div>
     <h1>Our teachers</h1>
-    <p class="hero-tag">Every class has a lead and a named backup who knows the plan, so you always learn from someone who knows you.</p>
+    <p class="hero-tag">Each slot has its own small team of teachers who know the plan, so you always learn from someone who knows you.</p>
 
     <nav class="tjump" aria-label="Teachers">
       {teachers.map((t) => <a href={`#${t.id}`}>{t.name.split(' ')[0]}</a>)}

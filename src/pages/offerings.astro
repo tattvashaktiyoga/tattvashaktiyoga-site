@@ -79,8 +79,8 @@ const sections = [["path","Your path"],["start","Start here"],["classes","Classe
               <div class="slocal" hidden>Your time: <b></b></div>
               <div class="sdays">{s.days} · 45 min · {s.lang}</div>
               <div class="steach">
-                {[s.lead, s.backup].map((n, i) => (
-                  <span>{photo(n) ? <img src={photo(n)} alt="" /> : <img class="em" src="/assets/brand/emblem-128.png" alt="" />}{n}{i === 0 ? ' (lead)' : ''}</span>
+                {s.teachers.map((n) => (
+                  <span>{photo(n) ? <img src={photo(n)} alt="" /> : <img class="em" src="/assets/brand/emblem-128.png" alt="" />}{n}</span>
                 ))}
               </div>
               <div class="ssuits">{s.suits}</div>

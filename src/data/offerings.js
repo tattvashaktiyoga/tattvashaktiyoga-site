@@ -14,8 +14,8 @@ export const promise = [
 
 // Times as IANA zone + local hour/minute so the page can show each visitor their own time.
 export const slots = [
-  { key: "india", name: "India morning", days: "Mon · Wed · Fri", tz: "Asia/Kolkata", h: 6, m: 0, label: "6:00 AM IST", lang: "Hinglish", lead: "Ashish", backup: "Alpna", suits: "Also suits US evenings (the day before)" },
-  { key: "us", name: "US morning", days: "Mon · Wed · Fri", tz: "America/New_York", h: 7, m: 0, label: "7:00 AM US Eastern", lang: "English", lead: "Aghdas", backup: "Preethi", suits: "Also suits India evenings and UAE afternoons" }
+  { key: "india", name: "India morning", days: "Mon · Wed · Fri", tz: "Asia/Kolkata", h: 6, m: 0, label: "6:00 AM IST", lang: "Hinglish", teachers: ["Ashish", "Alpna"], suits: "Also suits US evenings (the day before)" },
+  { key: "us", name: "US morning", days: "Mon · Wed · Fri", tz: "America/New_York", h: 7, m: 0, label: "7:00 AM US Eastern", lang: "English", teachers: ["Aghdas", "Preethi"], suits: "Also suits India evenings and UAE afternoons" }
 ];
 
 export const classShape = "45 minutes: 2–3 min settle and breath, 30 min asana for the day's theme, 10 min pranayama and/or relaxation, 2 min closing chant.";
