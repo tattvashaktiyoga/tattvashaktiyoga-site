@@ -57,10 +57,10 @@ export const site = {
   // in a specific session/workshop — those have their own sub-groups, entered via registration.
   whatsappCommunity: "https://chat.whatsapp.com/LVShguYTaB64N99IV1qMxf",
   // Direct 1:1 WhatsApp for quick questions near CTAs (wa.me needs country code, no +/spaces)
-  whatsappDirect: "https://wa.me/917065317849?text=" + encodeURIComponent("Namaste! I have a question about the Yoga Shakti sessions."),
+  whatsappDirect: "https://wa.me/917065317849?text=" + encodeURIComponent("Namaste! I have a question about the Tattva Shakti Yoga sessions."),
 
   links: [
-    { id: "about",   label: "About Yoga Shakti with Ashish Anant", type: "page", href: "/about/" },
+    { id: "about",   label: "About Tattva Shakti Yoga", type: "page", href: "/about/" },
     { id: "shakti",  label: "Free Live Yoga Sessions", sub: "Live, with me · complimentary", type: "page", href: "/sessions/" },
     { id: "heal",    label: "Nadi Shodhana — The Healing Breath", sub: "Complimentary workshop", type: "page", href: "/nadi-shodhana/" },
     { id: "breathe", label: "Yogic Breathing Guide", sub: "Complimentary PDF + workshop invite", type: "page", href: "/guide/" }

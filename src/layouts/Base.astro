@@ -3,34 +3,35 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { site } from '../data/site.js';
+const SITE = (Astro.site ? Astro.site.href : "https://tattvashaktiyoga.com/").replace(/\/?$/, "/");
 const jsonld = JSON.stringify({
   "@context": "https://schema.org",
   "@graph": [
     {
       "@type": "Organization",
-      "@id": "https://ashishanant.com/#org",
-      "name": "Yoga Shakti with Ashish Anant",
-      "url": "https://ashishanant.com/",
-      "logo": "https://ashishanant.com/assets/logo-full.png",
+      "@id": SITE + "#org",
+      "name": "Tattva Shakti Yoga",
+      "url": SITE,
+      "logo": SITE + "assets/brand/emblem-maroon-760.png",
       "email": site.contact.general,
       "sameAs": site.socials.map((s) => s.href)
     },
     {
       "@type": "WebSite",
-      "@id": "https://ashishanant.com/#website",
-      "url": "https://ashishanant.com/",
-      "name": "Yoga Shakti with Ashish Anant",
-      "publisher": { "@id": "https://ashishanant.com/#org" }
+      "@id": SITE + "#website",
+      "url": SITE,
+      "name": "Tattva Shakti Yoga",
+      "publisher": { "@id": SITE + "#org" }
     }
   ]
 });
 const {
-  title = "Yoga Shakti with Ashish Anant",
+  title = "Tattva Shakti Yoga",
   description = "Free live yoga rooted in Tantra and the classical texts — complimentary sessions, a healing-breath workshop, and a breathing guide.",
   bodyClass = "",
   active = "",
-  ogImage = "https://ashishanant.com/assets/og.jpg",
-  ogImageAlt = "Ashish Anant — Awaken the Shakti within. Yoga, breath, awareness; rooted in the Yogic & Tantric traditions."
+  ogImage = new URL("assets/brand/og-tattva-shakti-yoga.jpg", Astro.site || "https://tattvashaktiyoga.com/").href,
+  ogImageAlt = "Tattva Shakti Yoga: Yoga, Pranayama and Tantra in the Guru–Shishya Parampara, taught live."
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 ---
@@ -58,10 +59,10 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
-  <meta name="theme-color" content="#0E4A5E" />
+  <meta name="theme-color" content="#6E1423" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500&family=Mukta:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Poppins:wght@300;400;500&family=Mukta:wght@300;400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tabler-icons/2.47.0/iconfont/tabler-icons.min.css" />
   <script is:inline>
     window.dataLayer = window.dataLayer || [];
