@@ -98,7 +98,7 @@ export const path = [
   { step: "Step 1 · FREE", name: "Discover", href: "#start", items: ["Trial class", "The Breath", "Nadi Shodhana", "Yoga Nidra", "Women Wellness talk"], gain: ["Calmer breath, from day one", "A first practice to take home", "A feel for how we teach"] },
   { step: "Step 2 · Membership", name: "Practise", href: "#classes", items: ["Pancha Tattva Yoga (Basic)", "Mon · Wed · Fri, 45 min", "Two slots: India and US mornings"], gain: ["Strength and flexibility", "Better sleep and a calmer mind", "A steady daily habit"], main: true },
   { step: "Step 3 · Courses", name: "Deepen", href: "#courses", items: ["Pancha Tattva Yoga (Intermediate)", "Pranayama and Chanting", "Women Wellness · Stress Relief", "Pancha Tattva Yoga Nidra"], gain: ["Practice fitted to your make-up", "Knowing why each practice works", "Lasting change"] },
-  { step: "Step 4 · Deeper", name: "Go deeper", href: "#personal", items: ["Pancha Mahabhuta Shakti Kriya", "1:1 and Yoga therapy", "Retreats", "Learn with the Masters"], gain: ["The five elements in balance", "Personal guidance", "A living lineage"] }
+  { step: "Step 4 · With the Masters", name: "Awaken", href: "#personal", items: ["Pancha Mahabhuta Shakti Kriya", "1:1 and Yoga therapy", "Retreats", "Learn with the Masters"], gain: ["The five elements in balance", "Personal guidance", "A living lineage"] }
 ];
 
 // One registration page per workshop and course: /register/<slug>/ (Nadi Shodhana: /nadi-shodhana/register/)

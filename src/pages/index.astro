@@ -317,7 +317,12 @@ const eventsUrl = site.eventsCsvUrl || '';
   @media (min-width: 720px) { .steps { grid-template-columns: repeat(4, 1fr); align-items: end; } .steps li:nth-child(1) a { min-height: 150px; } .steps li:nth-child(2) a { min-height: 175px; } .steps li:nth-child(3) a { min-height: 200px; } .steps li:nth-child(4) a { min-height: 225px; } }
   .steps a { display: flex; flex-direction: column; gap: 4px; background: #fff; border: .5px solid var(--line); border-radius: 14px; padding: 16px; text-decoration: none; color: var(--ink); height: 100%; box-sizing: border-box; }
   .steps a:hover { border-color: var(--maroon); }
-  .steps li.main a { border: 1.5px solid var(--maroon); }
+  .steps li:nth-child(2) a { background: #FCF0ED; border-color: #F1D6D0; }
+  .steps li:nth-child(3) a { background: #F5D8D1; border-color: #E9BDB3; }
+  .steps li:nth-child(4) a { background: linear-gradient(180deg, #8C2636 0%, var(--maroon) 100%); border-color: var(--maroon); color: #FAF6EF; }
+  .steps li:nth-child(4) .sname { color: #FAF6EF; } .steps li:nth-child(4) .sstep { color: var(--gold); } .steps li:nth-child(4) .sgain { color: #F3E7DA; }
+  .steps li:nth-child(4) .snum { background: var(--gold); color: #2B2B2B; }
+  .steps li.main a { box-shadow: inset 0 0 0 1.5px var(--maroon); }
   .snum { width: 28px; height: 28px; border-radius: 50%; background: var(--maroon); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 500; }
   .sstep { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold-ink); margin-top: 6px; }
   .sname { font-family: 'Marcellus', Georgia, serif; font-weight: 400; font-size: 20px; color: var(--maroon); }

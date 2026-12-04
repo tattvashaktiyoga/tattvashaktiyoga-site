@@ -40,6 +40,7 @@ const sections = [["path","Your path"],["start","Start here"],["classes","Classe
           {path.map((p, i) => (
             <li class={`rung r${i + 1} ${p.main ? 'main' : ''}`}>
               <a href={p.href}>
+                {p.main && <span class="rtag">The heart of the practice</span>}
                 <span class="rstep">{p.step}</span>
                 <span class="rname">{p.name}</span>
                 <ul class="ritems">{p.items.map((x) => <li>{x}</li>)}</ul>
@@ -269,25 +270,36 @@ const sections = [["path","Your path"],["start","Start here"],["classes","Classe
 
   <style>
     .pathband { background: linear-gradient(180deg, #fff 0%, var(--cream) 100%); }
-    .ladder { list-style: none; padding: 0; margin: 8px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; align-items: end; counter-reset: none; }
-    .rung a { display: flex; flex-direction: column; text-decoration: none; color: var(--ink); background: #fff; border: .5px solid var(--line); border-radius: 16px; padding: 18px 16px; position: relative; transition: border-color .15s, transform .15s; }
-    .rung a:hover { border-color: var(--maroon); transform: translateY(-2px); }
-    .rung.r2 a { margin-top: 0; } 
-    .rung.r1 a { min-height: 330px; } .rung.r2 a { min-height: 370px; } .rung.r3 a { min-height: 410px; } .rung.r4 a { min-height: 450px; }
-    .rung.main a { background: var(--maroon); border-color: var(--maroon); color: #FAF6EF; }
+    /* Your path: a rising staircase. Each step stands higher than the last, and the colour deepens
+       from white to a soft rose to the full maroon of the last step (the summit). */
+    .ladder { list-style: none; padding: 0; margin: 8px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; align-items: end; }
+    .rung a { display: flex; flex-direction: column; text-decoration: none; color: var(--ink); border: .5px solid var(--line); border-radius: 16px 16px 6px 6px; padding: 18px 16px; position: relative; transition: transform .15s, box-shadow .15s; }
+    .rung a:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(110, 20, 35, .12); }
+    .rung.r1 a { background: #FFFFFF; min-height: 340px; }
+    .rung.r2 a { background: #FCF0ED; border-color: #F1D6D0; min-height: 395px; }
+    .rung.r3 a { background: #F5D8D1; border-color: #E9BDB3; min-height: 450px; }
+    .rung.r4 a { background: linear-gradient(180deg, #8C2636 0%, var(--maroon) 100%); border-color: var(--maroon); color: #FAF6EF; min-height: 505px; }
+    .rtag { position: absolute; top: -11px; left: 14px; background: var(--gold); color: #2B2B2B; font-size: 11px; letter-spacing: .04em; padding: 3px 10px; border-radius: 999px; font-weight: 600; }
     .rstep { font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold-ink); }
-    .rung.main .rstep { color: var(--gold); }
+    .rung.r4 .rstep { color: var(--gold); }
     .rname { font-family: 'Marcellus', Georgia, serif; font-size: 26px; color: var(--maroon); margin: 4px 0 10px; }
-    .rung.main .rname { color: #FAF6EF; }
+    .rung.r4 .rname { color: #FAF6EF; font-size: 30px; }
     .ritems, .rgains { list-style: none; padding: 0; margin: 0; }
     .ritems li { font-size: 14px; line-height: 1.5; padding: 2px 0; }
-    .rgain { margin-top: auto; padding-top: 14px; border-top: .5px solid var(--line); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #1a7a4f; font-weight: 600; }
-    .rung.main .rgain { color: var(--gold); border-color: rgba(250, 246, 239, .3); }
+    .rgain { margin-top: auto; padding-top: 14px; border-top: .5px solid rgba(110, 20, 35, .18); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #1a7a4f; font-weight: 600; }
+    .rung.r3 .rgain { color: #11613d; }
+    .rung.r4 .rgain { color: var(--gold); border-color: rgba(250, 246, 239, .3); }
     .rgains li { font-size: 14px; line-height: 1.5; padding: 3px 0 3px 18px; position: relative; }
     .rgains li::before { content: ''; position: absolute; left: 2px; top: 10px; width: 7px; height: 7px; border-radius: 50%; background: var(--gold); }
-    .rung:not(:last-child) a::after { content: '→'; position: absolute; right: -13px; top: 22px; color: var(--gold-ink); font-size: 14px; z-index: 1; }
-    @media (max-width: 900px) { .ladder { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; } .rung a { min-height: 0 !important; height: 100%; } .rung a::after { display: none; } }
-    @media (max-width: 560px) { .ladder { grid-template-columns: minmax(0, 1fr); } }
+    /* rising arrow between steps, at the top of each step */
+    .rung:not(:last-child) a::after { content: '↗'; position: absolute; right: -15px; top: -6px; color: var(--maroon); font-size: 18px; z-index: 1; }
+    @media (max-width: 900px) {
+      .ladder { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+      .rung a { min-height: 0 !important; border-radius: 14px; }
+      .rung.r2 { margin-left: 4%; } .rung.r3 { margin-left: 8%; } .rung.r4 { margin-left: 12%; }
+      .rung:not(:last-child) a::after { content: '↘'; right: auto; left: 18px; top: auto; bottom: -17px; }
+      .ladder { display: flex; flex-direction: column; align-items: stretch; }
+    }
     .oin { max-width: 1120px; margin: 0 auto; padding-left: max(5vw, 18px); padding-right: max(5vw, 18px); }
     .ohero { background: var(--maroon); color: #FAF6EF; padding: 46px 0 34px; }
     .ohero .kicker { color: var(--gold); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; }
