@@ -40,10 +40,10 @@ export const founding = { inr: 799, usd: 12, months: 3, window: "15 Jan – 14 F
 
 export const workshops = [
   { slug: "the-breath", name: "The Breath", len: "1 hr", inr: null, usd: null, often: "Every 2 months", what: "How breathing works, why it shapes stress, sleep and focus, and Yogic Breathing taught and practised in full.", next: "Leads to the Nadi Shodhana workshop, a Pancha Tattva Yoga (Basic) trial, and Swara Yoga with the Masters.", href: "/register/the-breath/" },
-  { slug: "nadi-shodhana", name: "Nadi Shodhana · The Healing Breath", len: "1 hr", inr: null, usd: null, often: "Every 2 months", what: "The classical alternate-nostril breath: the Nadis, the mudra, the technique, the practice and the cautions.", next: "Leads to the Pranayama and Chanting course.", href: "/nadi-shodhana/register/" },
+  { slug: "nadi-shodhana", page: "/nadi-shodhana/", name: "Nadi Shodhana · The Healing Breath", len: "1 hr", inr: null, usd: null, often: "Every 2 months", what: "The classical alternate-nostril breath: the Nadis, the mudra, the technique, the practice and the cautions.", next: "Leads to the Pranayama and Chanting course.", href: "/nadi-shodhana/register/" },
   { slug: "yoga-nidra", name: "Yoga Nidra", len: "45 min", inr: null, usd: null, often: "Monthly", what: "Guided yogic sleep for deep rest and a quieter mind.", next: "Leads to the Pancha Tattva Yoga Nidra and the Stress Relief course.", href: "/register/yoga-nidra/" },
   { slug: "women-wellness-awareness", name: "Women Wellness Awareness", len: "1 hr", inr: null, usd: null, often: "Every 2 months", what: "Awareness of women's health through the stages of life, with gentle practices.", next: "Leads to the Women Wellness course.", href: "/register/women-wellness-awareness/" },
-  { slug: "pancha-mahabhuta-shakti-kriya", name: "Pancha Mahabhuta Shakti Kriya", len: "2 × 2 hrs, one weekend", inr: 1100, usd: 15, often: "Monthly", what: "Practices to balance the five elements, earth, water, fire, air and space, in body and mind.", next: "Open to all; leads to Tattva Shakti Vigyaan with the Masters, 1:1 guidance and retreats.", href: "/register/pancha-mahabhuta-shakti-kriya/" }
+  { slug: "pancha-mahabhuta-shakti-kriya", page: "/pancha-mahabhuta-shakti-kriya/", name: "Pancha Mahabhuta Shakti Kriya", len: "2 × 2 hrs, one weekend", inr: 1100, usd: 15, often: "Monthly", what: "Practices to balance the five elements, earth, water, fire, air and space, in body and mind.", next: "Open to all; leads to Tattva Shakti Vigyaan with the Masters, 1:1 guidance and retreats.", href: "/register/pancha-mahabhuta-shakti-kriya/" }
 ];
 
 export const specials = [
@@ -51,7 +51,7 @@ export const specials = [
   { name: "Pancha Tattva Dharana Kriya", when: "Once in 3 months", len: "45 min", who: "Pancha Tattva Yoga (Intermediate) students and alumni" }
 ];
 
-// slug = the registration page /register/<slug>/ (Nadi Shodhana keeps /nadi-shodhana/register/)
+// page = its own info page, where one exists · slug = the registration page /register/<slug>/ (Nadi Shodhana keeps /nadi-shodhana/register/)
 export const courses = [
   { slug: "pranayama-and-chanting", name: "Pranayama and Chanting", len: "2 months", sched: "Mon · Wed · Fri, 7:00–7:30 AM IST", inr: 2000, usd: 27, alt: "or ₹1,100 / $15 a month", who: "Only for those who have learnt Nadi Shodhana with us" },
   { slug: "pancha-tattva-yoga-intermediate", name: "Pancha Tattva Yoga (Intermediate)", len: "2 months", sched: "Weekends", inr: 2000, usd: 27, alt: "or ₹1,100 / $15 a month", who: "Open: the next step after Pancha Tattva Yoga (Basic), leading to Pancha Mahabhuta Shakti Kriya and Tattva Shakti Vigyaan" },

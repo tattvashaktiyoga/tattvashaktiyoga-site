@@ -128,6 +128,7 @@ const sections = [["path","Your path"],["start","Start here"],["classes","Classe
               <div class="meta">{w.len} · {w.often}</div>
               <p>{w.what}</p>
               <p class="next">{w.next}</p>
+              {w.page && <a class="go" href={w.page}>About this workshop →</a>}
               <a class="go" href={w.href}>Next date and registration →</a>
             </div>
           ))}

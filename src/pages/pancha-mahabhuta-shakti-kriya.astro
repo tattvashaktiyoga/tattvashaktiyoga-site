@@ -1,0 +1,117 @@
+---
+// Pancha Mahabhuta Shakti Kriya: info page (4 Dec 2026). Content from the course page of Shakti Multiversity
+// (our Gurus' own institution), rewritten in Tattva Shakti Yoga's voice; health claims kept general until sourced.
+// Next date: TSY Calendar tab via NextUp (offer mode). Registration: /register/pancha-mahabhuta-shakti-kriya/.
+import Base from '../layouts/Base.astro';
+import NextUp from '../components/NextUp.astro';
+import { site } from '../data/site.js';
+import { workshops, registerPath } from '../data/offerings.js';
+const o = workshops.find((w) => w.slug === 'pancha-mahabhuta-shakti-kriya');
+const register = registerPath(o.slug);
+const fee = '₹' + o.inr.toLocaleString('en-IN') + ' / $' + o.usd;
+// element · chakra, as taught in the Kriya; shapes = the classical tattva forms used on the Home wheel
+const elements = [
+  { name: 'Prithvi', en: 'Earth', chakra: 'Muladhara (root)', shape: '<rect x="5" y="5" width="30" height="30" rx="2"/>', col: '#B8892E' },
+  { name: 'Jala', en: 'Water', chakra: 'Swadhisthana (sacral)', shape: '<path d="M6 14a14 14 0 0 0 28 0 11 11 0 0 1-28 0z"/>', col: '#2F6F8F' },
+  { name: 'Agni', en: 'Fire', chakra: 'Manipura (solar plexus)', shape: '<path d="M20 5 36 34H4z"/>', col: '#B3472E' },
+  { name: 'Vayu', en: 'Air', chakra: 'Anahata (heart)', shape: '<circle cx="20" cy="20" r="15"/>', col: '#5E8C61' },
+  { name: 'Akasha', en: 'Space', chakra: 'Vishuddha (throat)', shape: '<circle cx="12" cy="14" r="3"/><circle cx="28" cy="14" r="3"/><circle cx="20" cy="28" r="3"/><circle cx="20" cy="18" r="2"/>', col: '#6B5B95' }
+];
+---
+<Base title="Pancha Mahabhuta Shakti Kriya · Balance the five elements · Tattva Shakti Yoga" description="An ancient Tantric kriya that purifies and balances the five elements in body and mind. Taught live online by Tattva Shakti Yoga, in the lineage of its Masters." active="/offerings/" ogImage="/assets/og/og-class.jpg" ogImageAlt="Pancha Mahabhuta Shakti Kriya · Tattva Shakti Yoga">
+  <main class="wrap page pmsk reg-root" data-offer={o.slug}>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/offerings/">Offerings</a> <span aria-hidden="true">›</span> <a href="/offerings/#workshops">Workshops</a> <span aria-hidden="true">›</span> <span aria-current="page">Pancha Mahabhuta Shakti Kriya</span></nav>
+    <div class="kicker">Balance the five elements</div>
+    <h1>Pancha Mahabhuta Shakti Kriya</h1>
+
+    <div class="section pm-hero">
+      <div class="pm-text">
+        <h2>What it is</h2>
+        <p class="lead"><b>Pancha Mahabhuta Shakti Kriya</b> is an <b>ancient Tantric kriya</b> that purifies and balances the five great elements, the <b>Pancha Mahabhuta</b>: earth, water, fire, air and space. Everything in us, from the bones to the breath to the mind, is made of these five.</p>
+        <p>It joins a specific yogic breathing technique with a process of energy cleansing, and teaches the right way to breathe along the way. Once learnt, it becomes a <b>daily practice of about 27 minutes</b> that you can do at home.</p>
+        <p>The Kriya comes to us from our Masters, <a href="/lineage/">Ma Shakti Devpriya Anandnath ji and Acharya Agyaatadarshan Anandnath ji</a>, who teach Tattva Shakti Vigyaan, the science of the elements and their energy. Their aim with this Kriya is simple: to bring the living wisdom of Tantra to people with busy, modern lives.</p>
+      </div>
+      <figure class="pm-photo"><img src="/assets/tattva-painting-sonal.jpg" alt="Painting of the five elements" loading="lazy" /></figure>
+    </div>
+
+    <div class="section">
+      <h2>The five elements and their centres</h2>
+      <p>In the Kriya, each element is worked with through its energy centre (chakra). When an element is out of balance, its centre and the parts of life it governs are affected; the practice brings them back into balance.</p>
+      <div class="pm-els">
+        {elements.map((e) => (
+          <div class="pm-el">
+            <svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true" fill="none" stroke={e.col} stroke-width="2.5" set:html={e.shape}></svg>
+            <div><b>{e.name}</b> <span class="small">{e.en}</span><br /><span class="small">{e.chakra}</span></div>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>What it gives you</h2>
+      <p class="lead">As the elements come into balance, the body settles, the breath deepens and the mind grows quieter. Practised regularly, the Kriya supports health and wellbeing at three levels.</p>
+      <div class="grid cols-3">
+        <div class="card"><h3>Body</h3><p>Steadier energy, a calmer nervous system and better sleep.</p></div>
+        <div class="card"><h3>Mind</h3><p>Less stress, and better focus, memory and self-confidence.</p></div>
+        <div class="card"><h3>Spirit</h3><p>A quieter mind for meditation, a move towards sattva (clarity), and in the tradition, the beginning of Bhuta Shuddhi, the purification of the elements.</p></div>
+      </div>
+      <div class="disclaimer">Offered as a supportive, complementary practice, not a substitute for medical care. Effects vary from person to person; if you have a health condition, are pregnant, or have heart or blood-pressure concerns, please consult your doctor first and tell your teacher.</div>
+    </div>
+
+    <div class="section">
+      <h2>How we teach it</h2>
+      <div class="grid cols-2">
+        <div class="card">
+          <ul class="rlist">
+            <li><b>Format:</b> live online, in a small group</li>
+            <li><b>Length:</b> {o.len}</li>
+            <li><b>How often:</b> {o.often}</li>
+            <li><b>Fee:</b> {fee}</li>
+            <li><b>Who can join:</b> open to all; no experience needed</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Where it leads</h3>
+          <p>{o.next}</p>
+          <p class="small">Over the weekend you learn the breath, the cleansing process and the full sequence step by step, with correction, so you can practise it on your own every day.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Next batch</h2>
+      <div class="next-bar" data-next-card hidden>
+        <span><b>Next workshop:</b> <span data-next-date></span></span>
+        <span class="next-rel" data-next-rel></span>
+      </div>
+      <p class="small" data-next-extra></p>
+      <p class="note" data-next-none hidden>New dates are being scheduled. Register and we'll invite you to the next batch.</p>
+      <div class="cta-row"><a class="cta" href={register}>Register for the next batch</a> <a class="cta gold" href="/calendar/">See the calendar</a></div>
+      <p class="wa-fallback">Any questions? <a href={site.whatsappDirect} target="_blank" rel="noopener">Message us on WhatsApp →</a></p>
+    </div>
+
+    <div class="section">
+      <h2>Questions</h2>
+      <div class="faq">
+        <details><summary>Do I need any experience?</summary><p>No. The Kriya is open to all and taught step by step.</p></details>
+        <details><summary>How much time does it take every day?</summary><p>Once you have learnt it, the daily practice takes about 27 minutes.</p></details>
+        <details><summary>Is it online?</summary><p>Yes, it is taught live online. The joining link is shared in the WhatsApp group before each session.</p></details>
+        <details><summary>Is it safe?</summary><p>Practised as taught, yes. Tell us about any health condition when you register, and check with your doctor if you are pregnant or have heart or blood-pressure concerns.</p></details>
+        <details><summary>How do I join?</summary><p><a href={register}>Register here</a>. We'll then confirm the dates, the fee and the joining details with you on WhatsApp.</p></details>
+      </div>
+    </div>
+  </main>
+  <NextUp type="heal" offer={{ slug: o.slug, name: o.name, kind: 'workshop' }} />
+</Base>
+<style>
+  .pm-hero { display: grid; grid-template-columns: 1.4fr 1fr; gap: 28px; align-items: start; }
+  .pmsk p a:not(.cta) { text-decoration: underline; text-underline-offset: 2px; }
+  .pm-photo { margin: 0; }
+  .pm-photo img { width: 100%; height: auto; border-radius: 14px; display: block; }
+  .pm-els { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-top: 14px; }
+  .pm-el { display: flex; gap: 12px; align-items: center; padding: 12px 14px; border: 1px solid var(--line, #e7e0d3); border-radius: 12px; background: var(--card, #fff); }
+  .pm-el svg { flex: none; }
+  .pmsk .next-bar { display: flex; margin: 6px 0 10px; max-width: 520px; }
+  .pmsk .next-bar[hidden] { display: none !important; }
+  @media (max-width: 760px) { .pm-hero { grid-template-columns: 1fr; } }
+</style>
