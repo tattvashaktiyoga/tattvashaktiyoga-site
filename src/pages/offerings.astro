@@ -52,7 +52,6 @@ const sections = [["path","Your path"],["start","Start here"],["classes","Classe
             </li>
           ))}
         </ol>
-        <p class="note">Corporate workshops and webinars bring new people in at step 1.</p>
       </div>
     </section>
 
@@ -220,7 +219,7 @@ const sections = [["path","Your path"],["start","Start here"],["classes","Classe
         <h3 class="minor">Webinars for the whole company</h3>
         <p class="lede small">A talk with a short guided practice, cameras off, questions in the chat, recording for those who miss it.</p>
         <ul class="webs">{webinars.map((w) => <li>{w.name} <span>{w.len}</span></li>)}</ul>
-        <div class="cta-row"><a class="btn teal" href={`mailto:${mail}?subject=Corporate%20proposal`}>Request a proposal</a></div>
+        <div class="cta-row"><a class="btn teal" href="/corporate/">See the corporate page →</a> <a class="btn ghost" href={`mailto:${mail}?subject=Corporate%20proposal`}>Request a proposal</a></div>
       </div>
     </section>
 
