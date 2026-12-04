@@ -95,10 +95,18 @@ export const webinars = [
 
 // The offer ladder: what you practise and what you gain at each step (mirrors the doc's diagram).
 export const path = [
-  { step: "Step 1 · FREE", name: "Discover", href: "#start", items: ["Trial class", "The Breath", "Nadi Shodhana", "Yoga Nidra", "Women Wellness talk"], gain: ["Calmer breath, from day one", "A first practice to take home", "A feel for how we teach"] },
-  { step: "Step 2 · Membership", name: "Practise", href: "#classes", items: ["Pancha Tattva Yoga (Basic)", "Mon · Wed · Fri, 45 min", "Two slots: India and US mornings"], gain: ["Strength and flexibility", "Better sleep and a calmer mind", "A steady daily habit"], main: true },
-  { step: "Step 3 · Courses", name: "Deepen", href: "#courses", items: ["Pancha Tattva Yoga (Intermediate)", "Pranayama and Chanting", "Women Wellness · Stress Relief", "Pancha Tattva Yoga Nidra"], gain: ["Practice fitted to your make-up", "Knowing why each practice works", "Lasting change"] },
-  { step: "Step 4 · With the Masters", name: "Awaken", href: "#personal", items: ["Pancha Mahabhuta Shakti Kriya", "1:1 and Yoga therapy", "Retreats", "Learn with the Masters"], gain: ["The five elements in balance", "Personal guidance", "A living lineage"] }
+  { step: "Step 1 · FREE", name: "Discover", href: "#start",
+    items: [{ n: "Trial class", href: "/sessions/register/" }, { n: "The Breath", href: "/register/the-breath/" }, { n: "Nadi Shodhana", href: "/nadi-shodhana/" }, { n: "Yoga Nidra", href: "/register/yoga-nidra/" }, { n: "Women Wellness talk", href: "/register/women-wellness-awareness/" }],
+    gain: ["Calmer breath, from day one", "A first practice to take home", "A feel for how we teach"] },
+  { step: "Step 2 · Regular practice", name: "Practise", href: "#classes",
+    items: [{ n: "Pancha Tattva Yoga (Basic)", href: "#classes", note: "Membership · Mon · Wed · Fri, 45 min · India and US mornings" }, { n: "Pranayama and Chanting", href: "/register/pranayama-and-chanting/", note: "Course · Mon · Wed · Fri, 30 min · after Nadi Shodhana" }],
+    gain: ["Strength and flexibility", "Better sleep and a calmer mind", "A steady daily habit"], main: true },
+  { step: "Step 3 · Courses", name: "Deepen", href: "#courses",
+    items: [{ n: "Pancha Tattva Yoga (Intermediate)", href: "/register/pancha-tattva-yoga-intermediate/" }, { n: "Women Wellness", href: "/register/women-wellness/" }, { n: "Stress Relief", href: "/register/stress-relief/" }, { n: "Pancha Tattva Yoga Nidra", href: "/register/pancha-tattva-yoga-nidra/" }],
+    gain: ["Practice fitted to your make-up", "Knowing why each practice works", "Lasting change"] },
+  { step: "Step 4 · Sadhana", name: "Awaken", href: "#personal",
+    items: [{ n: "Pancha Mahabhuta Shakti Kriya", href: "/pancha-mahabhuta-shakti-kriya/" }, { n: "1:1 and Yoga therapy", href: "#personal" }, { n: "Retreats", href: "#retreats" }, { n: "Learn with the Masters", href: "#masters" }],
+    gain: ["The five elements in balance", "Personal guidance", "A living lineage"] }
 ];
 
 // One registration page per workshop and course: /register/<slug>/ (Nadi Shodhana: /nadi-shodhana/register/)
