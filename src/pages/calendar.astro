@@ -2,11 +2,14 @@
 import Base from '../layouts/Base.astro';
 import { site } from '../data/site.js';
 import { calendar } from '../data/calendar.js';
+import { workshops, courses, registerPath } from '../data/offerings.js';
 // Calendar of classes, workshops, courses and special days.
 // Source: the "TSY Calendar" tab of the YS Events sheet (site.calendarCsvUrl). Built-in copy = src/data/calendar.js.
 // Past rows hide themselves; rows with "Show on site" = No never appear. The internal "last Sunday" rule is never shown.
 const csvUrl = site.calendarCsvUrl || '';
 const fallback = calendar;
+// Rows whose title matches a workshop/course link to that offer's own registration page (overrides the Register column).
+const offerLinks = [...workshops, ...courses].map((o) => ({ name: o.name, path: registerPath(o.slug) })).sort((a, b) => b.name.length - a.name.length);
 ---
 <Base title="Calendar · Tattva Shakti Yoga" description="Upcoming FREE workshops, courses, classes and special days at Tattva Shakti Yoga, with times in your own time zone." active="/calendar/">
   <main class="wrap page cal-root">
@@ -30,7 +33,7 @@ const fallback = calendar;
     </div>
   </main>
 
-  <script define:vars={{ csvUrl, fallback }}>
+  <script define:vars={{ csvUrl, fallback, offerLinks }}>
     (function () {
       var box = document.getElementById('cal'), none = document.getElementById('calNone');
       var IST = 330, filter = 'all', rows = [];
@@ -73,6 +76,15 @@ const fallback = calendar;
         if (o.shown && /^starts/i.test(o.shown)) last = Date.UTC(e.y, e.m + 1, 0);   // a course shown by month stays until that month ends
         return last >= today;
       }
+      // preview build lives under /tattvashaktiyoga-site/; the live site at the root
+      var BASE = (location.pathname.match(/^\/tattvashaktiyoga-site(?=\/)/) || [''])[0];
+      function norm(x) { return String(x || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); }
+      function regFor(o) {
+        var t = norm(o.title), hit = null;
+        for (var i = 0; i < offerLinks.length && !hit; i++) if (t.indexOf(norm(offerLinks[i].name)) === 0) hit = offerLinks[i].path;
+        var u = hit || o.register || '';
+        return u.charAt(0) === '/' && u.charAt(1) !== '/' ? BASE + u : u;
+      }
       function paint() {
         var list = rows.filter(upcoming).filter(function (o) { return filter === 'all' || o.type === filter; });
         none.hidden = list.length > 0;
@@ -89,7 +101,7 @@ const fallback = calendar;
             (lt ? '<p class="cal-local">' + esc(lt) + '</p>' : '') +
             (tbc ? '<p class="cal-tbc">' + esc(o.status) + '</p>' : '') +
             (o.notes && !/^launch|^confirm/i.test(o.notes) ? '<p class="cal-note">' + esc(o.notes) + '</p>' : '') + '</div>' +
-            (o.register ? '<a class="cal-go" href="' + esc(o.register) + '">' + (/register/.test(o.register) ? 'Register' : 'Details') + ' →</a>' : '<span></span>') +
+            (regFor(o) ? '<a class="cal-go" href="' + esc(regFor(o)) + '">' + (/register/.test(regFor(o)) ? 'Register' : 'Details') + ' →</a>' : '<span></span>') +
             '</article>';
         });
         box.innerHTML = html;

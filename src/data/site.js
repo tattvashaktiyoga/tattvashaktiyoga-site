@@ -27,7 +27,7 @@ export const site = {
     { key: "evening", name: "Sunday evening (English)",    days: "Sunday",         time: "5:00 PM IST",      was: 1000, now: "FREE", show: true }
   ],
   // New-site calendar: published CSV of the "TSY Calendar" tab of the YS Events sheet. Blank = the built-in copy in src/data/calendar.js.
-  calendarCsvUrl: "",
+  calendarCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQurwDFxEAjf94Per8cVx0Uo3xmliRXFq2DRg_98H7yaBg0OZ_RUQaHVEAiXPVniyPBLsdJyGiUOn8K/pub?gid=1634425591&single=true&output=csv",   // TSY Calendar tab (published 4 Dec 2026)
   statsCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQurwDFxEAjf94Per8cVx0Uo3xmliRXFq2DRg_98H7yaBg0OZ_RUQaHVEAiXPVniyPBLsdJyGiUOn8K/pub?gid=1155328677&single=true&output=csv",      // published CSV of the "Stats" tab (for a future "by the numbers" section)
 
   // Hero video: drop a calm 6–10s muted clip at /public/assets/hero.mp4 and set the path
@@ -54,6 +54,21 @@ export const site = {
   registration: {
     shakti: { path: "/sessions/register/",      defaultSource: "Website-Sessions", waGroup: "https://chat.whatsapp.com/Bw1tcHDpqcvJqFRCP2I2tp" },
     heal:   { path: "/nadi-shodhana/register/", defaultSource: "Website-Nadi",     waGroup: "https://chat.whatsapp.com/E4TKKeTqnDC3cI13wqdT1M" }
+  },
+
+  // One registration page per workshop / course: /register/<slug>/ (slugs in src/data/offerings.js).
+  // waGroup = that offer's WhatsApp group (blank = the thank-you screen says we'll message them).
+  // defaultSource = the SOURCE tag logged when the visitor has no ?src.
+  offerRegistration: {
+    "the-breath":                      { defaultSource: "Website-Breath",       waGroup: "" },
+    "yoga-nidra":                      { defaultSource: "Website-Nidra",        waGroup: "" },
+    "women-wellness-awareness":        { defaultSource: "Website-WomenTalk",    waGroup: "" },
+    "pancha-mahabhuta-shakti-kriya":   { defaultSource: "Website-PMSK",         waGroup: "" },
+    "pranayama-and-chanting":          { defaultSource: "Website-Pranayama",    waGroup: "" },
+    "pancha-tattva-yoga-intermediate": { defaultSource: "Website-PTY-Inter",    waGroup: "" },
+    "women-wellness":                  { defaultSource: "Website-WomenCourse",  waGroup: "" },
+    "stress-relief":                   { defaultSource: "Website-Stress",       waGroup: "" },
+    "pancha-tattva-yoga-nidra":        { defaultSource: "Website-PTY-Nidra",    waGroup: "" }
   },
 
   contact: {

@@ -154,10 +154,11 @@ const sections = [["path","Your path"],["start","Start here"],["classes","Classe
               <div class="meta">{c.len} · {c.sched}</div>
               {c.alt && <p class="alt-price">Price for the full course; {c.alt}.</p>}
               <p class="who"><b>Who can join:</b> {c.who}</p>
+              <a class="go" href={'/register/' + c.slug + '/'}>Next batch and registration →</a>
             </div>
           ))}
         </div>
-        <div class="cta-row"><a class="btn ghost" href="/events/">See the next start dates</a></div>
+        <div class="cta-row"><a class="btn ghost" href="/calendar/">See the next start dates</a></div>
       </div>
     </section>
 

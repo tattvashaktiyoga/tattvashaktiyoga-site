@@ -3,25 +3,36 @@
 // Posts to the Apps Script Web App (site.WEBAPP_URL); the script logs it to Database_Log and,
 // if an email is given, emails the WhatsApp group link as a backup.
 import { site, SRC_MAP } from '../data/site.js';
-const { type = 'shakti', button = 'Register →' } = Astro.props;
+const { type = 'shakti', button = 'Register →', offer = null } = Astro.props;
+// offer = { slug, name, kind: 'workshop' | 'course' } for the per-offer pages /register/<slug>/.
+// Until the go-live engine update, workshops post as type "heal" and courses as "shakti" (so today's engine
+// still logs them); the extra "offer" field tells the updated engine which workshop/course it is.
 const reg = site.registration[type];
+const offerReg = offer ? ((site.offerRegistration || {})[offer.slug] || {}) : null;
 const WEBAPP_URL = site.WEBAPP_URL || '';
-const defaultSource = reg.defaultSource;
-const waGroup = reg.waGroup || '';
+const defaultSource = offer ? (offerReg.defaultSource || 'Website-' + offer.slug) : reg.defaultSource;
+const waGroup = offer ? (offerReg.waGroup || '') : (reg.waGroup || '');
+const offerSlug = offer ? offer.slug : '';
+const what = offer ? (offer.kind === 'course' ? 'the ' + offer.name + ' course' : 'the ' + offer.name + ' workshop')
+                   : (type === 'heal' ? 'the Nadi Shodhana workshop' : 'your FREE class');
 const waDirect = site.whatsappDirect;
 const heal = type === 'heal';
 const SITE = (Astro.site ? Astro.site.href : 'https://tattvashaktiyoga.com/').replace(/\/?$/, '');
-const shareUrl = 'https://wa.me/?text=' + encodeURIComponent((heal
+const shareUrl = 'https://wa.me/?text=' + encodeURIComponent(offer
+  ? 'I just registered for ' + what + ' at Tattva Shakti Yoga. Join me: ' + SITE + '/register/' + offer.slug + '/?src=share'
+  : (heal
   ? 'I just registered for the FREE Nadi Shodhana workshop at Tattva Shakti Yoga. Join me: ' + SITE + '/nadi-shodhana/register/?src=share'
   : 'I just booked a FREE live yoga class at Tattva Shakti Yoga. Join me: ' + SITE + '/sessions/register/?src=share'));
 const ages = ['18-24', '25-34', '35-44', '45-54', '55-64', '65+'];
 const codes = ['+91', '+1', '+44', '+971', '+65', '+61'];
 const reasons = ['Stress/anxiety', 'BP/Hypertension', 'Weight', 'Flexibility/mobility', 'General wellness', 'Other'];
-const fid = 'rf-' + type;
+const fid = 'rf-' + (offerSlug || type);
 const MoreTag = heal ? 'details' : 'div';
 // One-tap WhatsApp registration (generic wording, no date, so it works for every workshop / session)
 const waNumber = (String(waDirect).match(/wa\.me\/(\d+)/) || [])[1] || '';
-const waRegister = waNumber ? 'https://wa.me/' + waNumber + '?text=' + encodeURIComponent(heal
+const waRegister = waNumber ? 'https://wa.me/' + waNumber + '?text=' + encodeURIComponent(offer
+  ? "Namaste \uD83D\uDE4F I'd like to join " + what + ". My name is "
+  : heal
   ? "Namaste \uD83D\uDE4F I'd like to join the next FREE Nadi Shodhana workshop. My name is "
   : "Namaste \uD83D\uDE4F I'd like to join the FREE live yoga sessions. My name is ") : '';  // workshop form: only name + WhatsApp + consent up front
 const waIcon = '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1-.6.8-.8 1-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.6-1.2.1-.2 0-.3 0-.5s-.5-1.3-.7-1.7-.4-.4-.5-.4h-.5a1 1 0 0 0-.7.3A3 3 0 0 0 6 8.9c0 1.8 1.3 3.5 1.5 3.7s2.6 4 6.3 5.4c2.3.9 2.3.6 2.7.6s1.4-.6 1.6-1.1.2-1 .1-1.1z"/></svg>';
@@ -86,7 +97,7 @@ const waIcon = '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentCol
 
     <label class="consent">
       <input name="consent" type="checkbox" required />
-      <span>I agree that Tattva Shakti Yoga may contact me on WhatsApp about this {heal ? 'workshop' : 'programme'}, and I've read the <a href="/privacy/">privacy policy</a>.</span>
+      <span>I agree that Tattva Shakti Yoga may contact me on WhatsApp about this {offer ? offer.kind : (heal ? 'workshop' : 'programme')}, and I've read the <a href="/privacy/">privacy policy</a>.</span>
     </label>
 
     <!-- honeypot: hidden from humans, catches bots -->
@@ -106,7 +117,7 @@ const waIcon = '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentCol
 
   <div class="rthanks" hidden tabindex="-1">
     <h2>Namaste<span class="t-name"></span> 🙏</h2>
-    <p class="t-lead">You're registered for {heal ? 'the Nadi Shodhana workshop' : 'your FREE class'}.</p>
+    <p class="t-lead">You're registered for {what}.</p>
     <ol class="t-steps">
       <li><span class="dot ok" aria-hidden="true">✓</span><div><b>Registered</b><div class="small">Your details are saved.<span class="t-mailnote" hidden> We've also emailed you the group link.</span></div></div></li>
       {waGroup && (
@@ -117,7 +128,7 @@ const waIcon = '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentCol
       <li data-save hidden><span class="dot" aria-hidden="true">3</span><div><b>Save the date</b>
         <div class="t-date" data-save-line></div>
         <div class="t-act" data-cal-buttons></div>
-        {!heal && <div class="small">Each button adds a repeating weekly event, so every session is blocked in one go.</div>}</div></li>
+        {!heal && !offer && <div class="small">Each button adds a repeating weekly event, so every session is blocked in one go.</div>}</div></li>
     </ol>
     {waGroup ? <p class="t-note">Important: the {heal ? 'Zoom' : 'joining'} link is shared only in this group. Please join now, before you close this page.</p>
              : <p>We'll message you on WhatsApp shortly with the group link and joining details.</p>}
@@ -129,7 +140,7 @@ const waIcon = '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentCol
   </div>
 </div>
 
-<script define:vars={{ fid, type, WEBAPP_URL, SRC_MAP, defaultSource }}>
+<script define:vars={{ fid, type, WEBAPP_URL, SRC_MAP, defaultSource, offerSlug }}>
   (function () {
     var wrap = document.getElementById(fid);
     if (!wrap) return;
@@ -154,7 +165,7 @@ const waIcon = '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentCol
       a.addEventListener('click', function () {
         if (!WEBAPP_URL || !lastReg) return;
         try { navigator.sendBeacon(WEBAPP_URL + '?ping=wa', JSON.stringify(lastReg)); } catch (e1) {}
-        try { if (window.gtag) window.gtag('event', 'join_whatsapp', { offer: type }); } catch (e2) {}
+        try { if (window.gtag) window.gtag('event', 'join_whatsapp', { offer: offerSlug || type }); } catch (e2) {}
       });
     });
 
@@ -198,6 +209,7 @@ const waIcon = '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentCol
         consent: true,
         source: source,
         ref: ref,
+        offer: offerSlug,
         page: location.pathname
       };
 
@@ -206,8 +218,8 @@ const waIcon = '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentCol
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify(payload)
       }).then(function () {
-        lastReg = { type: type, whatsapp: payload.whatsapp, ref: ref, page: location.pathname };
-        try { if (window.trackLead) window.trackLead(type === 'heal' ? 'nadi-shodhana' : 'yoga-sessions', source); } catch (e2) {}
+        lastReg = { type: type, offer: offerSlug, whatsapp: payload.whatsapp, ref: ref, page: location.pathname };
+        try { if (window.trackLead) window.trackLead(offerSlug || (type === 'heal' ? 'nadi-shodhana' : 'yoga-sessions'), source); } catch (e2) {}
         var first = name.split(/\s+/)[0];
         thanks.querySelector('.t-name').textContent = first ? ', ' + first : '';
         if (email) thanks.querySelector('.t-mailnote').hidden = false;

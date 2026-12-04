@@ -1,0 +1,95 @@
+---
+// Registration page for one workshop or course (/register/<slug>/), modelled on the Nadi Shodhana page.
+// Form → funnel engine (Database_Log) with offer = <slug>. "Next date" comes live from the TSY Calendar tab
+// (site.calendarCsvUrl), matched by title; until a date is set it says new dates are being scheduled.
+import RegisterForm from './RegisterForm.astro';
+import NextUp from './NextUp.astro';
+import { testimonials } from '../data/testimonials.js';
+const { offer } = Astro.props;          // a workshop or course from src/data/offerings.js, plus kind
+const course = offer.kind === 'course';
+const free = !offer.inr;
+const type = course ? 'shakti' : 'heal';  // engine compatibility until the go-live update (see RegisterForm)
+const price = free ? 'FREE' : '₹' + offer.inr.toLocaleString('en-IN') + ' / $' + offer.usd;
+const kicker = (free ? 'FREE live ' : 'Live ') + (course ? 'course' : 'workshop') + ' · online';
+const t = testimonials.find((x) => x.tag === offer.slug && x.excerpt);
+const teacher = 'A family of teachers, disciples of Ma Shakti Devpriya Anandnath ji & Acharya Agyaatadarshan Anandnath ji. Rooted in the Yogic and Tantric traditions.';
+const facts = [
+  ['Length', offer.len],
+  course ? ['Schedule', offer.sched] : ['How often', offer.often],
+  ['Fee', price + (offer.alt ? ' ' + offer.alt : '')],
+  course && offer.who ? ['Who it is for', offer.who] : null
+].filter(Boolean);
+---
+<main class="wrap page reg-root" data-type={type} data-offer={offer.slug}>
+  <div class="pre-only">
+    <div class="kicker">{kicker}</div>
+    <h1>{free ? 'Register FREE: ' : 'Register: '}{offer.name}</h1>
+    <p class="lead">{offer.what || (course ? 'A course of ' + offer.len + ', taught live in a small group.' : '')} {free
+      ? 'Just your name and WhatsApp number: the joining link is shared in the WhatsApp group before the session.'
+      : "Register your interest now. We'll confirm the dates, the fee and the next steps with you on WhatsApp."}</p>
+    <div class="next-bar" data-next-card hidden>
+      <span><b>{course ? 'Next batch' : 'Next workshop'}:</b> <span data-next-date></span></span>
+      <span class="next-rel" data-next-rel></span>
+    </div>
+  </div>
+
+  <div class="reg-grid">
+    <div class="card reg-main">
+      <div class="pre-only">
+        <span class="badge">{course ? 'Takes about a minute' : 'Takes 30 seconds'}</span>
+        <h3>Your details</h3>
+      </div>
+      <RegisterForm type={type} offer={{ slug: offer.slug, name: offer.name, kind: offer.kind }}
+        button={course ? 'Register for the course →' : 'Register for the workshop →'} />
+    </div>
+
+    <aside class="reg-side">
+      <div class="card side-next pre-only" data-next-card hidden>
+        <div class="live">{course ? 'Next batch' : 'Next workshop'}</div>
+        <div class="big" data-next-date></div>
+        <div class="small" data-next-local hidden></div>
+        <span class="next-rel" data-next-rel></span>
+        <div class="small" data-next-extra></div>
+      </div>
+      <div class="card pre-only" data-next-none hidden>
+        <div class="live">{course ? 'Next batch' : 'Next workshop'}</div>
+        <p>New dates are being scheduled. Register and we'll invite you to the next one.</p>
+      </div>
+
+      <div class="card pre-only">
+        <h3>About {course ? 'the course' : 'the workshop'}</h3>
+        <dl class="ofacts">
+          {facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+        </dl>
+        {offer.next && <p class="small">{offer.next}</p>}
+      </div>
+
+      <div class="card post-only">
+        <h3>Also practise weekly</h3>
+        <p>Live Pancha Tattva Yoga classes, Mon · Wed · Fri, in small groups. Your first class is FREE.</p>
+        <a class="btn ghost" href="/sessions/register/">Book a FREE class →</a>
+      </div>
+
+      {t && (
+        <div class="card quote">
+          <p class="q">“{t.excerpt}”</p>
+          <div class="who"><span class="av" aria-hidden="true">{t.name.charAt(0)}</span><span><b>{t.name}</b> · {t.place}</span></div>
+        </div>
+      )}
+
+      <div class="card teacher">
+        <img src="/assets/brand/emblem-128.png" alt="" width="56" height="56" />
+        <div><b>Tattva Shakti Yoga</b><p>{teacher}</p></div>
+      </div>
+      <p class="small"><a href="/offerings/">← All offerings</a> · <a href="/calendar/">Calendar</a></p>
+    </aside>
+  </div>
+</main>
+
+<NextUp type={type} offer={{ slug: offer.slug, name: offer.name, kind: offer.kind }} />
+<style>
+  .ofacts { margin: 0 0 10px; display: grid; gap: 8px; }
+  .ofacts div { display: grid; grid-template-columns: 7.5em 1fr; gap: 8px; }
+  .ofacts dt { font-weight: 600; }
+  .ofacts dd { margin: 0; }
+</style>
