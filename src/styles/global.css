@@ -425,5 +425,5 @@ button.btn,button.cta{font-family:inherit}
 
 /* ---------- breadcrumb ---------- */
 .crumbs{font-size:13px;color:var(--muted);margin:0 0 10px}
-.crumbs a{color:var(--maroon);text-decoration:none}
+.crumbs a{color:var(--maroon);text-decoration:underline;text-underline-offset:2px}
 .crumbs a:hover{text-decoration:underline}
