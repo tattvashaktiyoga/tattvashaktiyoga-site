@@ -3,7 +3,8 @@
 // Posts to the Apps Script Web App (site.WEBAPP_URL); the script logs it to Database_Log and,
 // if an email is given, emails the WhatsApp group link as a backup.
 import { site, SRC_MAP } from '../data/site.js';
-const { type = 'shakti', button = 'Register →', offer = null } = Astro.props;
+const { type = 'shakti', button = 'Register →', offer = null, next = null } = Astro.props;
+// next = { label, href, text }: the "Your next step" card on the thank-you screen
 // offer = { slug, name, kind: 'workshop' | 'course' } for the per-offer pages /register/<slug>/.
 // Until the go-live engine update, workshops post as type "heal" and courses as "shakti" (so today's engine
 // still logs them); the extra "offer" field tells the updated engine which workshop/course it is.
@@ -39,6 +40,7 @@ const waIcon = '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentCol
 ---
 <div class="rform-wrap" id={fid}>
   <form class="rform" novalidate>
+    <p class="plan-note" data-plan hidden></p>
     <label class="fld">
       <span>Full name <b class="req" aria-hidden="true">*</b></span>
       <input name="name" type="text" autocomplete="name" maxlength="80" required />
@@ -134,6 +136,7 @@ const waIcon = '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentCol
              : <p>We'll message you on WhatsApp shortly with the group link and joining details.</p>}
     {heal && <p>We are glad that you have chosen this step in your yogic journey. 🌿</p>}
     {!heal && <p>See you on the mat 🧘‍♂️</p>}
+    {next && <div class="t-next"><span>Your next step</span><a href={next.href}><b>{next.label}</b> →</a><small>{next.text}</small></div>}
     <p class="t-sign">In the service of divinity within you,<br /><b>Tattva Shakti Yoga</b></p>
     <div class="t-act"><a class="btn ghost" href={shareUrl} target="_blank" rel="noopener"><Fragment set:html={waIcon} /> Invite a friend</a></div>
     <p class="note">Questions? <a href={waDirect} target="_blank" rel="noopener">Message us on WhatsApp</a>.</p>
@@ -154,6 +157,15 @@ const waIcon = '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentCol
     var qs = new URLSearchParams(location.search);
     var raw = qs.get('src') || '';
     var source = SRC_MAP[raw.toLowerCase()] || (/^[A-Za-z0-9-]{2,40}$/.test(raw) ? raw : defaultSource);
+    // Plan chosen on the Offerings page (?plan=monthly|quarterly|halfyearly|founding): shown on the form and,
+    // when the visitor has no ?src of their own, added to the SOURCE tag the engine already logs.
+    var PLANS = { monthly: 'Monthly', quarterly: 'Quarterly', halfyearly: 'Half-yearly', founding: 'Founding member' };
+    var plan = (qs.get('plan') || '').toLowerCase(); if (!PLANS[plan]) plan = '';
+    if (plan) {
+      var pn = wrap.querySelector('[data-plan]');
+      if (pn) { pn.textContent = 'Your plan: ' + PLANS[plan] + '. Start with your FREE trial class; we\'ll confirm the plan and payment with you on WhatsApp after it.'; pn.hidden = false; }
+      if (!raw) source = defaultSource + '-' + PLANS[plan].replace(/[^A-Za-z]/g, '');
+    }
     // Lead ID from a comment→DM link (?ref=L…) so the engine updates that lead instead of adding a new one
     var ref = qs.get('ref') || '';
     if (!/^[A-Za-z0-9-]{3,40}$/.test(ref)) ref = '';
@@ -210,6 +222,7 @@ const waIcon = '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentCol
         source: source,
         ref: ref,
         offer: offerSlug,
+        plan: plan,
         page: location.pathname
       };
 
@@ -286,4 +299,9 @@ const waIcon = '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentCol
   .rthanks .t-note { font-size: 14px; font-weight: 500; color: #a3341f; margin-top: 10px; }
   .rthanks .t-sign { margin-top: 14px; }
   @media (max-width: 560px) { .rform .row2 { grid-template-columns: 1fr; } }
+  .plan-note { background: #FBF3E0; border: .5px solid #E9D29A; color: #5a430c; border-radius: 10px; padding: 10px 12px; font-size: 14px; margin: 0 0 14px; }
+  .t-next { display: grid; gap: 2px; background: #FCF0ED; border: .5px solid #F1D6D0; border-radius: 12px; padding: 12px 14px; margin: 14px 0; }
+  .t-next span { font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; color: #7A2333; }
+  .t-next a { color: var(--maroon); text-decoration: none; }
+  .t-next small { color: #5c5650; }
 </style>

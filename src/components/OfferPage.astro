@@ -1,0 +1,105 @@
+---
+// One page per workshop / course (details + form), 5 Dec 2026. Words: src/data/offerDetails.js;
+// facts (length, schedule, fee): src/data/offerings.js. Next date: TSY Calendar via NextUp.
+// The form posts to the funnel engine with offer = <slug> (see RegisterForm).
+import RegisterForm from './RegisterForm.astro';
+import NextUp from './NextUp.astro';
+import { details } from '../data/offerDetails.js';
+import { site } from '../data/site.js';
+const { offer } = Astro.props;            // { ...offering, kind: 'workshop' | 'course' }
+const d = details[offer.slug] || {};
+const course = offer.kind === 'course';
+const free = !offer.inr;
+const type = course ? 'shakti' : 'heal';  // engine compatibility until the go-live update
+const price = free ? 'FREE' : '₹' + offer.inr.toLocaleString('en-IN') + ' / $' + offer.usd;
+const facts = [
+  ['Length', offer.len],
+  course ? ['Schedule', offer.sched] : ['How often', offer.often],
+  ['Fee', price + (offer.alt ? ' ' + offer.alt : '')],
+  course && offer.who ? ['Who can join', offer.who] : null
+].filter(Boolean);
+const title = offer.name.replace(' · FREE intro', ' intro');
+---
+<main class="wrap page reg-root offer-page" data-type={type} data-offer={offer.slug}>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/offerings/">Offerings</a> <span aria-hidden="true">›</span> <a href={course ? '/offerings/#courses' : '/offerings/#workshops'}>{course ? 'Courses' : 'Workshops'}</a> <span aria-hidden="true">›</span> <span aria-current="page">{title}</span></nav>
+  <div class="kicker">{d.kicker || (course ? 'Live course' : 'Live workshop')}</div>
+  <h1>{title}</h1>
+  <p class="lead">{d.writeup || offer.what}</p>
+  {d.chips && <div class="chips">{d.chips.map(([t, tone]) => <span class={`chip ${tone}`}>{t}</span>)}</div>}
+  <div class="next-bar op-next" data-next-card hidden>
+    <span><b>{course ? 'Next batch' : 'Next date'}:</b> <span data-next-date></span></span>
+    <span class="next-rel" data-next-rel></span>
+  </div>
+  <p class="op-jump"><a class="btn" href="#register">{free ? 'Register FREE ↓' : 'Register ↓'}</a></p>
+
+  <div class="reg-grid">
+    <div class="op-body">
+      {d.intro && <p class="op-intro">{d.intro}</p>}
+      {d.outline && (
+        <section class="card op-sec">
+          <h2>{d.outlineTitle || (course ? 'What the course covers' : "What you'll learn")}</h2>
+          <ul class="ticks">{d.outline.map((x) => <li>{x}</li>)}</ul>
+        </section>
+      )}
+      {d.keepReady && <section class="card op-sec"><h2>Keep ready</h2><p>{d.keepReady}</p></section>}
+      {d.research && (
+        <section class="card op-sec">
+          <h2>What the research says</h2>
+          <ul class="op-res">{d.research.map((r) => <li>{r.t} <a href={r.url} target="_blank" rel="noopener">{r.src}</a></li>)}</ul>
+        </section>
+      )}
+      {d.note && <p class="small">{d.note}</p>}
+      {d.safety && <p class="disclaimer">{d.safety}</p>}
+      {d.next && (
+        <a class="card op-nextstep" href={d.next.href}>
+          <span>Your next step</span><b>{d.next.label} →</b><small>{d.next.text}</small>
+        </a>
+      )}
+    </div>
+
+    <aside class="reg-side" id="register">
+      <div class="card side-next" data-next-card hidden>
+        <div class="live">{course ? 'Next batch' : 'Next date'}</div>
+        <div class="big" data-next-date></div>
+        <div class="small" data-next-local hidden></div>
+        <span class="next-rel" data-next-rel></span>
+        <div class="small" data-next-extra></div>
+      </div>
+      <div class="card" data-next-none hidden>
+        <div class="live">{course ? 'Next batch' : 'Next date'}</div>
+        <p>New dates are being scheduled. Register and we'll invite you to the next one.</p>
+      </div>
+      <div class="card op-facts">
+        <dl>{facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+      </div>
+      <div class="card reg-main">
+        <h3>{free ? 'Register FREE' : 'Register your interest'}</h3>
+        {!free && <p class="small">We'll confirm the dates, the fee and the next steps with you on WhatsApp.</p>}
+        <RegisterForm type={type} offer={{ slug: offer.slug, name: title, kind: offer.kind }} next={d.next}
+          button={course ? 'Register for the course →' : 'Register →'} />
+      </div>
+      <p class="small"><a href="/offerings/">← All offerings</a> · <a href="/calendar/">Calendar</a> · <a href={site.whatsappDirect} target="_blank" rel="noopener">Ask on WhatsApp</a></p>
+    </aside>
+  </div>
+</main>
+<NextUp type={type} offer={{ slug: offer.slug, name: offer.name, kind: offer.kind }} />
+<style>
+  .offer-page .lead { max-width: 760px; }
+  .offer-page .op-next { max-width: 560px; }
+  .op-jump { margin: 14px 0 0; }
+  .op-body { display: grid; gap: 14px; }
+  .op-intro { background: #FBF6EE; border-left: 3px solid var(--gold); padding: 12px 14px; border-radius: 8px; margin: 0; }
+  .op-sec { padding: 18px; }
+  .op-sec h2 { font-size: 20px; margin: 0 0 10px; }
+  .op-sec p { margin: 0; }
+  .op-res { margin: 0; padding-left: 18px; display: grid; gap: 8px; font-size: 14.5px; }
+  .op-res a { color: var(--maroon); font-size: 13px; }
+  .op-nextstep { display: grid; gap: 3px; padding: 16px 18px; background: #FCF0ED; border-color: #F1D6D0; text-decoration: none; color: var(--ink); }
+  .op-nextstep span { font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; color: #7A2333; }
+  .op-nextstep b { color: var(--maroon); font-weight: 600; }
+  .op-nextstep small { color: #5c5650; }
+  .op-facts dl { margin: 0; display: grid; gap: 8px; }
+  .op-facts dl div { display: grid; grid-template-columns: 7.5em 1fr; gap: 8px; font-size: 14.5px; }
+  .op-facts dt { font-weight: 600; } .op-facts dd { margin: 0; }
+  @media (min-width: 901px) { .op-jump { display: none; } }
+</style>

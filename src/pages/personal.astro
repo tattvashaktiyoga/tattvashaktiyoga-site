@@ -1,0 +1,35 @@
+---
+// 1:1 and Yoga therapy page (5 Dec 2026). Options and fees from src/data/offerings.js.
+import Base from '../layouts/Base.astro';
+import InterestForm from '../components/InterestForm.astro';
+import { personal } from '../data/offerings.js';
+const money = (o) => '₹' + o.inr.toLocaleString('en-IN') + ' / $' + o.usd;
+---
+<Base title="1:1 yoga and Yoga therapy · Tattva Shakti Yoga" description="Practice written for you: a consultation, then guided 1:1 practice or Yoga therapy online, with a teacher who stays with you." active="/offerings/" ogImage="/assets/og/og-class.jpg" ogImageAlt="1:1 and Yoga therapy · Tattva Shakti Yoga">
+  <main class="wrap page">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/offerings/">Offerings</a> <span aria-hidden="true">›</span> <span aria-current="page">1:1 and Yoga therapy</span></nav>
+    <div class="kicker">Personal guidance</div>
+    <h1>1:1 and Yoga therapy</h1>
+    <p class="lead">Practice written for you. Every 1:1 path starts with a consultation: your health history and goals, then a plan made for your body and your day, with a teacher who stays with you.</p>
+    <div class="chips"><span class="chip teal">Live online</span><span class="chip teal">Starts with a consultation</span><span class="chip rose">Written practice plan</span><span class="chip rose">WhatsApp check-ins</span></div>
+    <section class="section">
+      <div class="grid cols-3">
+        {personal.map((p) => (
+          <div class="card"><h3>{p.name}</h3><div class="chips"><span class="chip gold">{money(p)}</span></div><p>{p.what}</p></div>
+        ))}
+      </div>
+      <p class="disclaimer">Yoga therapy supports medical care and does not replace it. With heart conditions, high blood pressure and similar, please check with your doctor first. Your health details stay with your teacher.</p>
+    </section>
+    <section class="section grid cols-2">
+      <div class="card"><h2>How it works</h2><ul class="ticks"><li>Send us a short note about what you need help with.</li><li>We match you with a teacher and book your consultation.</li><li>You get a written plan and practise with your teacher, online.</li></ul></div>
+      <div class="card">
+        <h2>Book a consultation</h2>
+        <InterestForm id="personal" subject="1:1 / Yoga therapy enquiry" fields={[
+          { name: 'name', label: 'Your name', required: true },
+          { name: 'option', label: 'Interested in', type: 'select', options: personal.map((p) => p.name) },
+          { name: 'need', label: 'What would you like help with?', type: 'textarea', required: true }
+        ]} />
+      </div>
+    </section>
+  </main>
+</Base>

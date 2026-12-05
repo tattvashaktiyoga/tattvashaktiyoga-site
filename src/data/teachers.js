@@ -43,8 +43,8 @@ export const teachers = [
     link: null
   },
   {
-    id: "preethi",
-    name: "Preethi",
+    id: "preeti",
+    name: "Preeti",
     role: "Yoga teacher",
     teaches: "Pancha Tattva Yoga (Basic), US slot",
     photo: null,

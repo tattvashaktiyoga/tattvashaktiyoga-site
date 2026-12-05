@@ -18,6 +18,10 @@ const workshops = [
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/offerings/">Offerings</a> <span aria-hidden="true">›</span> <a href="/offerings/#workshops">Workshops</a> <span aria-hidden="true">›</span> <span aria-current="page">Nadi Shodhana</span></nav>
     <div class="kicker">The Healing Breath</div>
     <h1>Nadi Shodhana</h1>
+    <div class="nadi-top">
+      <div class="chips"><span class="chip gold">FREE workshop</span><span class="chip teal">Live online</span><span class="chip teal">Step by step</span><span class="chip rose">Calmer mind</span></div>
+      <a class="btn teal nadi-reg" href={register}>Register FREE →</a>
+    </div>
 
     <div class="section nadi-hero">
       <div class="nh-text">
@@ -121,6 +125,17 @@ const workshops = [
     </div>
 
   </main>
+  <div class="nadi-sticky"><span>Nadi Shodhana · FREE workshop</span><a class="btn teal" href={register}>Register FREE</a></div>
+  <style>
+    .nadi-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin: 4px 0 8px; }
+    .nadi-top .chips { margin-top: 0; }
+    .nadi-sticky { display: none; }
+    @media (max-width: 720px) {
+      .nadi-sticky { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: rgba(250,246,239,.97); border-top: .5px solid var(--line); box-shadow: 0 -4px 14px rgba(0,0,0,.06); font-size: 14px; }
+      .nadi-sticky .btn { padding: 10px 16px; white-space: nowrap; flex: none; }
+      :global(body) { padding-bottom: 68px; }
+    }
+  </style>
 
   <script define:vars={{ eventsUrl, settingsUrl, fallbackMonths }}>
     (function () {

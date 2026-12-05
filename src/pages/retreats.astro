@@ -1,0 +1,47 @@
+---
+// Retreats page (5 Dec 2026). Formats from src/data/offerings.js; "why a retreat" reviewed by Ashish.
+import Base from '../layouts/Base.astro';
+import InterestForm from '../components/InterestForm.astro';
+import { retreats } from '../data/offerings.js';
+---
+<Base title="Yoga retreats · Tattva Shakti Yoga" description="Weekend, Himalayan and women's yoga retreats: silence, nature, simple living and satsang, in a small group close to the lineage. Join the interest list." active="/offerings/" ogImage="/assets/og/og-class.jpg" ogImageAlt="Retreats · Tattva Shakti Yoga">
+  <main class="wrap page">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/offerings/">Offerings</a> <span aria-hidden="true">›</span> <span aria-current="page">Retreats</span></nav>
+    <div class="kicker">Retreats</div>
+    <h1>Where practice becomes the day itself</h1>
+    <p class="lead">In daily life, practice fits into the gaps: an hour before work, a few quiet minutes before sleep. A retreat turns this around. For a few days, practice becomes the day itself. You wake with the sun, breathe, move and sit in silence, eat simple food and rest early. Away from screens, noise and routine, the mind settles in a way it rarely can at home, and what you have been practising begins to sink in.</p>
+    <p>In the Guru–Shishya tradition, seekers have always gone to the teacher and the ashram to learn by living the practice. Our retreats keep that spirit: small groups, close to nature, with practice and satsang alongside our teachers and the Masters. You return home with a deeper practice, and a calmer, clearer mind to carry into everyday life.</p>
+    <div class="chips"><span class="chip teal">Small groups</span><span class="chip teal">In nature</span><span class="chip rose">Silence and satsang</span><span class="chip rose">A deeper practice</span></div>
+
+    <section class="section">
+      <h2>Our retreats</h2>
+      <div class="grid cols-3">
+        {retreats.map((r) => (
+          <div class="card">
+            <h3>{r.name}</h3>
+            <div class="chips"><span class="chip teal">{r.len}</span><span class="chip teal">{r.where}</span></div>
+            <p>{r.core}</p>
+          </div>
+        ))}
+      </div>
+      <p class="small">Dates are announced once the venue is booked. Teams: a corporate team retreat at Anand Shakti Ashram is part of our <a href="/corporate/">corporate programmes</a>.</p>
+    </section>
+
+    <section class="section grid cols-2">
+      <div class="card">
+        <h2>What to bring</h2>
+        <ul class="ticks"><li>Comfortable, modest clothes for practice</li><li>A shawl or light blanket for meditation</li><li>A water bottle and any medicines you take</li><li>An open mind, and a phone you are happy to keep switched off</li></ul>
+        <p class="small">With a health condition, tell us when you register and check with your doctor first.</p>
+      </div>
+      <div class="card">
+        <h2>Join the interest list</h2>
+        <InterestForm id="retreat" subject="Retreat interest list" fields={[
+          { name: 'name', label: 'Your name', required: true },
+          { name: 'which', label: 'Which retreat', type: 'select', options: retreats.map((r) => r.name).concat(['Any']) },
+          { name: 'city', label: 'City' },
+          { name: 'note', label: 'Anything else', type: 'textarea' }
+        ]} />
+      </div>
+    </section>
+  </main>
+</Base>

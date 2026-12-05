@@ -1,0 +1,103 @@
+---
+// Pancha Tattva Yoga (Basic): info page for the membership (5 Dec 2026). Booking: /sessions/register/ (?plan= preselects).
+// Opening on the Pancha Tattvas reviewed by Ashish (Offer page outlines tab). Class data from src/data/offerings.js.
+import Base from '../layouts/Base.astro';
+import { teachers } from '../data/teachers.js';
+import { promise, slots, classShape, calendar, plans, founding } from '../data/offerings.js';
+const book = '/sessions/register/';
+const money = (inr, usd) => '₹' + Number(inr).toLocaleString('en-IN') + ' / $' + usd;
+const photo = (first) => (teachers.find((t) => t.name.startsWith(first)) || {}).photo;
+const els = [
+  ['Earth', 'stability and strength'], ['Water', 'flow and flexibility'], ['Fire', 'energy and focus'],
+  ['Air', 'breath and lightness'], ['Space', 'calm and clarity']
+];
+---
+<Base title="Pancha Tattva Yoga (Basic) · Live online yoga classes · Tattva Shakti Yoga" description="Live online yoga three mornings a week, India and US slots: asanas, breath, relaxation and chanting on the theme of the five elements. First class FREE." active="/offerings/" ogImage="/assets/og/og-class.jpg" ogImageAlt="Pancha Tattva Yoga (Basic) · Tattva Shakti Yoga">
+  <main class="wrap page pty">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/offerings/">Offerings</a> <span aria-hidden="true">›</span> <a href="/offerings/#classes">Classes</a> <span aria-hidden="true">›</span> <span aria-current="page">Pancha Tattva Yoga (Basic)</span></nav>
+    <div class="kicker">Membership · live online classes</div>
+    <h1>Pancha Tattva Yoga (Basic)</h1>
+    <p class="lead">A full yoga practice, three mornings a week: asanas, breath, relaxation and chanting. What makes it different is the theme running through every class: connecting with the five elements, earth, water, fire, air and space, within you, and strengthening, purifying and balancing them.</p>
+    <div class="chips">
+      <span class="chip gold">First class FREE</span><span class="chip teal">Live online</span><span class="chip teal">Mon · Wed · Fri</span><span class="chip teal">45 min</span><span class="chip teal">Max 20 people</span><span class="chip teal">India and US mornings</span>
+    </div>
+    <div class="cta-row"><a class="cta" href={book + '?src=pty-page'}>Book your FREE class</a> <a class="cta gold" href="#plans">See the plans</a></div>
+
+    <section class="section pty-glory">
+      <h2>The five elements: in the universe, and in you</h2>
+      <div class="grid cols-2">
+        <div class="card"><h3>The universe</h3><p>The Taittiriya Upanishad (2.1) describes creation unfolding from the Self: from it arose space, from space air, from air fire, from fire water, and from water earth. The same five, the Pancha Mahabhutas, make up everything we see.</p></div>
+        <div class="card"><h3>Our own make-up</h3><p>The body is made of the same five. Goswami Tulsidas ji puts it in one line of the Ramcharitmanas: <i>"kshiti jal pavak gagan sameera, pancha rachit ati adham sareera"</i>: of earth, water, fire, space and air is this body made.</p></div>
+        <div class="card"><h3>India's healing traditions</h3><p>Ayurveda builds on the five elements and their three doshas (vata from air and space, pitta from fire and water, kapha from earth and water). Indian naturopathy heals with the elements themselves: earth, water, sunlight, air and fasting. Unani works with four of them, earth, water, fire and air, and the humours that come from them.</p></div>
+        <div class="card"><h3>So</h3><p>When the elements are in balance we are well; when one is disturbed, it shows in body and mind. Pancha Tattva Yoga works directly with these five, through yoga.</p></div>
+      </div>
+      <div class="chips chips-lg">{els.map(([e, w]) => <span class="chip rose"><b>{e}</b>&nbsp;· {w}</span>)}</div>
+    </section>
+
+    <section class="section">
+      <h2>Why our classes are different</h2>
+      <div class="grid cols-2 pty-promise">{promise.map((p) => <div class="card"><h3>{p.t}</h3><p>{p.d}</p></div>)}</div>
+    </section>
+
+    <section class="section">
+      <h2>Two slots, the same teachers every week</h2>
+      <div class="grid cols-2">
+        {slots.map((s) => (
+          <div class="card pty-slot">
+            <h3>{s.name}</h3>
+            <div class="chips"><span class="chip teal">{s.label}</span><span class="chip teal">{s.days}</span><span class="chip teal">{s.lang}</span></div>
+            <p class="small">Teachers: {s.teachers.map((n) => <span class="pty-t">{photo(n) ? <img src={photo(n)} alt="" width="26" height="26" /> : <img src="/assets/brand/emblem-128.png" alt="" width="26" height="26" />}{n}</span>)}</p>
+            <p class="small">{s.suits}</p>
+          </div>
+        ))}
+      </div>
+      <p><b>The class:</b> {classShape}</p>
+      <p><b>The month:</b> Monday is a full-body class where newcomers join; Wednesday has a body theme; Friday a practice theme.</p>
+      <details class="pty-cal">
+        <summary>See the monthly calendar</summary>
+        <div class="scroll" tabindex="0" role="region" aria-label="Monthly class calendar"><table>
+          <thead><tr>{calendar.head.map((h) => <th>{h}</th>)}</tr></thead>
+          <tbody>{calendar.rows.map((r) => <tr>{r.map((c) => <td>{c}</td>)}</tr>)}</tbody>
+        </table></div>
+      </details>
+    </section>
+
+    <section class="section" id="plans">
+      <h2>Plans</h2>
+      <p>Start with a FREE class. Choose a plan and we'll confirm it, and the payment, with you on WhatsApp after your trial.</p>
+      <div class="pty-plans">
+        {plans.map((p) => (
+          <a class={`card pty-plan ${p.key === 'quarterly' ? 'feat' : ''}`} href={book + '?plan=' + p.key}>
+            <span class="pn">{p.name}</span><span class="pp">{money(p.inr, p.usd)}</span><span class="pd">{p.per}</span>{p.note && <span class="chip gold">{p.note}</span>}
+            <span class="go">Choose →</span>
+          </a>
+        ))}
+      </div>
+      <a class="card pty-founding" href={book + '?plan=founding'}><b>Founding members:</b> join between {founding.window} and pay {money(founding.inr, founding.usd)} a month for your first {founding.months} months. <span class="go">Choose →</span></a>
+    </section>
+
+    <section class="section">
+      <a class="card op-nextstep" href="/courses/pranayama-and-chanting/"><span>Your next step</span><b>Pranayama and Chanting →</b><small>The foundations of pranayama, Mon · Wed · Fri, after Nadi Shodhana.</small></a>
+    </section>
+  </main>
+</Base>
+<style>
+  .pty-glory .card p, .pty-promise .card p { margin: 0; }
+  .pty-glory .chips { margin-top: 16px; }
+  .pty-t { display: inline-flex; align-items: center; gap: 6px; margin-right: 10px; }
+  .pty-t img { border-radius: 50%; object-fit: cover; }
+  .pty-cal summary { cursor: pointer; color: var(--maroon); }
+  .pty-plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin: 14px 0; }
+  .pty-plan { display: grid; gap: 6px; text-decoration: none; color: var(--ink); padding: 18px; transition: border-color .15s, transform .15s; }
+  .pty-plan:hover, .pty-founding:hover { border-color: var(--maroon); transform: translateY(-2px); }
+  .pty-plan.feat { border: 1.5px solid var(--maroon); }
+  .pty-plan .pn { font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--gold-ink); }
+  .pty-plan .pp { font-size: 24px; color: var(--maroon); font-family: 'Marcellus', Georgia, serif; }
+  .pty-plan .pd { color: #5c5650; font-size: 14px; }
+  .pty-plan .chip { justify-self: start; }
+  .go { color: var(--maroon); font-weight: 600; font-size: 14px; }
+  .pty-founding { display: block; padding: 14px 18px; text-decoration: none; color: var(--ink); background: #FBF3E0; border-color: #E9D29A; }
+  .op-nextstep { display: grid; gap: 3px; padding: 16px 18px; background: #FCF0ED; border-color: #F1D6D0; text-decoration: none; color: var(--ink); }
+  .op-nextstep span { font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; color: #7A2333; }
+  .op-nextstep b { color: var(--maroon); font-weight: 600; } .op-nextstep small { color: #5c5650; }
+</style>

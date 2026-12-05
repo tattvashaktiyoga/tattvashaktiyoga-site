@@ -1,0 +1,51 @@
+---
+// Small "express your interest" form that opens WhatsApp with the details typed in (no data stored on the site).
+// Used by /corporate/, /retreats/ and /personal/ until the funnel engine takes these enquiries (go-live list).
+import { site } from '../data/site.js';
+const { id = 'interest', subject = 'Enquiry', fields = [], button = 'Send on WhatsApp →' } = Astro.props;
+// fields: [{ name, label, type?: 'text'|'select'|'textarea', options?: [], required?: true }]
+const waNumber = (String(site.whatsappDirect).match(/wa\.me\/(\d+)/) || [])[1] || '';
+const mail = site.contact.general;
+---
+<form class="ifm" id={id} data-wa={waNumber} data-subject={subject} novalidate>
+  {fields.map((f) => (
+    <label class="fld">
+      <span>{f.label}{f.required ? <b class="req" aria-hidden="true"> *</b> : <em> (optional)</em>}</span>
+      {f.type === 'select' ? (
+        <select name={f.name} required={f.required}><option value="">Select…</option>{f.options.map((o) => <option value={o}>{o}</option>)}</select>
+      ) : f.type === 'textarea' ? (
+        <textarea name={f.name} rows="3" maxlength="500" required={f.required}></textarea>
+      ) : (
+        <input name={f.name} type="text" maxlength="120" required={f.required} />
+      )}
+    </label>
+  ))}
+  <p class="err" role="alert" hidden></p>
+  <button class="btn" type="submit">{button}</button>
+  <p class="small">Opens WhatsApp with your details filled in; just press send. Prefer email? Write to <a href={`mailto:${mail}?subject=${encodeURIComponent(subject)}`}>{mail}</a>.</p>
+</form>
+<script is:inline>
+  document.querySelectorAll('form.ifm').forEach(function (f) {
+    if (f.dataset.ready) return; f.dataset.ready = '1';
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var err = f.querySelector('.err'); err.hidden = true;
+      var lines = ['Namaste 🙏 ' + f.dataset.subject + ':'], bad = null;
+      f.querySelectorAll('label.fld').forEach(function (l) {
+        var el = l.querySelector('input,select,textarea'); var v = (el.value || '').trim();
+        if (el.required && !v && !bad) bad = el;
+        if (v) lines.push(l.querySelector('span').childNodes[0].textContent.trim() + ': ' + v);
+      });
+      if (bad) { err.textContent = 'Please fill in the required fields.'; err.hidden = false; bad.focus(); return; }
+      window.open('https://wa.me/' + f.dataset.wa + '?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
+    });
+  });
+</script>
+<style>
+  .ifm { display: grid; gap: 12px; }
+  .ifm .fld { display: grid; gap: 4px; font-size: 14px; }
+  .ifm input, .ifm select, .ifm textarea { font: inherit; padding: 10px 12px; border: .5px solid var(--line); border-radius: 10px; background: #fff; }
+  .ifm .err { color: #9b1c1c; margin: 0; }
+  .ifm .req { color: #9b1c1c; }
+  .ifm em { color: #6b665c; font-style: normal; }
+</style>

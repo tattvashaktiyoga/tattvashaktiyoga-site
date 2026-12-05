@@ -427,3 +427,8 @@ button.btn,button.cta{font-family:inherit}
 .crumbs{font-size:13px;color:var(--muted);margin:0 0 10px}
 .crumbs a{color:var(--maroon);text-decoration:underline;text-underline-offset:2px}
 .crumbs a:hover{text-decoration:underline}
+
+/* Chips by meaning (5 Dec 2026): gold = FREE / price · teal = format (default) · rose = benefit */
+.chip.gold{background:#FBF3E0;border-color:#E9D29A;color:#6B4E0E}
+.chip.teal{background:#fff;border-color:#bfe0ea;color:var(--teal)}
+.chip.rose{background:#FCF0ED;border-color:#F1D6D0;color:#7A2333}

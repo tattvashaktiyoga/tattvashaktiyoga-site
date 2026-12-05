@@ -1,9 +1,11 @@
 ---
-// One registration page per workshop and course: /register/<slug>/ (slugs in src/data/offerings.js).
-// Nadi Shodhana keeps its own page at /nadi-shodhana/register/.
+// Old registration addresses (/register/<slug>/). Workshops and courses now have one page each at
+// /workshops/<slug>/ and /courses/<slug>/ (details + form): these forward there, keeping ?src.
+// Pancha Mahabhuta Shakti Kriya keeps its own registration page here (it has a separate info page).
 import Base from '../../layouts/Base.astro';
+import Redirect from '../../components/Redirect.astro';
 import OfferRegisterPage from '../../components/OfferRegisterPage.astro';
-import { workshops, courses } from '../../data/offerings.js';
+import { workshops, courses, registerPath } from '../../data/offerings.js';
 export function getStaticPaths() {
   return [
     ...workshops.map((w) => ({ ...w, kind: 'workshop' })),
@@ -12,10 +14,12 @@ export function getStaticPaths() {
    .map((o) => ({ params: { offer: o.slug }, props: { o } }));
 }
 const { o } = Astro.props;
-const free = !o.inr;
-const title = (free ? 'Register FREE: ' : 'Register: ') + o.name + ' · Tattva Shakti Yoga';
-const description = (o.what || o.name + ': a course of ' + o.len + ', taught live in a small group.') + ' Register online.';
+const keep = o.slug === 'pancha-mahabhuta-shakti-kriya';
 ---
-<Base title={title} description={description} active="/offerings/" ogImage="/assets/og/og-class.jpg" ogImageAlt={o.name + ' · Tattva Shakti Yoga'}>
-  <OfferRegisterPage offer={o} />
-</Base>
+{keep ? (
+  <Base title={'Register: ' + o.name + ' · Tattva Shakti Yoga'} description={o.what} active="/offerings/" ogImage="/assets/og/og-class.jpg" ogImageAlt={o.name + ' · Tattva Shakti Yoga'}>
+    <OfferRegisterPage offer={o} />
+  </Base>
+) : (
+  <Redirect to={registerPath(o.slug)} label={'go to ' + o.name} />
+)}

@@ -63,6 +63,7 @@ export const site = {
     "the-breath":                      { defaultSource: "Website-Breath",       waGroup: "" },
     "yoga-nidra":                      { defaultSource: "Website-Nidra",        waGroup: "" },
     "women-wellness-awareness":        { defaultSource: "Website-WomenTalk",    waGroup: "" },
+    "stress-relief-intro":             { defaultSource: "Website-StressIntro",  waGroup: "" },
     "pancha-mahabhuta-shakti-kriya":   { defaultSource: "Website-PMSK",         waGroup: "" },
     "pranayama-and-chanting":          { defaultSource: "Website-Pranayama",    waGroup: "" },
     "pancha-tattva-yoga-intermediate": { defaultSource: "Website-PTY-Inter",    waGroup: "" },
