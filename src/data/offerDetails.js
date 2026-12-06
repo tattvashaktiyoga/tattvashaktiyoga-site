@@ -24,9 +24,9 @@ export const details = {
     outline: [
       "How the breath works: the diaphragm, the ribs and the chest, and why most people breathe high and fast.",
       "Why the breath shapes stress, sleep and focus, in plain words.",
-      "Yogic Breathing (abdomen, ribs, chest), taught and practised in full.",
+      "<b class=\"k\">Yogic Breathing</b> (abdomen, ribs, chest), taught and practised in full.",
       "A short daily routine to take home, with the Yogic Breathing Guide.",
-      "The cautions: who should not hold the breath, and why fast, forceful breathing is not for beginners."
+      "<b class=\"k\">The cautions:</b> who should not hold the breath, and why fast, forceful breathing is not for beginners."
     ],
     research: [
       { t: "Slow, deep breathing improves breathing efficiency and steadies the nervous system.", src: "Russo et al., Breathe 2017 (review)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC5709795/" },
@@ -41,7 +41,7 @@ export const details = {
     writeup: "<b class=\"k\">Yoga Nidra means \u201cyogic sleep\u201d.</b> You lie down and rest as deeply as in sleep, <em>yet stay aware</em>. Rooted in the Tantric tradition, it guides your awareness through the body, the breath and the mind, layer by layer, until tension you did not know you were holding begins to let go. <b class=\"k\">No flexibility, no experience, no effort:</b> you only lie down and listen. Many people come out of it feeling lighter, rested and clear.",
     whyTitle: "Why Yoga Nidra is so powerful",
     why: [
-      { t: "Rest at the threshold", d: "The Upanishads describe waking, dreaming and deep sleep. Yoga Nidra trains you to <b class=\"k\">stay aware at the threshold of sleep</b>, where the body rests fully and the mind grows quiet and receptive." },
+      { t: "Rest at the threshold", d: "The <cite class=\"t\">Upanishads</cite> describe waking, dreaming and deep sleep. Yoga Nidra trains you to <b class=\"k\">stay aware at the threshold of sleep</b>, where the body rests fully and the mind grows quiet and receptive." },
       { t: "The power of a sankalpa", d: "In this receptive state you plant a short, positive resolve. In the tradition, <em>a sankalpa repeated with feeling bears fruit in daily life</em>." },
       { t: "For the overworked mind", d: "A busy mind rarely rests, even in sleep. Yoga Nidra gives it <b class=\"k\">a few minutes of true stillness</b>, and teaches you how to return there on your own." }
     ],
@@ -50,8 +50,8 @@ export const details = {
     outlineTitle: "What happens in the session",
     outline: [
       "Settling: lying comfortably, a few slow breaths.",
-      "A resolve (sankalpa), set quietly.",
-      "Guided rotation of awareness through the body.",
+      "A resolve (<em>sankalpa</em>), set quietly.",
+      "Guided <b class=\"k\">rotation of awareness</b> through the body.",
       "Breath awareness and a few simple visualisations.",
       "Returning slowly, then a few minutes for sharing and questions."
     ],
@@ -95,7 +95,6 @@ export const details = {
       { t: "A review of 14 studies (1,409 women) linked yoga with better quality of life in period pain, including pain, sleep and concentration; the evidence is preliminary.", src: "J Midwifery Womens Health 2018", url: "https://pubmed.ncbi.nlm.nih.gov/29902363/" },
       { t: "A meta-analysis of 13 RCTs (1,306 women) found yoga reduced menopausal symptoms compared with no treatment.", src: "Maturitas 2018", url: "https://www.ncbi.nlm.nih.gov/pubmed/29452777" }
     ],
-    safety: "Pregnancy is not covered. With heavy bleeding, recent surgery or a diagnosed condition, tell the teacher and check with your doctor first.",
     next: { label: "Women Wellness course", href: "/courses/women-wellness/", text: "A month of practice made for women, in a small group." }
   },
 
@@ -103,14 +102,14 @@ export const details = {
     kicker: "Live course · the foundations of pranayama",
     writeup: "Pranayama is not just breathing exercises: <b class=\"k\">it is the training of prana, the life force, through the breath</b>. Over two months, build its foundations step by step, the way the tradition teaches them: posture, breath, purification, then the classical pranayamas, with chanting to settle the mind.",
     chips: [["Live online", "teal"], ["Mon · Wed · Fri, 7:00–7:30 AM IST", "teal"], ["2 months", "teal"], ["Small group", "teal"], ["After Nadi Shodhana", "rose"]],
-    intro: "<b class=\"k\">Why foundations first:</b> the Vedas declare that one disciplined by yama, niyama and asana first purifies the nadis, then practises pranayama. The Hatha Yoga Pradeepika (2.16) warns that pranayama <em>done properly removes disease, and done wrongly creates it</em>. So the course builds slowly, and teaches the cautions with every practice.",
+    intro: "<b class=\"k\">Why foundations first:</b> the <cite class=\"t\">Vedas</cite> declare that one disciplined by yama, niyama and asana first purifies the nadis, then practises pranayama. The <cite class=\"t\">Hatha Yoga Pradeepika</cite> (2.16) warns that pranayama <em>done properly removes disease, and done wrongly creates it</em>. So the course builds slowly, and teaches the cautions with every practice.",
     outlineTitle: "What the course covers",
     outline: [
       "The ground: a steady seated posture, breath awareness, Yogic Breathing revisited, and the parts of a breath.",
       "Purification: Nadi Shodhana deepened.",
       "The classical practices, slow and gentle.",
       "Steadiness: building your own daily sequence, and the role of retention, only as the teacher guides.",
-      "Every class: a short chant, Om and simple mantras, to settle the mind."
+      "Every class: a short chant, <em>Om</em> and simple mantras, to settle the mind."
     ],
     research: [
       { t: "A 12-week RCT of slow pranayama (Nadi Shodhana, Pranava and Savitri) lowered perceived stress, heart rate and diastolic blood pressure.", src: "Sharma et al., Int J Yoga 2013", url: "https://doi.org/10.4103/0973-6131.113400" },
@@ -126,8 +125,8 @@ export const details = {
     chips: [["Live online", "teal"], ["Weekends", "teal"], ["2 months", "teal"], ["Small group", "teal"], ["After Basic", "rose"]],
     outlineTitle: "What the course covers",
     outline: [
-      "Each of the five tattvas in depth: how it works in body and mind.",
-      "Recognising imbalance in yourself.",
+      "Each of the <b class=\"k\">five tattvas</b> in depth: how it works in body and mind.",
+      "<b class=\"k\">Recognising imbalance</b> in yourself.",
       "Choosing and refining practices to purify and balance each element.",
       "Bringing all five together into a personal practice plan."
     ],
@@ -142,7 +141,7 @@ export const details = {
     outlineTitle: "What the course covers",
     outline: [
       "Breath and relaxation for energy and sleep.",
-      "Hormonal balance: practices for cycle comfort, the pelvic area and the changes of perimenopause and menopause.",
+      "<b class=\"k\">Hormonal balance:</b> practices for cycle comfort, the pelvic area and the changes of perimenopause and menopause.",
       "Strength, bones and posture.",
       "Emotional balance, and building your own routine for your stage of life."
     ],
@@ -155,10 +154,10 @@ export const details = {
     chips: [["Live online", "teal"], ["1 month", "teal"], ["Weekends", "teal"], ["Small group", "teal"], ["Open to all", "rose"]],
     outlineTitle: "What the course covers",
     outline: [
-      "Breath: Yogic Breathing and the slow-exhale breath; noticing your own stress signals.",
-      "Body: releasing tension in the neck, shoulders, back and hips.",
-      "Rest: Yoga Nidra and sleep habits from the yogic view.",
-      "Mind and routine: a short daily practice you build for yourself, and when to use which practice."
+      "<b class=\"k\">Breath:</b> Yogic Breathing and the slow-exhale breath; noticing your own stress signals.",
+      "<b class=\"k\">Body:</b> releasing tension in the neck, shoulders, back and hips.",
+      "<b class=\"k\">Rest:</b> Yoga Nidra and sleep habits from the yogic view.",
+      "<b class=\"k\">Mind and routine:</b> a short daily practice you build for yourself, and when to use which practice."
     ],
     safety: "A supportive practice, not a treatment for anxiety or depression. If you are under care, keep working with your doctor.",
     next: { label: "Pancha Tattva Yoga (Basic)", href: "/pancha-tattva-yoga/", text: "Keep the calm going three mornings a week. First class FREE." }
@@ -166,8 +165,8 @@ export const details = {
 
   "pancha-tattva-yoga-nidra": {
     kicker: "Live course",
-    writeup: "<b class=\"k\">Deepening Yoga Nidra with the power of the Tattvas.</b> Four guided sessions that take the Yoga Nidra you met in the FREE workshop further, drawing on the five elements to carry body and mind into deeper rest and clearer awareness.",
-    chips: [["Live online", "teal"], ["4 × 45 min", "teal"], ["Lying down", "teal"], ["Deep rest", "rose"], ["After the FREE Yoga Nidra", "rose"]],
+    writeup: "<b class=\"k\">Deepening Yoga Nidra with the power of the Tattvas.</b> Four guided sessions, open to all, that take Yoga Nidra further, drawing on the five elements to carry body and mind into deeper rest and clearer awareness.",
+    chips: [["Live online", "teal"], ["4 × 45 min", "teal"], ["Lying down", "teal"], ["Deep rest", "rose"], ["Open to all", "rose"]],
     keepReady: "A mat or bed, a light blanket, a quiet corner, and earphones if you have them.",
     next: { label: "Stress Relief course", href: "/courses/stress-relief/", text: "Breath, body, rest and a routine of your own, over a month." }
   }

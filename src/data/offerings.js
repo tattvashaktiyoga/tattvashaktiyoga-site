@@ -60,7 +60,7 @@ export const courses = [
   { slug: "pancha-tattva-yoga-intermediate", href: "/courses/pancha-tattva-yoga-intermediate/", name: "Pancha Tattva Yoga (Intermediate)", len: "2 months", sched: "Weekends", inr: 2000, usd: 27, alt: "or ₹1,100 / $15 a month", who: "Open: the next step after Pancha Tattva Yoga (Basic), leading to Pancha Mahabhuta Shakti Kriya and Tattva Shakti Vigyaan" },
   { slug: "women-wellness", href: "/courses/women-wellness/", name: "Women Wellness", len: "1 month", sched: "Weekends", inr: 1100, usd: 15, alt: "", who: "Women, after the FREE awareness workshop" },
   { slug: "stress-relief", href: "/courses/stress-relief/", name: "Stress Relief", len: "1 month", sched: "Weekends", inr: 1100, usd: 15, alt: "", who: "Open to all" },
-  { slug: "pancha-tattva-yoga-nidra", href: "/courses/pancha-tattva-yoga-nidra/", name: "Pancha Tattva Yoga Nidra", len: "4 sessions of 45 min", sched: "Weekends", inr: 499, usd: 8, alt: "", who: "Open, after the FREE Yoga Nidra" }
+  { slug: "pancha-tattva-yoga-nidra", href: "/courses/pancha-tattva-yoga-nidra/", name: "Pancha Tattva Yoga Nidra", len: "4 sessions of 45 min", sched: "Weekends", inr: 499, usd: 8, alt: "", who: "Open to all" }
 ];
 
 export const personal = [

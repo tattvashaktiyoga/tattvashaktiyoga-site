@@ -23,7 +23,7 @@ const teacher = 'A family of teachers, disciples of Ma Shakti Devpriya Anandnath
     {heal ? <h1>Register FREE: Nadi Shodhana, The Healing Breath</h1> : <h1 data-plan-title>Pancha Tattva Yoga · FREE trial class</h1>}
     {heal
       ? <p class="lead">Taught live, step by step. Just your name and WhatsApp number: the Zoom link is shared in our WhatsApp group before the session.</p>
-      : <p class="lead" data-plan-lead>Try one live class of <b class="k">Pancha Tattva Yoga (Basic)</b>, FREE: yoga with the theme of the five elements, to connect with, purify and balance earth, water, fire, air and space in you. Book once; we'll add you to the class group on WhatsApp, where the joining link is shared before each class.</p>}
+      : <p class="lead" data-plan-lead>Try one live class of <a class="k" href="/pancha-tattva-yoga/">Pancha Tattva Yoga (Basic)</a>, FREE: yoga with the theme of the five elements, to connect with, purify and balance earth, water, fire, air and space in you. Book once; we'll add you to the class group on WhatsApp, where the joining link is shared before each class.</p>}
     {!heal && <div class="chips">{elements.map(([n, c]) => <span class={`chip ${c}`}>{n}</span>)}<span class="chip gold">First class FREE</span><span class="chip teal">45 min · Mon · Wed · Fri</span></div>}
     <div class="next-bar" data-next-card hidden>
       <span><b>{heal ? 'Next workshop' : 'Next live class'}:</b> <span data-next-date></span></span>

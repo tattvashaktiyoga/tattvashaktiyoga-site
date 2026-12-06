@@ -457,3 +457,8 @@ button.btn,button.cta{font-family:inherit}
 .pty .ticks li{position:relative;padding-left:26px}
 .pty .ticks li::before{content:"✓";color:var(--gold-ink);position:absolute;left:0;top:0}
 .theme-breath .op-why-grid h3,.theme-breath .op-why h2,.theme-breath .op-sec h2{color:#24461F !important}
+cite.t{font-style:italic;color:var(--maroon);font-weight:500}
+a.k{text-decoration:underline;text-underline-offset:3px}
+.theme-heal cite.t{color:#0E4A5E}
+.cal-go,.blink,.tlink,.gf-link{display:inline-block;min-height:24px;padding:3px 0}
+@media (max-width:620px){.offer-page .lead{font-size:15.5px}}

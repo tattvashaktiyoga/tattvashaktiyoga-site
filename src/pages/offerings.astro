@@ -16,7 +16,7 @@ const P = (o) => (o.inr == null ? null : { inr: o.inr, usd: o.usd });
 const photo = (first) => (teachers.find((t) => t.name.startsWith(first)) || {}).photo;
 const sections = [["path","Your path"],["start","Start here"],["classes","Classes"],["workshops","Workshops"],["courses","Deepen"],["personal","1:1"],["retreats","Retreats"],["masters","Go deeper"],["corporate","Corporate"]];
 ---
-<Base title="Offerings · Tattva Shakti Yoga" description="Live Pancha Tattva Yoga (Basic) classes, FREE workshops, courses, 1:1 guidance, retreats and corporate sessions, taught by a family of teachers in the Guru–Shishya Parampara." active="/offerings/">
+<Base title="Offerings · Tattva Shakti Yoga" description="Live Pancha Tattva Yoga classes, FREE workshops, courses, 1:1 guidance and retreats, taught by a family of teachers in the Guru–Shishya Parampara." active="/offerings/">
   <header class="ohero">
     <div class="oin">
       <div class="kicker">Offerings</div>
@@ -67,7 +67,7 @@ const sections = [["path","Your path"],["start","Start here"],["classes","Classe
         <h2>Start here, FREE</h2>
         <p class="lede">Two easy ways to begin, before you pay anything.</p>
         <div class="two">
-          <a class="ocard link" href="/sessions/register/?src=offerings"><span class="free">FREE</span><h3>Pancha Tattva Yoga · Trial class</h3><p>One FREE class per person, in either slot. Book through the website so the teacher knows you are new.</p><span class="go">Book a trial class →</span></a>
+          <a class="ocard link" href="/sessions/register/?src=offerings"><span class="free">FREE</span><h3>Pancha Tattva Yoga · Trial class</h3><p>One FREE class per person, in either slot. Book through the website so the teacher knows you are new.</p><ul class="sticks"><li>A full 45-minute live class on the five elements</li><li>India or US morning slot, Mon · Wed · Fri</li><li>Meet your teacher and ask your questions</li><li>No payment, no commitment</li></ul><span class="go">Book a trial class →</span></a>
           <div class="ocard"><span class="free">FREE</span><h3>A FREE workshop</h3><p>One practice, learnt properly. Most weekends there is one: pick the one that calls you.</p>
             <div class="wsbtns">{startWs.map((w) => <a class="wsbtn" href={w.page || w.href}>{w.name.replace(' · FREE intro', '')}</a>)}</div>
           </div>
@@ -412,6 +412,9 @@ const sections = [["path","Your path"],["start","Start here"],["classes","Classe
     .mhead { font-size: 21px; font-weight: 500; margin: 6px 0 6px; } .mhead a { color: var(--maroon); text-decoration: none; } .mhead a:hover { text-decoration: underline; }
     .pstep { font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--gold-ink); font-weight: 600; }
     .ocard.pfirst { border: 1.5px solid var(--maroon); }
+    .sticks { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 6px; font-size: 14px; }
+    .sticks li { position: relative; padding-left: 24px; color: #4a4640; }
+    .sticks li::before { content: "✓"; position: absolute; left: 0; color: var(--gold-ink); font-weight: 600; }
     .elig { font-size: 15px; margin: -8px 0 16px; } .elig a { color: var(--maroon); }
     .oneliners { list-style: none; padding: 0; margin: 4px 0 22px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 24px; }
     .oneliners li { border-left: 2px solid var(--gold); padding: 2px 0 2px 12px; font-size: 14.5px; line-height: 1.5; }
@@ -439,7 +442,9 @@ const sections = [["path","Your path"],["start","Start here"],["classes","Classe
     @media (max-width: 900px) { .grid3, .promise { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 1024px) { .osub { top: 83px; } }
     @media (max-width: 620px) {
-      .two, .grid2, .grid3, .promise, .slots, .plans, .plans.two, .webs, .masters, .oneliners { grid-template-columns: minmax(0, 1fr); }
+      .two, .grid2, .grid3, .promise, .slots, .webs, .masters, .oneliners { grid-template-columns: minmax(0, 1fr); }
+      .plans { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .plans.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .plan { padding: 12px 6px; } .pprice { font-size: 22px; } .pname { font-size: 11px; letter-spacing: .04em; } .pper, .psave, .pgo { font-size: 11.5px; }
       .oband { padding: 34px 0; }
     }
   </style>
