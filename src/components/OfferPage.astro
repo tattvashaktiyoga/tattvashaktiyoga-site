@@ -4,6 +4,7 @@
 // The form posts to the funnel engine with offer = <slug> (see RegisterForm).
 import RegisterForm from './RegisterForm.astro';
 import NextUp from './NextUp.astro';
+import StickyCta from './StickyCta.astro';
 import { details } from '../data/offerDetails.js';
 import { site } from '../data/site.js';
 const { offer } = Astro.props;            // { ...offering, kind: 'workshop' | 'course' }
@@ -24,21 +25,29 @@ const title = offer.name.replace(' · FREE intro', ' intro');
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/offerings/">Offerings</a> <span aria-hidden="true">›</span> <a href={course ? '/offerings/#courses' : '/offerings/#workshops'}>{course ? 'Courses' : 'Workshops'}</a> <span aria-hidden="true">›</span> <span aria-current="page">{title}</span></nav>
   <div class="kicker">{d.kicker || (course ? 'Live course' : 'Live workshop')}</div>
   <h1>{title}</h1>
-  <p class="lead">{d.writeup || offer.what}</p>
+  <p class="lead" set:html={d.writeup || offer.what} />
   {d.chips && <div class="chips">{d.chips.map(([t, tone]) => <span class={`chip ${tone}`}>{t}</span>)}</div>}
   <div class="next-bar op-next" data-next-card hidden>
     <span><b>{course ? 'Next batch' : 'Next date'}:</b> <span data-next-date></span></span>
     <span class="next-rel" data-next-rel></span>
   </div>
-  <p class="op-jump"><a class="btn" href="#register">{free ? 'Register FREE ↓' : 'Register ↓'}</a></p>
+  <p class="op-jump"><a class="btn teal" href="#register">{free ? 'Register FREE ↓' : 'Register ↓'}</a></p>
+  {d.gains && <div class="op-gains"><span>You gain</span>{d.gains.map((g) => <span class="chip rose">{g}</span>)}</div>}
 
   <div class="reg-grid">
     <div class="op-body">
-      {d.intro && <p class="op-intro">{d.intro}</p>}
+      {d.quote && <blockquote class="op-quote"><p>“{d.quote.text}”</p><cite>{d.quote.src}</cite></blockquote>}
+      {d.why && (
+        <section class="op-why">
+          <h2>{d.whyTitle || 'Why it matters'}</h2>
+          <div class="op-why-grid">{d.why.map((w) => <div class="card"><h3>{w.t}</h3><p set:html={w.d} /></div>)}</div>
+        </section>
+      )}
+      {d.intro && <p class="op-intro" set:html={d.intro} />}
       {d.outline && (
         <section class="card op-sec">
           <h2>{d.outlineTitle || (course ? 'What the course covers' : "What you'll learn")}</h2>
-          <ul class="ticks">{d.outline.map((x) => <li>{x}</li>)}</ul>
+          <ul class="ticks">{d.outline.map((x) => <li set:html={x} />)}</ul>
         </section>
       )}
       {d.keepReady && <section class="card op-sec"><h2>Keep ready</h2><p>{d.keepReady}</p></section>}
@@ -83,6 +92,7 @@ const title = offer.name.replace(' · FREE intro', ' intro');
   </div>
 </main>
 <NextUp type={type} offer={{ slug: offer.slug, name: offer.name, kind: offer.kind }} />
+<StickyCta text={title + (free ? ' · FREE' : '')} label={free ? 'Register FREE' : 'Register'} href="#register" hideOn="#register" />
 <style>
   .offer-page .lead { max-width: 760px; }
   .offer-page .op-next { max-width: 560px; }
@@ -101,5 +111,14 @@ const title = offer.name.replace(' · FREE intro', ' intro');
   .op-facts dl { margin: 0; display: grid; gap: 8px; }
   .op-facts dl div { display: grid; grid-template-columns: 7.5em 1fr; gap: 8px; font-size: 14.5px; }
   .op-facts dt { font-weight: 600; } .op-facts dd { margin: 0; }
-  @media (min-width: 901px) { .op-jump { display: none; } }
+  .op-gains { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; }
+  .op-gains > span:first-child { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #11613d; font-weight: 600; margin-right: 4px; }
+  .op-quote { margin: 0; padding: 18px 20px; border-radius: 12px; background: rgba(255,255,255,.7); border-left: 3px solid var(--gold); }
+  .op-quote p { font-family: 'Marcellus', Georgia, serif; font-size: 21px; line-height: 1.45; color: var(--maroon); margin: 0 0 6px; font-style: italic; }
+  .op-quote cite { font-size: 13px; color: var(--gold-ink); font-style: normal; letter-spacing: .04em; }
+  .op-why h2 { font-size: 20px; margin: 4px 0 10px; }
+  .op-why-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .op-why-grid .card { padding: 16px; }
+  .op-why-grid h3 { font-size: 15.5px; margin: 0 0 6px; color: var(--maroon); }
+  .op-why-grid p { font-size: 14px; margin: 0; line-height: 1.6; }
 </style>

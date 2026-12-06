@@ -10,8 +10,8 @@ export function getStaticPaths() {
 const { o } = Astro.props;
 const name = o.name.replace(' · FREE intro', ' intro');
 const title = (o.inr ? '' : 'FREE ') + name + ' · Tattva Shakti Yoga';
-const description = (details[o.slug].writeup || o.what).split('. ').slice(0, 2).join('. ').slice(0, 155);
+const description = (details[o.slug].writeup || o.what).replace(/<[^>]+>/g, '').split('. ').slice(0, 2).join('. ').slice(0, 155);
 ---
-<Base title={title} description={description} active="/offerings/" ogImage="/assets/og/og-class.jpg" ogImageAlt={name + ' · Tattva Shakti Yoga'}>
+<Base title={title} description={description} bodyClass={details[o.slug].theme || ''} active="/offerings/" ogImage="/assets/og/og-class.jpg" ogImageAlt={name + ' · Tattva Shakti Yoga'}>
   <OfferPage offer={o} />
 </Base>

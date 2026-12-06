@@ -1,0 +1,27 @@
+---
+// A slim "Register" bar fixed to the bottom of the screen, on phones and desktop (6 Dec 2026).
+// It appears once the visitor scrolls past the top of the page and hides while the form itself is on screen.
+// Props: text (left side), label (button), href (#register or a page), hideOn (CSS selector of the form area).
+const { text = '', label = 'Register FREE', href = '#register', hideOn = '#register' } = Astro.props;
+---
+<div class="sticky-cta" data-hide-on={hideOn} hidden>
+  <div class="sc-in"><span class="sc-text">{text}</span><a class="btn teal" href={href}>{label}</a></div>
+</div>
+<script is:inline>
+  (function () {
+    var bar = document.querySelector('.sticky-cta'); if (!bar || bar.dataset.ready) return; bar.dataset.ready = '1';
+    var target = document.querySelector(bar.dataset.hideOn), inView = false;
+    function upd() { var show = window.scrollY > 420 && !inView; bar.hidden = !show; document.body.classList.toggle('has-sticky-cta', show); }
+    if (target && 'IntersectionObserver' in window) new IntersectionObserver(function (e) { inView = e[0].isIntersecting; upd(); }, { threshold: 0.15 }).observe(target);
+    window.addEventListener('scroll', upd, { passive: true }); upd();
+  })();
+</script>
+<style is:global>
+  .sticky-cta { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background: rgba(250,246,239,.97); border-top: .5px solid var(--line); box-shadow: 0 -4px 14px rgba(0,0,0,.06); }
+  .sticky-cta[hidden] { display: none; }
+  .sticky-cta .sc-in { max-width: 1120px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px max(5vw, 16px) calc(10px + env(safe-area-inset-bottom)); }
+  .sticky-cta .sc-text { font-size: 15px; color: var(--ink); }
+  .sticky-cta .btn { white-space: nowrap; flex: none; padding: 10px 18px; }
+  body.has-sticky-cta { padding-bottom: 70px; }
+  @media (max-width: 520px) { .sticky-cta .sc-text { font-size: 13.5px; } }
+</style>

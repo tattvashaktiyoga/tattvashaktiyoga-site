@@ -3,13 +3,13 @@
 // USD rule: about 1.5 x INR at ~Rs 88/$; Rs 1,100 items stay at $15.
 
 export const promise = [
-  { t: "Focus on the Pancha Tattvas", d: "Every class works with the five elements, earth, water, fire, air and space, in body and mind, so you understand why a practice helps and how to tailor it to your own make-up." },
-  { t: "Small batches", d: "No more than 20 people in a class, so the teacher can see everyone." },
-  { t: "Personal attention", d: "The teacher watches you and corrects you by name. You are not a small tile on a laptop screen that nobody looks at." },
-  { t: "Talk to your teacher", d: "Ask questions before and after class, share how your body feels, and get an answer the same day, in class or on WhatsApp." },
-  { t: "A teacher who knows you", d: "The same teachers in your slot every week, who know your name, your level and any health condition you have told them about." },
-  { t: "Never miss out", d: "Missed the morning class? Join the other slot the same day." },
-  { t: "Authentic teaching", d: "Rooted in the Guru–Shishya Parampara and the classical texts, not a fitness routine with Sanskrit names." }
+  { t: "Focus on the Pancha Tattvas", s: "Every class works with the five elements", d: "Every class works with the five elements, earth, water, fire, air and space, in body and mind, so you understand why a practice helps and how to tailor it to your own make-up." },
+  { t: "Small batches", s: "No more than 20 in a class", d: "No more than 20 people in a class, so the teacher can see everyone." },
+  { t: "Personal attention", s: "Corrected by name, not a tile on a screen", d: "The teacher watches you and corrects you by name. You are not a small tile on a laptop screen that nobody looks at." },
+  { t: "Talk to your teacher", s: "Ask questions, get answers the same day", d: "Ask questions before and after class, share how your body feels, and get an answer the same day, in class or on WhatsApp." },
+  { t: "A teacher who knows you", s: "The same teachers in your slot every week", d: "The same teachers in your slot every week, who know your name, your level and any health condition you have told them about." },
+  { t: "Never miss out", s: "Missed a class? Join the other slot", d: "Missed the morning class? Join the other slot the same day." },
+  { t: "Authentic teaching", s: "Rooted in the Guru–Shishya Parampara", d: "Rooted in the Guru–Shishya Parampara and the classical texts, not a fitness routine with Sanskrit names." }
 ];
 
 // Times as IANA zone + local hour/minute so the page can show each visitor their own time.
@@ -51,7 +51,7 @@ export const workshops = [
 export const specialsIntro = "From time to time, Tattva Shakti Yoga brings you special sessions to deepen your practice and keep step with the yogic calendar: full moons, festivals and seasonal practices from our lineage.";
 export const specials = [
   { name: "Moon Meditation", when: "On selected full-moon days", len: "30 min", who: "FREE and open to all" },
-  { name: "Pancha Tattva Dharana Kriya", when: "Once in 3 months", len: "45 min", who: "FREE for members, students and alumni; newcomers at a nominal fee after a trial class or a workshop" }
+  { name: "Pancha Tattva Dharana Kriya", when: "Once in 3 months", len: "45 min", who: "FREE for members, students and alumni; newcomers at a nominal fee" }
 ];
 
 // page = its own info page, where one exists · slug = the registration page /register/<slug>/ (Nadi Shodhana keeps /nadi-shodhana/register/)

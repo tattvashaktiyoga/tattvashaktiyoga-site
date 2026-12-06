@@ -388,8 +388,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible,.btn:focus-visible,.c
   .reg-root .tt .was { color: #766d5f; text-decoration: line-through; margin-right: 6px; font-size: 13px; }
   .reg-root .tt .free { color: #1a7a4f; font-weight: 500; }
   .reg-root .ticks { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; font-size: 14px; }
-  .reg-root .ticks li { display: grid; grid-template-columns: 18px 1fr; gap: 8px; }
-  .reg-root .ticks li::before { content: "✓"; color: var(--gold-ink); }
+  .reg-root .ticks li { display: block; position: relative; padding-left: 26px; }
+  .reg-root .ticks li::before { content: "✓"; color: var(--gold-ink); position: absolute; left: 0; top: 0; }
   .reg-root .quote .q { font-style: italic; color: #4a4640; }
   .reg-root .quote .who { display: flex; gap: 10px; align-items: center; font-size: 13px; }
   .reg-root .quote .who img, .reg-root .quote .av { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; border: 2px solid var(--gold); }
@@ -432,3 +432,28 @@ button.btn,button.cta{font-family:inherit}
 .chip.gold{background:#FBF3E0;border-color:#E9D29A;color:#6B4E0E}
 .chip.teal{background:#fff;border-color:#bfe0ea;color:var(--teal)}
 .chip.rose{background:#FCF0ED;border-color:#F1D6D0;color:#7A2333}
+
+/* 6 Dec: emphasis for key words in page text (offerDetails.js etc.) */
+.k{color:var(--maroon);font-weight:600}
+.lead em,.op-intro em,.op-why em,.ticks em,.pty em{color:var(--gold-ink);font-style:italic}
+.lead a{color:var(--maroon);text-decoration:underline;text-underline-offset:3px}
+/* The Breath: the green leaf theme of the Yogic Breathing Guide */
+.theme-breath{background:#EEF3E2 url('/assets/breath/bg-green.jpg') center top / cover fixed;--gold-ink:#4f6d22}
+.theme-breath .site-nav{background:rgba(238,243,226,.94)}
+.theme-breath .site-foot{background:rgba(255,255,255,.7)}
+.theme-breath h1,.theme-breath .k{color:#24461F}
+.theme-breath .kicker{color:#4f6d22}
+.theme-breath .card{background:rgba(255,255,255,.88)}
+.theme-breath .op-quote{border-left-color:#5F8A2F}
+.theme-breath .op-quote p,.theme-breath .op-why-grid h3{color:#24461F}
+@media (max-width:900px){.theme-breath{background-attachment:scroll;background-size:auto 100vh;background-repeat:repeat-y}}
+/* five-element chips (6 Dec) */
+.chip.el-earth{background:#F3ECE1;border-color:#D9C6A6;color:#6B4A1E}
+.chip.el-water{background:#E6F0F7;border-color:#B7D2E6;color:#1E5378}
+.chip.el-fire{background:#FBEAE2;border-color:#F0C3AE;color:#9A3412}
+.chip.el-air{background:#EAF3EE;border-color:#BFDCCB;color:#2F6146}
+.chip.el-space{background:#EEEBF7;border-color:#CEC6EA;color:#4B3B86}
+.pty .ticks{list-style:none;margin:0;padding:0;display:grid;gap:7px;font-size:14.5px}
+.pty .ticks li{position:relative;padding-left:26px}
+.pty .ticks li::before{content:"✓";color:var(--gold-ink);position:absolute;left:0;top:0}
+.theme-breath .op-why-grid h3,.theme-breath .op-why h2,.theme-breath .op-sec h2{color:#24461F !important}

@@ -2,17 +2,19 @@
 import Base from '../layouts/Base.astro';
 import { site } from '../data/site.js';
 import { teachers } from '../data/teachers.js';
-import { path, promise, slots, classShape, calendar, plans, founding, workshops, specials, specialsIntro, courses, personal, retreats, retreatsWhy, mastersCourses } from '../data/offerings.js';
+import { path, promise, slots, classShape, plans, founding, workshops, specials, specialsIntro, courses, personal, retreats, retreatsWhy, mastersCourses } from '../data/offerings.js';
 import { details } from '../data/offerDetails.js';
 // Chips for the two flagship workshops that have their own pages (others come from offerDetails.js)
 const extraChips = { 'nadi-shodhana': [['FREE','gold'],['Live online','teal'],['Step by step','teal'],['Calmer mind','rose'],['Balanced energy','rose']], 'pancha-mahabhuta-shakti-kriya': [['With the Masters','teal'],['Live online','teal'],['Five elements','rose'],['Deep cleansing','rose']] };
 const chipsFor = (slug) => ((details[slug] && details[slug].chips) || extraChips[slug] || []).filter(([t]) => t !== 'FREE').slice(0, 4);
 const book = '/sessions/register/';
 const startWs = workshops.filter((w) => w.inr == null);
+const pc = courses.find((c) => c.slug === 'pranayama-and-chanting');
+const deepen = courses.filter((c) => c.slug !== 'pranayama-and-chanting');
 const inr = (n) => '₹' + Number(n).toLocaleString('en-IN');
 const P = (o) => (o.inr == null ? null : { inr: o.inr, usd: o.usd });
 const photo = (first) => (teachers.find((t) => t.name.startsWith(first)) || {}).photo;
-const sections = [["path","Your path"],["start","Start here"],["classes","Classes"],["workshops","Workshops"],["courses","Courses"],["personal","1:1"],["retreats","Retreats"],["masters","Go deeper"],["corporate","Corporate"]];
+const sections = [["path","Your path"],["start","Start here"],["classes","Classes"],["workshops","Workshops"],["courses","Deepen"],["personal","1:1"],["retreats","Retreats"],["masters","Go deeper"],["corporate","Corporate"]];
 ---
 <Base title="Offerings · Tattva Shakti Yoga" description="Live Pancha Tattva Yoga (Basic) classes, FREE workshops, courses, 1:1 guidance, retreats and corporate sessions, taught by a family of teachers in the Guru–Shishya Parampara." active="/offerings/">
   <header class="ohero">
@@ -80,7 +82,8 @@ const sections = [["path","Your path"],["start","Start here"],["classes","Classe
         <p class="lede">A membership for your body and mind, and a course for the breath. Both live, three times a week.</p>
         <h3 class="mhead"><a href="/pancha-tattva-yoga/">1 · Pancha Tattva Yoga (Basic)</a></h3>
         <p class="lede">Yoga with the theme of the five elements: postures and practices to connect with, purify and balance earth, water, fire, air and space. Live classes in two slots; join any class in your slot, or the other slot if you miss one.</p>
-        <div class="promise">{promise.map((p) => <div><b>{p.t}</b><span>{p.d}</span></div>)}</div>
+        <p class="elig"><b>Eligibility:</b> All are welcome. Your first class is FREE.</p>
+        <ul class="oneliners">{promise.map((p) => <li><b>{p.t}</b> <span>· {p.s}</span></li>)}</ul>
 
         <div class="slots">
           {slots.map((s) => (
@@ -100,14 +103,6 @@ const sections = [["path","Your path"],["start","Start here"],["classes","Classe
         </div>
         <p class="note">Class shape, {classShape}</p>
 
-        <details class="cal">
-          <summary>The monthly calendar: every month runs the same way</summary>
-          <div class="scroll" tabindex="0" role="region" aria-label="Monthly class calendar"><table>
-            <thead><tr>{calendar.head.map((h) => <th>{h}</th>)}</tr></thead>
-            <tbody>{calendar.rows.map((r) => <tr>{r.map((c) => <td>{c}</td>)}</tr>)}</tbody>
-          </table></div>
-          <p class="note">Mondays are a general full-body class where newcomers join. Festival weeks (Mahashivratri, Navratri, International Yoga Day) can take that flavour on Friday.</p>
-        </details>
 
         <div class="plans">
           {plans.map((p) => (
@@ -124,14 +119,32 @@ const sections = [["path","Your path"],["start","Start here"],["classes","Classe
           <b>Founding members:</b> join between {founding.window} and pay <span class="pr" data-inr={founding.inr} data-usd={founding.usd}>{inr(founding.inr)}</span> a month for your first {founding.months} months (first {founding.cap} members). <span class="pgo">Choose →</span>
         </a>
         <div class="cta-row"><a class="btn teal" href="/sessions/register/?src=offerings">First class FREE: book now</a> <a class="btn ghost" href="/pancha-tattva-yoga/">About Pancha Tattva Yoga</a></div>
-        {(() => { const pc = courses.find((c) => c.slug === 'pranayama-and-chanting'); return (
         <div class="pcbox">
           <h3 class="mhead"><a href={pc.href}>2 · Pranayama and Chanting</a></h3>
-          <p class="lede">The foundations of pranayama, with mantra chanting, built step by step for those who have learnt Nadi Shodhana with us.</p>
-          <div class="chips">{chipsFor(pc.slug).map(([t, c]) => <span class={`chip ${c}`}>{t}</span>)}</div>
-          <p class="pcprice"><span class="pr" data-inr={pc.inr} data-usd={pc.usd}>{inr(pc.inr)}</span> for 2 months, {pc.alt}</p>
-          <div class="cta-row"><a class="btn teal" href={pc.href}>Details and registration</a> <a class="btn ghost" href="/nadi-shodhana/">Start with Nadi Shodhana (FREE)</a></div>
-        </div>); })()}
+          <p class="lede">The foundations of pranayama, built step by step the way the tradition teaches them: a steady posture, full breathing, purification of the nadis, then the classical pranayamas, with mantra chanting to settle the mind. <b class="k">Pranayama is the training of prana, the life force, through the breath.</b></p>
+          <p class="elig"><b>Eligibility:</b> the FREE <a href="/nadi-shodhana/">Nadi Shodhana workshop</a>.</p>
+          <ul class="oneliners">
+            <li><b>Foundations first</b> <span>· posture, breath, purification, then pranayama</span></li>
+            <li><b>Safe and gradual</b> <span>· the cautions taught with every practice</span></li>
+            <li><b>Chanting every class</b> <span>· Om and simple mantras to settle the mind</span></li>
+            <li><b>Small group</b> <span>· a teacher who checks your practice</span></li>
+            <li><b>Your own sequence</b> <span>· a daily pranayama practice that is yours</span></li>
+            <li><b>Authentic teaching</b> <span>· rooted in the Guru–Shishya Parampara</span></li>
+          </ul>
+          <div class="slots one">
+            <div class="slot">
+              <div class="sname">Every week</div>
+              <div class="stime">7:00 AM IST</div>
+              <div class="sdays">Mon · Wed · Fri · 30 min · live online</div>
+              <div class="ssuits">A 2-month course in a small group</div>
+            </div>
+          </div>
+          <div class="plans two">
+            <a class="plan feat" href={pc.href}><div class="pname">Full course</div><div class="pprice"><span class="pr" data-inr={pc.inr} data-usd={pc.usd}>{inr(pc.inr)}</span></div><div class="pper">2 months</div><span class="pgo">Details and registration →</span></a>
+            <a class="plan" href={pc.href}><div class="pname">Monthly</div><div class="pprice"><span class="pr" data-inr="1100" data-usd="15">{inr(1100)}</span></div><div class="pper">a month, for 2 months</div><span class="pgo">Details and registration →</span></a>
+          </div>
+          <div class="cta-row"><a class="btn teal" href={pc.href}>About Pranayama and Chanting</a> <a class="btn ghost" href="/nadi-shodhana/">Start with Nadi Shodhana (FREE)</a></div>
+        </div>
       </div>
     </section>
 
@@ -164,11 +177,11 @@ const sections = [["path","Your path"],["start","Start here"],["classes","Classe
 
     <section id="courses" class="oband alt">
       <div class="oin">
-        <div class="kicker">Fixed batches</div>
-        <h2>Courses</h2>
-        <p class="lede">A small group, no more than 20, from start to finish. Each week builds on the last, and your teacher checks in on your progress.</p>
-        <div class="grid3">
-          {courses.map((c) => (
+        <div class="kicker">Courses · fixed batches</div>
+        <h2>Deepen your practice</h2>
+        <p class="lede">Focused courses for one goal at a time, in a small group of no more than 20 from start to finish. Each week builds on the last, and your teacher checks in on your progress.</p>
+        <div class="grid2">
+          {deepen.map((c) => (
             <div class="ocard">
               <span class="paid"><span class="pr" data-inr={c.inr} data-usd={c.usd}>{inr(c.inr)}</span></span>
               <h3>{c.name}</h3>
@@ -188,10 +201,10 @@ const sections = [["path","Your path"],["start","Start here"],["classes","Classe
       <div class="oin">
         <div class="kicker">Personal guidance and Yoga therapy</div>
         <h2>1:1 with a teacher</h2>
-        <p class="lede">Always starting with a consultation: a plan written for you after a proper intake, a teacher who stays with you across sessions, and practice that fits your day.</p>
+        <p class="lede">Every 1:1 path starts with a consultation: a plan written for you after a proper intake, a teacher who stays with you across sessions, and practice that fits your day.</p>
         <div class="grid3">
-          {personal.map((p) => (
-            <div class="ocard"><span class="paid"><span class="pr" data-inr={p.inr} data-usd={p.usd}>{inr(p.inr)}</span></span><h3>{p.name}</h3><p>{p.what}</p></div>
+          {personal.map((p, i) => (
+            <div class={`ocard ${i === 0 ? 'pfirst' : ''}`}><span class="paid"><span class="pr" data-inr={p.inr} data-usd={p.usd}>{inr(p.inr)}</span></span><span class="pstep">{i === 0 ? 'Step 1 · always first' : 'Step 2 · if recommended'}</span><h3>{p.name}</h3><p>{p.what}</p></div>
           ))}
         </div>
         <p class="note">Yoga therapy supports medical care and does not replace it. For heart conditions, high blood pressure and similar, please check with your doctor first.</p>
@@ -222,7 +235,6 @@ const sections = [["path","Your path"],["start","Start here"],["classes","Classe
           <p>Deeper learning and Tantric practices for the modern seeker with Ma Shakti Devpriya Anandnath ji and Acharya Agyaatadarshan Anandnath ji, through The Shakti Multiversity.</p>
           <div class="chips chips-lg">
             {mastersCourses.map((m) => <a class="chip teal mchip" href={m.href} target="_blank" rel="noopener">{m.n} <span aria-hidden="true">↗</span><span class="sr-only"> (opens Shakti Multiversity in a new tab)</span></a>)}
-            <a class="chip rose mchip" href="/pancha-mahabhuta-shakti-kriya/">Pancha Mahabhuta Shakti Kriya ›</a>
           </div>
           <div class="cta-row"><a class="btn ghost" href="/lineage/">Our Guru Mandala</a></div>
         </div>
@@ -398,6 +410,14 @@ const sections = [["path","Your path"],["start","Start here"],["classes","Classe
     .masters { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 28px; align-items: center; }
     .masters img { width: 100%; border-radius: 14px; display: block; }
     .mhead { font-size: 21px; font-weight: 500; margin: 6px 0 6px; } .mhead a { color: var(--maroon); text-decoration: none; } .mhead a:hover { text-decoration: underline; }
+    .pstep { font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--gold-ink); font-weight: 600; }
+    .ocard.pfirst { border: 1.5px solid var(--maroon); }
+    .elig { font-size: 15px; margin: -8px 0 16px; } .elig a { color: var(--maroon); }
+    .oneliners { list-style: none; padding: 0; margin: 4px 0 22px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 24px; }
+    .oneliners li { border-left: 2px solid var(--gold); padding: 2px 0 2px 12px; font-size: 14.5px; line-height: 1.5; }
+    .oneliners b { color: var(--maroon); font-weight: 500; } .oneliners span { color: #4a4640; font-weight: 300; }
+    .slots.one { grid-template-columns: minmax(0, 1fr); max-width: 520px; }
+    .plans.two { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 700px; }
     .pcbox { margin-top: 34px; padding-top: 26px; border-top: .5px solid var(--line); }
     .pcprice { font-size: 15px; margin: 12px 0 0; } .pcprice .pr { font-weight: 600; color: var(--maroon); }
     a.plan { display: block; text-decoration: none; color: var(--ink); transition: border-color .15s, box-shadow .15s; }
@@ -419,7 +439,7 @@ const sections = [["path","Your path"],["start","Start here"],["classes","Classe
     @media (max-width: 900px) { .grid3, .promise { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 1024px) { .osub { top: 83px; } }
     @media (max-width: 620px) {
-      .two, .grid2, .grid3, .promise, .slots, .plans, .webs, .masters { grid-template-columns: minmax(0, 1fr); }
+      .two, .grid2, .grid3, .promise, .slots, .plans, .plans.two, .webs, .masters, .oneliners { grid-template-columns: minmax(0, 1fr); }
       .oband { padding: 34px 0; }
     }
   </style>

@@ -165,6 +165,11 @@ const waIcon = '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentCol
       var pn = wrap.querySelector('[data-plan]');
       if (pn) { pn.textContent = 'Your plan: ' + PLANS[plan] + '. Start with your FREE trial class; we\'ll confirm the plan and payment with you on WhatsApp after it.'; pn.hidden = false; }
       if (!raw) source = defaultSource + '-' + PLANS[plan].replace(/[^A-Za-z]/g, '');
+      // page title, intro and button follow the chosen plan (6 Dec)
+      document.querySelectorAll('[data-plan-title]').forEach(function (el) { el.textContent = 'Pancha Tattva Yoga · ' + (plan === 'founding' ? 'Founding member' : PLANS[plan] + ' plan'); });
+      document.querySelectorAll('[data-plan-lead]').forEach(function (el) { el.textContent = 'Join with the ' + PLANS[plan].toLowerCase() + (plan === 'founding' ? ' offer' : ' plan') + '. Every membership starts with a FREE trial class, so you can meet your teacher and feel the practice first; we confirm the plan and payment with you on WhatsApp after it.'; });
+      var bt = form.querySelector('button[type=submit]'); if (bt && wrap.closest('[data-type="shakti"]')) bt.textContent = 'Join · ' + PLANS[plan] + (plan === 'founding' ? '' : ' plan') + ' →';
+      if (pn) pn.textContent = 'Your plan: ' + PLANS[plan] + '. Your first class is the FREE trial class.';
     }
     // Lead ID from a comment→DM link (?ref=L…) so the engine updates that lead instead of adding a new one
     var ref = qs.get('ref') || '';

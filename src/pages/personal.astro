@@ -3,6 +3,8 @@
 import Base from '../layouts/Base.astro';
 import InterestForm from '../components/InterestForm.astro';
 import { personal } from '../data/offerings.js';
+const c = personal[0];                 // the consultation: always the first step (6 Dec)
+const after = personal.slice(1);
 const money = (o) => '₹' + o.inr.toLocaleString('en-IN') + ' / $' + o.usd;
 ---
 <Base title="1:1 yoga and Yoga therapy · Tattva Shakti Yoga" description="Practice written for you: a consultation, then guided 1:1 practice or Yoga therapy online, with a teacher who stays with you." active="/offerings/" ogImage="/assets/og/og-class.jpg" ogImageAlt="1:1 and Yoga therapy · Tattva Shakti Yoga">
@@ -13,23 +15,42 @@ const money = (o) => '₹' + o.inr.toLocaleString('en-IN') + ' / $' + o.usd;
     <p class="lead">Practice written for you. Every 1:1 path starts with a consultation: your health history and goals, then a plan made for your body and your day, with a teacher who stays with you.</p>
     <div class="chips"><span class="chip teal">Live online</span><span class="chip teal">Starts with a consultation</span><span class="chip rose">Written practice plan</span><span class="chip rose">WhatsApp check-ins</span></div>
     <section class="section">
-      <div class="grid cols-3">
-        {personal.map((p) => (
-          <div class="card"><h3>{p.name}</h3><div class="chips"><span class="chip gold">{money(p)}</span></div><p>{p.what}</p></div>
-        ))}
+      <h2>Every 1:1 path starts with a consultation</h2>
+      <div class="p-path">
+        <div class="card p-step first">
+          <span class="p-n">Step 1 · always first</span>
+          <h3>{c.name}</h3><div class="chips"><span class="chip gold">{money(c)}</span></div><p>{c.what}. Your teacher listens, assesses and recommends the right path for you.</p>
+        </div>
+        <div class="p-arrow" aria-hidden="true">→</div>
+        <div class="p-then">
+          <span class="p-n">Step 2 · as your teacher recommends</span>
+          {after.map((p) => (
+            <div class="card p-step"><h3>{p.name}</h3><div class="chips"><span class="chip gold">{money(p)}</span></div><p>{p.what}</p></div>
+          ))}
+        </div>
       </div>
       <p class="disclaimer">Yoga therapy supports medical care and does not replace it. With heart conditions, high blood pressure and similar, please check with your doctor first. Your health details stay with your teacher.</p>
     </section>
     <section class="section grid cols-2">
-      <div class="card"><h2>How it works</h2><ul class="ticks"><li>Send us a short note about what you need help with.</li><li>We match you with a teacher and book your consultation.</li><li>You get a written plan and practise with your teacher, online.</li></ul></div>
+      <div class="card"><h2>How it works</h2><ul class="ticks"><li>Send us a short note about what you need help with.</li><li>We match you with a teacher and book your consultation (60 min, online).</li><li>Your teacher recommends guided practice or Yoga therapy, and writes your plan.</li></ul></div>
       <div class="card">
         <h2>Book a consultation</h2>
         <InterestForm id="personal" subject="1:1 / Yoga therapy enquiry" fields={[
           { name: 'name', label: 'Your name', required: true },
-          { name: 'option', label: 'Interested in', type: 'select', options: personal.map((p) => p.name) },
+          { name: 'after', label: 'After the consultation, you are thinking of', type: 'select', options: after.map((p) => p.name).concat(['Not sure yet']) },
           { name: 'need', label: 'What would you like help with?', type: 'textarea', required: true }
         ]} />
       </div>
     </section>
   </main>
 </Base>
+<style>
+  .p-path { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.6fr); gap: 14px; align-items: stretch; }
+  .p-step.first { border: 1.5px solid var(--maroon); background: #FCF0ED; }
+  .p-then { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-content: start; }
+  .p-then .p-n { grid-column: 1 / -1; }
+  .p-n { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--gold-ink); font-weight: 600; }
+  .p-arrow { align-self: center; font-size: 28px; color: var(--maroon); }
+  .p-step h3 { margin: 6px 0 4px; }
+  @media (max-width: 900px) { .p-path, .p-then { grid-template-columns: minmax(0, 1fr); } .p-arrow { transform: rotate(90deg); justify-self: center; } }
+</style>

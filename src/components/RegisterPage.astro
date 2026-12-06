@@ -4,7 +4,11 @@
 // Right: a live panel. "Next class / next workshop" + calendar buttons are worked out in the browser
 // from the Schedule tab (sessions) or the Events tab (workshop) — see the script at the bottom.
 import RegisterForm from './RegisterForm.astro';
-import ScheduleFeed from './ScheduleFeed.astro';
+import StickyCta from './StickyCta.astro';
+import { slots, classShape } from '../data/offerings.js';
+import { teachers } from '../data/teachers.js';
+const photo = (first) => (teachers.find((x) => x.name.startsWith(first)) || {}).photo;
+const elements = [['Earth', 'el-earth'], ['Water', 'el-water'], ['Fire', 'el-fire'], ['Air', 'el-air'], ['Space', 'el-space']];
 import NextUp from './NextUp.astro';
 import { site } from '../data/site.js';
 import { testimonials } from '../data/testimonials.js';
@@ -13,13 +17,14 @@ const heal = type === 'heal';
 const t = testimonials.find((x) => x.tag === (heal ? 'nadi-shodhana' : 'sessions') && x.excerpt);
 const teacher = 'A family of teachers, disciples of Ma Shakti Devpriya Anandnath ji & Acharya Agyaatadarshan Anandnath ji. Rooted in the Yogic and Tantric traditions.';
 ---
-<main class="wrap page reg-root" data-type={type}>
+<main class="wrap page reg-root" data-type={type} id="reg-top">
   <div class="pre-only">
-    <div class="kicker">{heal ? 'FREE live workshop · on Zoom' : 'FREE · live online'}</div>
-    <h1>{heal ? 'Register FREE: Nadi Shodhana, The Healing Breath' : 'Book your FREE class'}</h1>
-    <p class="lead">{heal
-      ? "Taught live, step by step. Just your name and WhatsApp number: the Zoom link is shared in our WhatsApp group before the session."
-      : "Book once. We'll add you to the classes group on WhatsApp, where the joining link is shared before each class."}</p>
+    <div class="kicker">{heal ? 'FREE live workshop · on Zoom' : 'FREE trial class · live online'}</div>
+    {heal ? <h1>Register FREE: Nadi Shodhana, The Healing Breath</h1> : <h1 data-plan-title>Pancha Tattva Yoga · FREE trial class</h1>}
+    {heal
+      ? <p class="lead">Taught live, step by step. Just your name and WhatsApp number: the Zoom link is shared in our WhatsApp group before the session.</p>
+      : <p class="lead" data-plan-lead>Try one live class of <b class="k">Pancha Tattva Yoga (Basic)</b>, FREE: yoga with the theme of the five elements, to connect with, purify and balance earth, water, fire, air and space in you. Book once; we'll add you to the class group on WhatsApp, where the joining link is shared before each class.</p>}
+    {!heal && <div class="chips">{elements.map(([n, c]) => <span class={`chip ${c}`}>{n}</span>)}<span class="chip gold">First class FREE</span><span class="chip teal">45 min · Mon · Wed · Fri</span></div>}
     <div class="next-bar" data-next-card hidden>
       <span><b>{heal ? 'Next workshop' : 'Next live class'}:</b> <span data-next-date></span></span>
       <span class="next-rel" data-next-rel></span>
@@ -32,7 +37,7 @@ const teacher = 'A family of teachers, disciples of Ma Shakti Devpriya Anandnath
         <span class="badge">{heal ? 'Takes 30 seconds' : 'Takes about a minute'}</span>
         <h3>Your details</h3>
       </div>
-      <RegisterForm type={type} button={heal ? 'Register for the workshop →' : 'Book my FREE class →'} />
+      <RegisterForm type={type} button={heal ? 'Register for the workshop →' : 'Book my FREE trial class →'} />
     </div>
 
     <aside class="reg-side">
@@ -60,18 +65,26 @@ const teacher = 'A family of teachers, disciples of Ma Shakti Devpriya Anandnath
           </ul>
         </div>
       ) : (
+        <div class="card pre-only tclass">
+          <h3>Class times</h3>
+          {slots.map((sl) => (
+            <div class="tslot" data-tz={sl.tz} data-h={sl.h} data-m={sl.m}>
+              <b>{sl.name}</b> · {sl.days}<br /><span class="tt-time">{sl.label}</span> <span class="small" data-local hidden></span><br />
+              <span class="small">{sl.lang} · with {sl.teachers.join(' and ')}</span>
+              <span class="tph">{sl.teachers.map((n) => photo(n) ? <img src={photo(n)} alt="" width="28" height="28" /> : <img class="em" src="/assets/brand/emblem-128.png" alt="" width="28" height="28" />)}</span>
+            </div>
+          ))}
+          <p class="small">Choose either slot. Missed a class? Join the other slot the same day.</p>
+        </div>
         <div class="card pre-only">
-          <h3>Weekly timetable</h3>
-          <table class="tt">
-            <tbody>
-              {site.schedule.map((s) => (
-                <tr data-sched={s.key} hidden={!s.show}>
-                  <td><span data-f="when">Every {s.days}</span><br /><span class="small" data-f="time">{s.time}</span></td>
-                  <td class="tt-price"><span class="was" data-f="was" hidden={!s.was}>{s.was ? '₹' + Number(s.was).toLocaleString('en-IN') + '/mo' : ''}</span><span class="free" data-f="now">{s.now}</span></td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <h3>About the class</h3>
+          <ul class="ticks">
+            <li>Asanas and practices linked to the <b class="k">five elements</b>, a different focus each week</li>
+            <li>Small groups and a teacher who knows your name; <b class="k">ask questions, get corrections</b></li>
+            <li>Rooted in the Guru–Shishya Parampara and the classical texts</li>
+          </ul>
+          <p class="small">{classShape}</p>
+          <a class="btn ghost" href="/pancha-tattva-yoga/">About Pancha Tattva Yoga (Basic) →</a>
         </div>
       )}
 
@@ -117,7 +130,29 @@ const teacher = 'A family of teachers, disciples of Ma Shakti Devpriya Anandnath
     </aside>
   </div>
 </main>
-{!heal && <ScheduleFeed />}
+{!heal && <StickyCta text="Pancha Tattva Yoga · FREE trial class" label="Book FREE" href="#reg-top" hideOn=".reg-main" />}
+{!heal && (
+  <script is:inline>
+    document.querySelectorAll('.tslot').forEach(function (s) {
+      try {
+        var zone = s.getAttribute('data-tz'), tz = Intl.DateTimeFormat().resolvedOptions().timeZone; if (zone === tz) return;
+        var now = new Date(), p = new Intl.DateTimeFormat('en-US', { timeZone: zone, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }).formatToParts(now);
+        var g = function (t) { return +p.find(function (x) { return x.type === t; }).value; };
+        var off = (Date.UTC(g('year'), g('month') - 1, g('day'), g('hour') % 24, g('minute')) - now.getTime()) / 60000;
+        var t = new Date(Date.UTC(g('year'), g('month') - 1, g('day'), +s.getAttribute('data-h'), +s.getAttribute('data-m')) - off * 60000);
+        var el = s.querySelector('[data-local]'); el.textContent = '(your time ' + t.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) + ')'; el.hidden = false;
+      } catch (e) {}
+    });
+  </script>
+)}
+<style>
+  .tslot { padding: 10px 0; border-bottom: .5px solid var(--line); font-size: 14.5px; position: relative; padding-right: 64px; }
+  .tslot:last-of-type { border-bottom: 0; }
+  .tt-time { font-family: 'Marcellus', Georgia, serif; font-size: 19px; color: var(--maroon); }
+  .tph { position: absolute; right: 0; top: 12px; display: flex; }
+  .tph img { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; border: 1.5px solid var(--gold); background: #fff; margin-left: -6px; }
+  .tph img.em { padding: 3px; }
+</style>
 
 <NextUp type={type} />
 <!-- styles for .reg-root pages live in src/styles/global.css (shared with /guide/) -->

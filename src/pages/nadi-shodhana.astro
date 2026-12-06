@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { site } from '../data/site.js';
 import { testimonials } from '../data/testimonials.js';
+import StickyCta from '../components/StickyCta.astro';
 const heal = site.forms.heal;
 const register = site.registration.heal.path;   // on-site form (was the HEAL Google Form)
 const feats = testimonials.filter(x => x.tag === 'nadi-shodhana').slice(0, 2);
@@ -125,16 +126,10 @@ const workshops = [
     </div>
 
   </main>
-  <div class="nadi-sticky"><span>Nadi Shodhana · FREE workshop</span><a class="btn teal" href={register}>Register FREE</a></div>
+  <StickyCta text="Nadi Shodhana · FREE workshop" label="Register FREE" href={register} hideOn=".nadi-top" />
   <style>
     .nadi-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin: 4px 0 8px; }
     .nadi-top .chips { margin-top: 0; }
-    .nadi-sticky { display: none; }
-    @media (max-width: 720px) {
-      .nadi-sticky { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: rgba(250,246,239,.97); border-top: .5px solid var(--line); box-shadow: 0 -4px 14px rgba(0,0,0,.06); font-size: 14px; }
-      .nadi-sticky .btn { padding: 10px 16px; white-space: nowrap; flex: none; }
-      :global(body) { padding-bottom: 68px; }
-    }
   </style>
 
   <script define:vars={{ eventsUrl, settingsUrl, fallbackMonths }}>

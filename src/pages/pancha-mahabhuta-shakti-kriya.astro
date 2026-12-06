@@ -4,6 +4,7 @@
 // Next date: TSY Calendar tab via NextUp (offer mode). Registration: /register/pancha-mahabhuta-shakti-kriya/.
 import Base from '../layouts/Base.astro';
 import NextUp from '../components/NextUp.astro';
+import StickyCta from '../components/StickyCta.astro';
 import { site } from '../data/site.js';
 import { workshops, registerPath } from '../data/offerings.js';
 const o = workshops.find((w) => w.slug === 'pancha-mahabhuta-shakti-kriya');
@@ -23,6 +24,7 @@ const elements = [
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/offerings/">Offerings</a> <span aria-hidden="true">›</span> <a href="/offerings/#workshops">Workshops</a> <span aria-hidden="true">›</span> <span aria-current="page">Pancha Mahabhuta Shakti Kriya</span></nav>
     <div class="kicker">Balance the five elements</div>
     <h1>Pancha Mahabhuta Shakti Kriya</h1>
+    <div class="pm-top"><div class="chips"><span class="chip el-earth">Earth</span><span class="chip el-water">Water</span><span class="chip el-fire">Fire</span><span class="chip el-air">Air</span><span class="chip el-space">Space</span></div><a class="btn teal" href={register}>Register →</a></div>
 
     <div class="section pm-hero">
       <div class="pm-text">
@@ -101,6 +103,7 @@ const elements = [
       </div>
     </div>
   </main>
+  <StickyCta text="Pancha Mahabhuta Shakti Kriya" label="Register" href={register} hideOn=".pm-top" />
   <NextUp type="heal" offer={{ slug: o.slug, name: o.name, kind: 'workshop' }} />
 </Base>
 <style>
@@ -111,6 +114,7 @@ const elements = [
   .pm-els { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-top: 14px; }
   .pm-el { display: flex; gap: 12px; align-items: center; padding: 12px 14px; border: 1px solid var(--line, #e7e0d3); border-radius: 12px; background: var(--card, #fff); }
   .pm-el svg { flex: none; }
+  .pm-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin: 4px 0 8px; } .pm-top .chips { margin: 0; }
   .pmsk .next-bar { display: flex; margin: 6px 0 10px; max-width: 520px; }
   .pmsk .next-bar[hidden] { display: none !important; }
   @media (max-width: 760px) { .pm-hero { grid-template-columns: 1fr; } }

@@ -14,12 +14,14 @@ const offerName = offer ? offer.name : '';
 const calendarUrl = offer ? (site.calendarCsvUrl || '') : '';
 const calFallback = offer ? calendar.filter((r) => { const o = offerForTitle(r.title); return o && o.slug === offerSlug; }) : [];
 // all offer names (longest first) so the browser can match titles the same way as offerForTitle()
-import { workshops, courses } from '../data/offerings.js';
+import { workshops, courses, slots } from '../data/offerings.js';
 const offerNames = [...workshops, ...courses].map((o) => ({ slug: o.slug, name: o.name })).sort((a, b) => b.name.length - a.name.length);
-const scheduleUrl = heal ? '' : (site.scheduleCsvUrl || '');
+// 6 Dec 2026: weekly classes = the Pancha Tattva Yoga (Basic) slots in offerings.js (each in its own time zone);
+// the old Yoga Shakti Schedule tab is no longer read.
+const scheduleUrl = '';
 const eventsUrl = heal ? (site.eventsCsvUrl || '') : '';
 const SITE = (Astro.site ? Astro.site.href : 'https://tattvashaktiyoga.com/');
-const fallback = heal ? [] : site.schedule.filter((s) => s.show).map((s) => ({ name: s.name, days: s.days, time: s.time }));
+const fallback = heal ? [] : slots.map((s) => ({ name: 'Pancha Tattva Yoga · ' + s.name, days: s.days, time: s.label, tz: s.tz, h: s.h, m: s.m, dur: 45 }));
 ---
 <script define:vars={{ type, scheduleUrl, eventsUrl, fallback, SITE, offerSlug, offerName, calendarUrl, calFallback, offerNames }}>
   (function () {
@@ -59,11 +61,22 @@ const fallback = heal ? [] : site.schedule.filter((s) => s.show).map((s) => ({ n
     var CAL = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>';
     function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c]; }); }
 
+    function zoneParts(zone, d) { var p = new Intl.DateTimeFormat('en-US', { timeZone: zone, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', weekday: 'short' }).formatToParts(d);
+      var g = function (t) { return (p.find(function (x) { return x.type === t; }) || {}).value; };
+      return { y: +g('year'), mo: +g('month') - 1, d: +g('day'), wd: WD[String(g('weekday')).toLowerCase().slice(0, 3)] }; }
+    function zoneOff(zone, d) { var p = new Intl.DateTimeFormat('en-US', { timeZone: zone, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }).formatToParts(d);
+      var g = function (t) { return +p.find(function (x) { return x.type === t; }).value; };
+      return (Date.UTC(g('year'), g('month') - 1, g('day'), g('hour') % 24, g('minute')) - d.getTime()) / 60000; }
     // Sessions: next occurrence of each weekly row
     function sessions(rows) {
       var now = new Date(), items = [];
       rows.forEach(function (r) {
         var days = (String(r.days).toLowerCase().match(/(sun|mon|tue|wed|thu|fri|sat)/g) || []).map(function (x) { return WD[x]; });
+        if (r.tz) { var nz = null;
+          for (var j = 0; j < 8 && !nz; j++) { var zp = zoneParts(r.tz, new Date(now.getTime() + j * DAY)); if (days.indexOf(zp.wd) < 0) continue;
+            var guess = new Date(Date.UTC(zp.y, zp.mo, zp.d, r.h, r.m)); var tz1 = new Date(guess.getTime() - zoneOff(r.tz, guess) * 60000); if (tz1 > now) nz = tz1; }
+          if (nz) items.push({ t: nz, dur: r.dur || 45, name: r.name, days: r.days, time: r.time, byday: days.map(function (d) { return RR[d]; }).join(','), zone: r.tz });
+          return; }
         var tm = parseTime(r.time); if (!days.length || !tm) return;
         var next = null;
         for (var k = 0; k < 8 && !next; k++) { var p = istParts(new Date(now.getTime() + k * DAY)); if (days.indexOf(p.wd) < 0) continue;
@@ -134,7 +147,7 @@ const fallback = heal ? [] : site.schedule.filter((s) => s.show).map((s) => ({ n
         el.innerHTML = (offerSlug ? 'Date: ' : type === 'heal' ? 'Workshop: ' : 'First class: ') + esc(fmt(first.t, 'Asia/Kolkata')) + ' IST' + (nonIST ? '<br><span class="small">Your time: ' + esc(fmt(first.t)) + '</span>' : ''); });
       root.querySelectorAll('[data-cal-buttons]').forEach(function (el) {
         el.innerHTML = items.map(function (it) {
-          var label = (type === 'heal' || offerSlug) ? 'Add to Google Calendar' : it.days + ' · ' + new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Kolkata', hour: 'numeric', minute: '2-digit', hour12: true }).format(it.t);
+          var label = (type === 'heal' || offerSlug) ? 'Add to Google Calendar' : it.zone ? it.name.replace('Pancha Tattva Yoga · ', '') + ' · ' + it.time : it.days + ' · ' + new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Kolkata', hour: 'numeric', minute: '2-digit', hour12: true }).format(it.t);
           return '<a class="btn ghost cal" href="' + gcal(it.t, it.dur, 'Tattva Shakti Yoga · ' + it.name, it.byday) + '" target="_blank" rel="noopener">' + CAL + ' ' + esc(label) + '</a>';
         }).join(''); });
     }
