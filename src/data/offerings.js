@@ -56,7 +56,7 @@ export const specials = [
 
 // page = its own info page, where one exists · slug = the registration page /register/<slug>/ (Nadi Shodhana keeps /nadi-shodhana/register/)
 export const courses = [
-  { slug: "pranayama-and-chanting", href: "/courses/pranayama-and-chanting/", name: "Pranayama and Chanting", len: "2 months", sched: "Mon · Wed · Fri, 7:00–7:30 AM IST", inr: 2000, usd: 27, alt: "or ₹1,100 / $15 a month", who: "Only for those who have learnt Nadi Shodhana with us" },
+  { slug: "pranayama-and-chanting", href: "/courses/pranayama-and-chanting/", name: "Pranayama and Chanting", len: "2 months", sched: "Mon · Wed · Fri, 7:00–7:30 AM IST", tz: "Asia/Kolkata", h: 7, m: 0, inr: 2000, usd: 27, alt: "or ₹1,100 / $15 a month", who: "Only for those who have learnt Nadi Shodhana with us" },
   { slug: "pancha-tattva-yoga-intermediate", href: "/courses/pancha-tattva-yoga-intermediate/", name: "Pancha Tattva Yoga (Intermediate)", len: "2 months", sched: "Weekends", inr: 2000, usd: 27, alt: "or ₹1,100 / $15 a month", who: "Open: the next step after Pancha Tattva Yoga (Basic), leading to Pancha Mahabhuta Shakti Kriya and Tattva Shakti Vigyaan" },
   { slug: "women-wellness", href: "/courses/women-wellness/", name: "Women Wellness", len: "1 month", sched: "Weekends", inr: 1100, usd: 15, alt: "", who: "Women, after the FREE awareness workshop" },
   { slug: "stress-relief", href: "/courses/stress-relief/", name: "Stress Relief", len: "1 month", sched: "Weekends", inr: 1100, usd: 15, alt: "", who: "Open to all" },

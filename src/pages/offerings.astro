@@ -132,9 +132,10 @@ const sections = [["path","Your path"],["start","Start here"],["classes","Classe
             <li><b>Authentic teaching</b> <span>· rooted in the Guru–Shishya Parampara</span></li>
           </ul>
           <div class="slots one">
-            <div class="slot">
+            <div class="slot" data-tz="Asia/Kolkata" data-h="7" data-m="0">
               <div class="sname">Every week</div>
               <div class="stime">7:00 AM IST</div>
+              <div class="slocal" hidden>Your time: <b></b></div>
               <div class="sdays">Mon · Wed · Fri · 30 min · live online</div>
               <div class="ssuits">A 2-month course in a small group</div>
             </div>
@@ -444,7 +445,19 @@ const sections = [["path","Your path"],["start","Start here"],["classes","Classe
     @media (max-width: 620px) {
       .two, .grid2, .grid3, .promise, .slots, .webs, .masters, .oneliners { grid-template-columns: minmax(0, 1fr); }
       .plans { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .plans.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .plan { padding: 12px 6px; } .pprice { font-size: 22px; } .pname { font-size: 11px; letter-spacing: .04em; } .pper, .psave, .pgo { font-size: 11.5px; }
+      .plan { padding: 12px 6px; }
+      /* shorter page on phones (6 Dec): cards keep name, price, key chips and the link; the full text is on each offer's page */
+      #workshops .grid3 .ocard > p, #courses .ocard > p.alt-price, #retreats .ocard > p, #personal .ocard > p { display: none; }
+      #workshops .ocard .chips .chip:nth-child(n+3), #courses .ocard .chips .chip:nth-child(n+3) { display: none; }
+      #workshops .grid3, #courses .grid2, #personal .grid3, #retreats .grid3 { gap: 10px; }
+      .ocard { padding: 16px 14px 14px; } .ocard .go { padding-top: 8px; }
+      .rgains li { font-size: 13px; padding: 1px 0 1px 16px; } .rgain { padding-top: 10px; }
+      .rnote { display: none; }
+      .oband { padding: 28px 0; }
+      .ssuits { display: none; } .slot { padding: 14px; } .stime { font-size: 23px; } .steach { margin-top: 8px; }
+      .pcbox .oneliners li:nth-child(n+4) { display: none; }
+      .oneliners { gap: 6px; margin-bottom: 16px; } .oneliners li { font-size: 13.5px; }
+      .pcbox { margin-top: 24px; padding-top: 18px; } .pprice { font-size: 22px; } .pname { font-size: 11px; letter-spacing: .04em; } .pper, .psave, .pgo { font-size: 11.5px; }
       .oband { padding: 34px 0; }
     }
   </style>

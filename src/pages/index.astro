@@ -24,7 +24,7 @@ const shape = {
   jala: '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M7 15 A13 13 0 0 0 33 15 A13 9 0 0 1 7 15 Z" fill="currentColor"/></svg>',
   prithvi: '<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="9" y="9" width="22" height="22" fill="currentColor"/></svg>'
 };
-const usps = promise.filter((p) => p.t !== 'Talk to your teacher');
+const usps = promise;   // one-liners (p.s) since 6 Dec; the full text is on the Pancha Tattva Yoga page
 const homeTestimonials = testimonials.filter((t) => t.home !== false);
 const trial = '/sessions/register/';
 const eventsUrl = site.eventsCsvUrl || '';
@@ -79,7 +79,7 @@ const eventsUrl = site.eventsCsvUrl || '';
       <div class="rule"></div>
       <div class="grid cols-3">
         {usps.map((u, i) => (
-          <div class={`uspcard${i === 0 ? ' first' : ''}`}><h3>{u.t}</h3><p>{u.d}</p></div>
+          <div class={`uspcard${i === 0 ? ' first' : ''}`}><h3>{u.t}</h3><p>{u.s}</p></div>
         ))}
       </div>
     </div>
@@ -273,6 +273,7 @@ const eventsUrl = site.eventsCsvUrl || '';
   .btn.gold { background: var(--gold); border-color: var(--gold); color: #3A2A08; }
   .btn.ghost-light { background: transparent; color: #FFF8EC; border-color: rgba(255,248,236,.6); }
   .btn.ghost-light:hover { border-color: #FFF8EC; }
+  @media (max-width: 620px) { .tsy-hero .th-inner { padding: 20px 18px 30px; gap: 12px; } .tsy-hero .th-media { max-width: 230px; } .tsy-hero .wheel { width: min(58vw, 230px); } }
   .th-note { font-size: 13px; color: #E9D8BF; margin: 16px 0 0; line-height: 1.6; }
 
   /* The tattva wheel: emblem in the centre, the five elements around it, lighting up in the order of creation */

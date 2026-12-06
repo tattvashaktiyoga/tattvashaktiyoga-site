@@ -79,7 +79,7 @@ const title = offer.name.replace(' · FREE intro', ' intro');
         <p>New dates are being scheduled. Register and we'll invite you to the next one.</p>
       </div>
       <div class="card op-facts">
-        <dl>{facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+        <dl>{facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}{offer.tz && <div class="op-local" data-tz={offer.tz} data-h={offer.h} data-m={offer.m} hidden><dt>Your time</dt><dd></dd></div>}</dl>
       </div>
       <div class="card reg-main">
         <h3>{free ? 'Register FREE' : 'Register your interest'}</h3>
@@ -92,6 +92,21 @@ const title = offer.name.replace(' · FREE intro', ' intro');
   </div>
 </main>
 <NextUp type={type} offer={{ slug: offer.slug, name: offer.name, kind: offer.kind }} />
+{offer.tz && (
+  <script is:inline>
+    document.querySelectorAll('.op-local').forEach(function (s) {
+      try {
+        var zone = s.getAttribute('data-tz'), tz = Intl.DateTimeFormat().resolvedOptions().timeZone; if (zone === tz) return;
+        var now = new Date(), p = new Intl.DateTimeFormat('en-US', { timeZone: zone, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }).formatToParts(now);
+        var g = function (t) { return +p.find(function (x) { return x.type === t; }).value; };
+        var off = (Date.UTC(g('year'), g('month') - 1, g('day'), g('hour') % 24, g('minute')) - now.getTime()) / 60000;
+        var t = new Date(Date.UTC(g('year'), g('month') - 1, g('day'), +s.getAttribute('data-h'), +s.getAttribute('data-m')) - off * 60000);
+        var same = t.toLocaleDateString('en-CA', { timeZone: zone }) === t.toLocaleDateString('en-CA');
+        s.querySelector('dd').textContent = t.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) + (same ? '' : ' (the day before)'); s.hidden = false;
+      } catch (e) {}
+    });
+  </script>
+)}
 <StickyCta text={title + (free ? ' · FREE' : '')} label={free ? 'Register FREE' : 'Register'} href="#register" hideOn="#register" />
 <style>
   .offer-page .lead { max-width: 760px; }
