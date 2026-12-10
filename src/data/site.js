@@ -24,7 +24,7 @@ export const site = {
   // key must match the Key column in the sheet. was = regular price in ₹/month (blank = no strike-through).
   schedule: [
     { key: "morning", name: "Morning sessions (Hinglish)", days: "Mon, Wed & Fri", time: "6:00–7:00 AM IST", was: 2000, now: "FREE", show: true },
-    { key: "evening", name: "Sunday evening (English)",    days: "Sunday",         time: "5:00 PM IST",      was: 1000, now: "FREE", show: true }
+    { key: "evening", name: "Sunday evening (English)",    days: "Sunday",         time: "5:30 PM IST",      was: 1000, now: "FREE", show: true }
   ],
   // New-site calendar: published CSV of the "TSY Calendar" tab of the YS Events sheet. Blank = the built-in copy in src/data/calendar.js.
   calendarCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQurwDFxEAjf94Per8cVx0Uo3xmliRXFq2DRg_98H7yaBg0OZ_RUQaHVEAiXPVniyPBLsdJyGiUOn8K/pub?gid=1634425591&single=true&output=csv",   // TSY Calendar tab (published 4 Dec 2026)
