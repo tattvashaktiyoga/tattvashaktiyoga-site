@@ -22,7 +22,6 @@ import { teachers } from '../data/teachers.js';
         <div class="tbody">
           <h2>{t.name}</h2>
           <div class="trole">{t.role}</div>
-          <div class="tteaches"><span>Teaches</span> {t.teaches}</div>
           {t.bio.map((p) => <p>{p}</p>)}
           {t.credentials.length > 0 && (
             <ul class="creds">{t.credentials.map((c) => <li>{c}</li>)}</ul>

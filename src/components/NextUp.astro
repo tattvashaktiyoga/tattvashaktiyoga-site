@@ -15,7 +15,7 @@ const calendarUrl = offer ? (site.calendarCsvUrl || '') : '';
 const calFallback = offer ? calendar.filter((r) => { const o = offerForTitle(r.title); return o && o.slug === offerSlug; }) : [];
 // all offer names (longest first) so the browser can match titles the same way as offerForTitle()
 import { workshops, courses, slots } from '../data/offerings.js';
-const offerNames = [...workshops, ...courses].map((o) => ({ slug: o.slug, name: o.name })).sort((a, b) => b.name.length - a.name.length);
+const offerNames = [...workshops, ...courses].flatMap((o) => [o.name, ...(o.aka || [])].map((n) => ({ slug: o.slug, name: n }))).sort((a, b) => b.name.length - a.name.length);
 // 6 Dec 2026: weekly classes = the Pancha Tattva Yoga (Basic) slots in offerings.js (each in its own time zone);
 // the old Yoga Shakti Schedule tab is no longer read.
 const scheduleUrl = '';

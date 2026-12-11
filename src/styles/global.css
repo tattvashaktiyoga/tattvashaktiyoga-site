@@ -437,7 +437,7 @@ button.btn,button.cta{font-family:inherit}
 .k{color:var(--maroon);font-weight:600}
 .lead em,.op-intro em,.op-why em,.ticks em,.pty em{color:var(--gold-ink);font-style:italic}
 .lead a{color:var(--maroon);text-decoration:underline;text-underline-offset:3px}
-/* The Breath: the green leaf theme of the Yogic Breathing Guide */
+/* Breathe Better, Live Better (the-breath): the green leaf theme of the Yogic Breathing Guide */
 .theme-breath{background:#EEF3E2 url('/assets/breath/bg-green.jpg') center top / cover fixed;--gold-ink:#4f6d22}
 .theme-breath .site-nav{background:rgba(238,243,226,.94)}
 .theme-breath .site-foot{background:rgba(255,255,255,.7)}

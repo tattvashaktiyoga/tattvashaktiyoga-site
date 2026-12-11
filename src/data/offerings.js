@@ -39,7 +39,7 @@ export const plans = [
 export const founding = { inr: 799, usd: 12, months: 3, window: "15 Jan – 14 Feb 2027", cap: 50 };
 
 export const workshops = [
-  { slug: "the-breath", name: "The Breath", len: "1 hr", inr: null, usd: null, often: "Every 2 months", what: "How breathing works, why it shapes stress, sleep and focus, and Yogic Breathing taught and practised in full.", next: "Leads to the Nadi Shodhana workshop, a Pancha Tattva Yoga (Basic) trial, and Swara Yoga with the Masters.", href: "/workshops/the-breath/" },
+  { slug: "the-breath", name: "Breathe Better, Live Better", aka: ["The Breath"], len: "1 hr", inr: null, usd: null, often: "Every 2 months", what: "How breathing works, why it shapes stress, sleep and focus, and Yogic Breathing taught and practised in full.", next: "Leads to the Nadi Shodhana workshop, a Pancha Tattva Yoga (Basic) trial, and Swara Yoga with the Masters.", href: "/workshops/the-breath/" },
   { slug: "nadi-shodhana", page: "/nadi-shodhana/", name: "Nadi Shodhana · The Healing Breath", len: "1 hr", inr: null, usd: null, often: "Every 2 months", what: "The classical alternate-nostril breath: the Nadis, the mudra, the technique, the practice and the cautions.", next: "Leads to the Pranayama and Chanting course.", href: "/nadi-shodhana/register/" },
   { slug: "yoga-nidra", name: "Yoga Nidra", len: "45 min", inr: null, usd: null, often: "Monthly", what: "Guided yogic sleep for deep rest and a quieter mind.", next: "Leads to the Pancha Tattva Yoga Nidra and the Stress Relief course.", href: "/workshops/yoga-nidra/" },
   { slug: "women-wellness-awareness", name: "Women Wellness Awareness", len: "1 hr", inr: null, usd: null, often: "Every 2 months", what: "Awareness of women's health through the stages of life, with gentle practices.", next: "Leads to the Women Wellness course.", href: "/workshops/women-wellness-awareness/" },
@@ -98,16 +98,16 @@ export const webinars = [
 // The offer ladder: what you practise and what you gain at each step (mirrors the doc's diagram).
 export const path = [
   { step: "FREE", name: "Discover", href: "#start",
-    items: [{ n: "Pancha Tattva Yoga · Trial class", href: "/sessions/register/" }, { n: "The Breath", href: "/workshops/the-breath/" }, { n: "Nadi Shodhana", href: "/nadi-shodhana/" }, { n: "Yoga Nidra", href: "/workshops/yoga-nidra/" }, { n: "Women Wellness talk", href: "/workshops/women-wellness-awareness/" }, { n: "Stress Relief intro", href: "/workshops/stress-relief-intro/" }],
+    items: [{ n: "Pancha Tattva Yoga · Trial class", href: "/sessions/register/" }, { n: "Breathe Better, Live Better", href: "/workshops/the-breath/" }, { n: "Nadi Shodhana", href: "/nadi-shodhana/" }, { n: "Yoga Nidra", href: "/workshops/yoga-nidra/" }, { n: "Women Wellness talk", href: "/workshops/women-wellness-awareness/" }, { n: "Stress Relief intro", href: "/workshops/stress-relief-intro/" }],
     gain: ["Calmer breath, from day one", "A first practice to take home", "A feel for how we teach"] },
   { step: "Regular practice", name: "Practise", href: "#classes",
-    items: [{ n: "Pancha Tattva Yoga (Basic)", href: "/pancha-tattva-yoga/", note: "Membership · Mon · Wed · Fri, 45 min · India and US mornings" }, { n: "Pranayama and Chanting", href: "/courses/pranayama-and-chanting/", note: "Course · Mon · Wed · Fri, 30 min · after Nadi Shodhana" }],
+    items: [{ n: "Pancha Tattva Yoga (Basic)", href: "/pancha-tattva-yoga/" }, { n: "Pranayama and Chanting", href: "/courses/pranayama-and-chanting/" }, { n: "Women Wellness", href: "/courses/women-wellness/" }, { n: "Stress Relief", href: "/courses/stress-relief/" }, { n: "Pancha Tattva Yoga Nidra", href: "/courses/pancha-tattva-yoga-nidra/" }],
     gain: ["Strength and flexibility", "Better sleep and a calmer mind", "A steady daily habit"], main: true },
-  { step: "Courses", name: "Deepen", href: "#courses",
-    items: [{ n: "Pancha Tattva Yoga (Intermediate)", href: "/courses/pancha-tattva-yoga-intermediate/" }, { n: "Women Wellness", href: "/courses/women-wellness/" }, { n: "Stress Relief", href: "/courses/stress-relief/" }, { n: "Pancha Tattva Yoga Nidra", href: "/courses/pancha-tattva-yoga-nidra/" }],
+  { step: "Deeper practice", name: "Deepen", href: "#courses",
+    items: [{ n: "Pancha Tattva Yoga (Intermediate)", href: "/courses/pancha-tattva-yoga-intermediate/" }, { n: "Pancha Mahabhuta Shakti Kriya", href: "/pancha-mahabhuta-shakti-kriya/" }, { n: "1:1 and Yoga therapy", href: "/personal/" }],
     gain: ["Practice fitted to your make-up", "Knowing why each practice works", "Lasting change"] },
   { step: "Sadhana", name: "Awaken", href: "#personal",
-    items: [{ n: "Pancha Mahabhuta Shakti Kriya", href: "/pancha-mahabhuta-shakti-kriya/" }, { n: "1:1 and Yoga therapy", href: "/personal/" }, { n: "Retreats", href: "/retreats/" }, { n: "Swara Yoga · with the Masters", href: "https://shaktimultiversity.com/course/swar-yoga-basic", ext: true }, { n: "Tattva Shakti Vigyaan · with the Masters", href: "https://shaktimultiversity.com/course/tattva-shakti-vigyaan-first-initiation", ext: true }],
+    items: [{ n: "Pancha Tattva Yoga Retreats", href: "/retreats/" }, { n: "Swara Yoga · with the Masters", href: "https://shaktimultiversity.com/course/swar-yoga-basic", ext: true }, { n: "Tattva Shakti Vigyaan · with the Masters", href: "https://shaktimultiversity.com/course/tattva-shakti-vigyaan-first-initiation", ext: true }],
     gain: ["The five elements in balance", "Personal guidance", "A living lineage"] }
 ];
 
@@ -131,6 +131,9 @@ export function offerForTitle(title) {
   const t = String(title || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
   const all = [...workshops.map((w) => ({ ...w, kind: "workshop" })), ...courses.map((c) => ({ ...c, kind: "course" }))];
   // longest name first, so "Pancha Tattva Yoga Nidra" wins over "Yoga Nidra"
-  return all.sort((a, b) => b.name.length - a.name.length)
-    .find((o) => t.startsWith(o.name.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim())) || null;
+  // each offer can also match its former names (aka), e.g. "The Breath" (renamed 11 Dec 2026)
+  const norm = (x) => x.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  const names = all.flatMap((o) => [o.name, ...(o.aka || [])].map((n) => ({ o, n: norm(n) })));
+  const hit = names.sort((a, b) => b.n.length - a.n.length).find((x) => t.startsWith(x.n));
+  return hit ? hit.o : null;
 }

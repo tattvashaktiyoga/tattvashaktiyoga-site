@@ -68,7 +68,7 @@ export const teachers = [
     id: "ashish",
     name: "Ashish Anant",
     role: "Yoga teacher & Tantra practitioner",
-    teaches: "Pancha Tattva Yoga (Basic), India slot · Nadi Shodhana & The Breath workshops · Pranayama",
+    teaches: "Pancha Tattva Yoga (Basic), India slot · Nadi Shodhana & Breathe Better, Live Better workshops · Pranayama",
     photo: "/assets/teachers/ashish.jpg",
     short: "Brings together traditional yogic learning and the realities of contemporary life.",
     bio: [
