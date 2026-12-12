@@ -84,7 +84,7 @@ const title = offer.name.replace(' · FREE intro', ' intro');
       <div class="card reg-main">
         <h3>{free ? 'Register FREE' : 'Register your interest'}</h3>
         {!free && <p class="small">We'll confirm the dates, the fee and the next steps with you on WhatsApp.</p>}
-        <RegisterForm type={type} offer={{ slug: offer.slug, name: title, kind: offer.kind }} next={d.next}
+        <RegisterForm type={type} offer={{ slug: offer.slug, name: title, kind: offer.kind }} next={d.next} withCode={!free}
           button={course ? 'Register for the course →' : 'Register →'} />
       </div>
       <p class="small"><a href="/offerings/">← All offerings</a> · <a href="/calendar/">Calendar</a> · <a href={site.whatsappDirect} target="_blank" rel="noopener">Ask on WhatsApp</a></p>

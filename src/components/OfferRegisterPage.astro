@@ -39,7 +39,7 @@ const facts = [
         <span class="badge">{course ? 'Takes about a minute' : 'Takes 30 seconds'}</span>
         <h3>Your details</h3>
       </div>
-      <RegisterForm type={type} offer={{ slug: offer.slug, name: offer.name, kind: offer.kind }}
+      <RegisterForm type={type} offer={{ slug: offer.slug, name: offer.name, kind: offer.kind }} withCode={!!offer.inr}
         button={course ? 'Register for the course →' : 'Register for the workshop →'} />
     </div>
 
