@@ -56,11 +56,14 @@ export const teachers = [
   {
     id: "prachi",
     name: "Prachi",
-    role: "Teacher",
+    role: "Tantra practitioner · Teacher",
     teaches: "Pancha Mahabhuta Shakti Kriya",
-    photo: null,
-    short: "Teaches the Pancha Mahabhuta Shakti Kriya weekend workshops.",
-    bio: ["Full profile coming soon."],
+    photo: "/assets/teachers/prachi.jpg",
+    short: "An advanced Tantra practitioner and seasoned Tattva Shakti practitioner who guides the Pancha Mahabhuta Shakti Kriya.",
+    bio: [
+      "Prachi is an advanced practitioner of Tantra and a seasoned Tattva Shakti practitioner, a disciple of Ma Shakti Devpriya Anandnath ji and Acharya Agyaatadarshan Anandnath ji. Her practice is rooted in the Tantric tradition of the lineage, and she brings that depth to the Pancha Mahabhuta Shakti Kriya, where the five elements are worked with directly through practice.",
+      "She also volunteers with Shri Anand Shakti Ashram, helping make authentic yogic knowledge accessible to sincere seekers."
+    ],
     credentials: [],
     link: null
   },
@@ -72,11 +75,16 @@ export const teachers = [
     photo: "/assets/teachers/ashish.jpg",
     short: "Brings together traditional yogic learning and the realities of contemporary life.",
     bio: [
-      "Ashish Anant is a Yoga teacher and a Tantra practitioner whose journey brings together traditional yogic learning and the realities of contemporary life. He is a disciple of Ma Shakti Devpriya Anandnath ji and Acharya Agyaatadarshan Anandnath ji, and has received the blessings of Yoga Param Guru Shri Balendu Giri Maharaj ji.",
-      "His study and sadhana are complemented by a corporate background that brings a practical, grounded perspective to his teaching, making traditional Yogic wisdom relevant to modern life.",
-      "His teaching is grounded, progressive and experiential, drawing from traditional practices, classical teachings and contemporary research while remaining rooted in the lineage from which he has learnt. He also volunteers with initiatives of Shri Anand Shakti Ashram and The Shakti Multiversity towards making authentic yogic knowledge accessible to sincere seekers."
+      "Ashish Anant is a Yoga teacher and a Tantra practitioner whose journey brings together years of disciplined practice and the realities of contemporary life. He is a disciple of Ma Shakti Devpriya Anandnath ji and Acharya Agyaatadarshan Anandnath ji, and has received the blessings of Yoga Param Guru Shri Balendu Giri Maharaj ji.",
+      "He believes that true learning comes from experience, and that only the Masters can facilitate it. Alongside his sadhana under their guidance, he has trained formally in Yoga at Sivananda and S-VYASA, where he is now pursuing a Master's degree in Yoga.",
+      "His corporate background brings a practical, grounded perspective, making traditional yogic wisdom relevant to modern life. His teaching is progressive and experiential. It draws on traditional practices, classical texts and contemporary research, while staying rooted in the lineage from which he has learnt.",
+      "He also volunteers with Shri Anand Shakti Ashram and The Shakti Multiversity, helping make authentic yogic knowledge accessible to sincere seekers."
     ],
-    credentials: [],
+    credentials: [
+      "Certification Course in Yoga, Sivananda",
+      "Yoga Instructor Course (YIC), S-VYASA (Swami Vivekananda Yoga Anusandhana Samsthana), Bengaluru",
+      "M.Sc. (Yoga), S-VYASA (pursuing)"
+    ],
     link: { label: "YouTube: @tattvashaktiyoga", href: "https://www.youtube.com/@tattvashaktiyoga" }
   }
 ];
