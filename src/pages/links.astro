@@ -20,8 +20,7 @@ const IC = {
   cal_event: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M16 3v4M8 3v4M4 10h16"/><circle cx="12" cy="15" r="1.4" fill="currentColor" stroke="none"/></svg>'
 };
 const top = [
-  { label: "Book a FREE trial class", sub: "Pancha Tattva Yoga (Basic) · Mon · Wed · Fri", href: "/sessions/register/", icon: "flower", primary: true },
-  { label: "FREE Yogic Breathing Guide", sub: "A simple practice to begin today", href: "/guide/", icon: "book" }
+  { kicker: "Book a FREE trial class", label: "Pancha Tattva Yoga (Basic)", sub: "Live · Mon · Wed · Fri", href: "/sessions/register/", icon: "flower", primary: true }
 ];
 // Option A (13 Dec 2026): every offering, grouped like the Offerings page path. Chips come from offerings.js,
 // so this page stays in step with Offerings. The trial class is left out of the first group (it's the top button).
@@ -130,6 +129,8 @@ const calUrl = site.calendarCsvUrl || '';
     .btn .t{display:flex;flex-direction:column}
     .btn .t b{font-weight:500;font-size:15.5px;line-height:1.25}
     .btn .t small{color:#6b665c;font-size:12px;margin-top:2px}
+    .btn .t small.kick{font-size:11px;letter-spacing:.06em;text-transform:uppercase;margin:0 0 2px}
+    .btn.primary .t small.kick{color:#F3D7E6}
     .btn .chev{margin-left:auto;color:#8a8378;font-size:18px}
     .btn.primary{background:var(--teal);border-color:var(--teal);color:#fff;box-shadow:0 6px 16px rgba(123,20,80,.2)}
     .btn.primary .ico{color:#fff}
@@ -166,7 +167,7 @@ const calUrl = site.calendarCsvUrl || '';
       {top.map((l) => (
         <a class={`btn${l.primary ? ' primary' : ''}${l.external ? '' : ' ln'}`} href={l.href} {...(l.external ? { target: "_blank", rel: "noopener" } : {})}>
           <span class="ico" set:html={IC[l.icon]}></span>
-          <span class="t"><b>{l.label}</b><small>{l.sub}</small></span>
+          <span class="t">{l.kicker && <small class="kick">{l.kicker}</small>}<b>{l.label}</b><small>{l.sub}</small></span>
           <span class="chev" aria-hidden="true">→</span>
         </a>
       ))}
