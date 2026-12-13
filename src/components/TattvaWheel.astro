@@ -1,0 +1,54 @@
+---
+// The tattva wheel (same as the home hero's ending): emblem in the centre, the five elements around it,
+// lighting up in the order of creation (Taittiriya Upanishad 2.1). Used on /links. Needs a dark background.
+// The home page keeps its own copy (it also hands over from the hero video); change both together.
+const { width = 240 } = Astro.props;
+const elements = [
+  { key: 'akasha', dev: 'आकाश', name: 'Akasha', en: 'space' },
+  { key: 'vayu', dev: 'वायु', name: 'Vayu', en: 'air' },
+  { key: 'agni', dev: 'अग्नि', name: 'Agni', en: 'fire' },
+  { key: 'jala', dev: 'जल', name: 'Jala', en: 'water' },
+  { key: 'prithvi', dev: 'पृथ्वी', name: 'Prithvi', en: 'earth' }
+];
+const shape = {
+  akasha: '<svg viewBox="0 0 40 40" aria-hidden="true"><g fill="currentColor"><circle cx="20" cy="20" r="2.4"/><circle cx="11" cy="14" r="1.6"/><circle cx="29" cy="13" r="1.6"/><circle cx="12" cy="27" r="1.6"/><circle cx="28" cy="28" r="1.6"/><circle cx="20" cy="9" r="1.2"/><circle cx="20" cy="31" r="1.2"/></g></svg>',
+  vayu: '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="12" fill="currentColor"/></svg>',
+  agni: '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 7 L33 31 H7 Z" fill="currentColor"/></svg>',
+  jala: '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M7 15 A13 13 0 0 0 33 15 A13 9 0 0 1 7 15 Z" fill="currentColor"/></svg>',
+  prithvi: '<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="9" y="9" width="22" height="22" fill="currentColor"/></svg>'
+};
+---
+<div class="twheel" style={`--tw:${width}px`} role="img" aria-label="The five elements, space, air, fire, water and earth, arise one from another and come to rest in the Tattva Shakti Yoga emblem">
+  <div class="halo"></div>
+  <img class="w-emblem" src="/assets/brand/emblem-256.png" width="150" height="150" alt="" />
+  {elements.map((e, i) => (
+    <div class={`el el-${e.key}`} style={`--i:${i}`}>
+      <span class="el-shape" set:html={shape[e.key]}></span>
+      <span class="el-dev">{e.dev}</span>
+      <span class="el-name">{e.name} · {e.en}</span>
+    </div>
+  ))}
+</div>
+<style>
+  .twheel { position: relative; width: min(70vw, var(--tw)); aspect-ratio: 1; margin: 0 auto; }
+  .halo { position: absolute; inset: 14%; border-radius: 50%; border: 1px solid rgba(227,199,126,.35); }
+  .w-emblem { position: absolute; left: 50%; top: 50%; width: 38%; height: auto; transform: translate(-50%, -50%); border-radius: 50%; animation: settle 10s ease-in-out infinite; }
+  .el { position: absolute; width: 30%; display: flex; flex-direction: column; align-items: center; gap: 2px; opacity: .28; animation: glow 10s ease-in-out infinite; animation-delay: calc(var(--i) * 1.3s); }
+  .el-shape { width: 34%; display: block; }
+  .el-shape :global(svg) { width: 100%; height: auto; display: block; }
+  .el-dev { font-family: 'Mukta', sans-serif; font-size: 16px; color: #FFF8EC; line-height: 1.1; }
+  .el-name { font-size: 10px; letter-spacing: .06em; color: #E9D8BF; white-space: nowrap; }
+  .el-akasha  { left: 35%; top: -1%; }
+  .el-vayu    { left: 70%; top: 24%; }
+  .el-agni    { left: 0%;  top: 24%; }
+  .el-jala    { left: 58%; top: 66%; }
+  .el-prithvi { left: 12%; top: 66%; }
+  .el-akasha .el-shape  { color: #B9B4E0; }
+  .el-vayu .el-shape    { color: #8FB7D6; }
+  .el-agni .el-shape    { color: #F07A4F; }
+  .el-jala .el-shape    { color: #E8EEF2; }
+  .el-prithvi .el-shape { color: #E7C14B; }
+  @keyframes glow { 0% { opacity: .28; transform: scale(.96); } 8% { opacity: 1; transform: scale(1.04); } 55% { opacity: 1; transform: scale(1); } 88% { opacity: .28; transform: scale(.96); } 100% { opacity: .28; } }
+  @keyframes settle { 0%, 52% { filter: drop-shadow(0 0 0 rgba(227,199,126,0)); transform: translate(-50%, -50%) scale(1); } 64% { filter: drop-shadow(0 0 22px rgba(227,199,126,.75)); transform: translate(-50%, -50%) scale(1.06); } 80%, 100% { filter: drop-shadow(0 0 6px rgba(227,199,126,.25)); transform: translate(-50%, -50%) scale(1); } }
+  @media (prefers-reduced-motion: reduce) { .el, .w-emblem { animation: none; opacity: 1; } }
+</style>

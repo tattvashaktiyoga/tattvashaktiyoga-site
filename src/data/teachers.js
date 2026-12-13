@@ -45,18 +45,6 @@ export const teachers = [
     link: null
   },
   {
-    id: "preeti",
-    name: "Preeti",
-    based: "India",
-    role: "Yoga teacher",
-    teaches: "Pancha Tattva Yoga (Basic), US slot",
-    photo: null,
-    short: "Teaches the Pancha Tattva Yoga (Basic) classes in the US-morning slot.",
-    bio: ["Full profile coming soon."],
-    credentials: [],
-    link: null
-  },
-  {
     id: "prachi",
     name: "Prachi",
     based: "India",
