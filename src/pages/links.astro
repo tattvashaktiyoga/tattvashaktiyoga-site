@@ -1,9 +1,8 @@
 ---
 import { site } from '../data/site.js';
-import { path } from '../data/offerings.js';
+import { path, workshops, registerPath } from '../data/offerings.js';
+import { calendar as calFallback } from '../data/calendar.js';
 import TattvaWheel from '../components/TattvaWheel.astro';
-const heal = site.forms.heal;
-const workshopReg = site.registration.heal.path + '?src=LinkInBio';   // platform ?src is carried over by site-client.js
 const SOC = {
   'brand-youtube': '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M23 7.5a3 3 0 0 0-2.1-2.1C19 5 12 5 12 5s-7 0-8.9.4A3 3 0 0 0 1 7.5 31 31 0 0 0 .6 12 31 31 0 0 0 1 16.5a3 3 0 0 0 2.1 2.1C5 19 12 19 12 19s7 0 8.9-.4a3 3 0 0 0 2.1-2.1A31 31 0 0 0 23.4 12 31 31 0 0 0 23 7.5zM9.8 15.3V8.7l5.7 3.3z"/></svg>',
   'brand-instagram': '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>',
@@ -21,13 +20,13 @@ const IC = {
   cal_event: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M16 3v4M8 3v4M4 10h16"/><circle cx="12" cy="15" r="1.4" fill="currentColor" stroke="none"/></svg>'
 };
 const top = [
-  { label: "Book a FREE trial class", sub: "Live classes · Mon · Wed · Fri", href: "/sessions/register/", icon: "flower", primary: true },
+  { label: "Book a FREE trial class", sub: "Pancha Tattva Yoga (Basic) · Mon · Wed · Fri", href: "/sessions/register/", icon: "flower", primary: true },
   { label: "FREE Yogic Breathing Guide", sub: "A simple practice to begin today", href: "/guide/", icon: "book" }
 ];
 // Option A (13 Dec 2026): every offering, grouped like the Offerings page path. Chips come from offerings.js,
 // so this page stays in step with Offerings. The trial class is left out of the first group (it's the top button).
 const groups = [
-  { title: "Start FREE", note: "Workshops and talks", items: path[0].items.filter((x) => !/trial class/i.test(x.n)) },
+  { title: "Start FREE", note: "Workshops, talks and a guide", items: [...path[0].items.filter((x) => !/trial class/i.test(x.n)), { n: "Yogic Breathing Guide", href: "/guide/" }] },
   { title: "Practise", note: "Regular classes and courses", items: path[1].items },
   { title: "Deepen", note: "Deeper practice and personal guidance", items: path[2].items },
   { title: "Awaken", note: "Retreats and learning with the Masters", items: path[3].items }
@@ -37,8 +36,19 @@ const more = [
   { label: "Meet our teachers", sub: "A family of teachers in a living lineage", href: "/teachers/", icon: "user" },
   { label: "Message us on WhatsApp", sub: "Quick questions welcome", href: site.whatsappDirect, icon: "chat", external: true }
 ];
-const nextWorkshop = { when: "See the next date", href: workshopReg };   // fallback; the live date comes from the YS Events sheet (Events tab)
-const eventsUrl = site.eventsCsvUrl || "";
+// Next workshop (13 Dec 2026): first upcoming row of the TSY Calendar tab with Type = Workshop and Show on site = Yes.
+// Shows its title, date, time and price; links to that workshop's page. Built-in calendar.js is the fallback.
+const norm = (x) => String(x || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+const wsLinks = workshops.flatMap((w) => [w.name, ...(w.aka || [])].map((n) => [norm(n), registerPath(w.slug)])).sort((a, b) => b[0].length - a[0].length);
+const linkFor = (title, reg) => { const t = norm(title); const hit = wsLinks.find((x) => t.startsWith(x[0])); return hit ? hit[1] : (reg && reg.charAt(0) === '/' ? reg : '/calendar/'); };
+const MN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], WD = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const fmt = (iso, time) => { const [y, m, d] = iso.split('-').map(Number); const u = new Date(Date.UTC(y, m - 1, d)); return WD[u.getUTCDay()] + ' ' + d + ' ' + MN[m - 1] + (time ? ' · ' + time.replace(':00 ', ' ') : ''); };
+const todayIso = new Date(Date.now() + 330 * 60000).toISOString().slice(0, 10);
+const fb = calFallback.filter((r) => /workshop/i.test(r.type) && /^y/i.test(r.show || 'yes') && !/cancel/i.test(r.status) && r.date >= todayIso).sort((a, b) => a.date.localeCompare(b.date))[0];
+const nextWorkshop = fb
+  ? { title: fb.title, when: fmt(fb.date, fb.time), price: fb.price || 'FREE', href: linkFor(fb.title, fb.register) }
+  : { title: 'Live workshops', when: 'See the next date', price: '', href: '/calendar/' };
+const calUrl = site.calendarCsvUrl || '';
 ---
 <!doctype html>
 <html lang="en">
@@ -84,7 +94,14 @@ const eventsUrl = site.eventsCsvUrl || "";
     .mini{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 12px}
     .mini img{display:block;height:34px;width:auto}
     .mini .mini-wm{height:36px}
-    .hero-band{background:radial-gradient(ellipse at 50% 30%,#8A1858 0%,#4A0A30 62%,#2A0619 100%);border-radius:22px;padding:20px 18px 22px;color:#FAF6EF}
+    .band-logo{position:absolute;top:12px;right:14px;display:flex;align-items:center;gap:5px}
+    .band-logo img{display:block;height:26px;width:auto}
+    .band-logo .bl-wm{height:28px}
+    .lead-sub.tri{font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;font-weight:400}
+    .banner .bwhen{font-size:13px;color:#5f5a52;display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:2px}
+    .banner .bprice{font-size:11.5px;font-weight:500;color:#3A2A08;background:var(--gold);border-radius:999px;padding:1px 9px}
+    .banner .bprice[hidden]{display:none}
+    .hero-band{position:relative;background:radial-gradient(ellipse at 50% 30%,#8A1858 0%,#4A0A30 62%,#2A0619 100%);border-radius:22px;padding:20px 18px 22px;color:#FAF6EF}
     .hero-band .lead-h{color:#FFF8EC;margin-top:10px}
     .hero-band .lead-sub{color:#F3E6D3}
     .hero-band .trust-line{color:#E3C77E}
@@ -129,23 +146,20 @@ const eventsUrl = site.eventsCsvUrl || "";
 <body>
   <main class="wrap">
     <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:-1px">Tattva Shakti Yoga</h1>
-    <div class="mini" aria-hidden="true">
-      <img src="/assets/brand/emblem-128.png" width="34" height="34" alt="" />
-      <img class="mini-wm" src="/assets/brand/wordmark-gold-192h.png" width="38" height="36" alt="" />
-    </div>
     <div class="hero-band">
+      <div class="band-logo" aria-hidden="true"><img src="/assets/brand/emblem-128.png" width="26" height="26" alt="" /><img class="bl-wm" src="/assets/brand/wordmark-gold-192h.png" width="30" height="28" alt="" /></div>
       <TattvaWheel width={230} />
       <p class="lead-h">Find your balance through the five elements.</p>
-      <p class="lead-sub">Authentic Yoga, Pranayama and Tantra, taught live in small groups by a family of teachers.</p>
+      <p class="lead-sub tri">Yoga · Pranayama · Tantra</p>
       <p class="trust-line">A volunteer-led initiative under The Shakti Multiversity Trust, a non-profit.</p>
     </div>
     <div class="handle"><a href="https://www.instagram.com/tattvashaktiyoga/" target="_blank" rel="noopener">@tattvashaktiyoga</a></div>
     <div class="rule"></div>
 
-    <a class="banner" href={nextWorkshop.href}>
+    <a class="banner ln" href={nextWorkshop.href} data-next-ws>
       <span class="ico" set:html={IC.cal_event}></span>
-      <span class="bt"><small>Next live workshop</small><b data-next-ws>{nextWorkshop.when}</b></span>
-      <span class="bcta">Register →</span>
+      <span class="bt"><small>Next live workshop</small><b data-ws-title>{nextWorkshop.title}</b><span class="bwhen"><span data-ws-when>{nextWorkshop.when}</span><span class="bprice" data-ws-price hidden={!nextWorkshop.price}>{nextWorkshop.price}</span></span></span>
+      <span class="bcta">Register →</span>
     </a>
 
     <nav class="links" aria-label="Start here">
@@ -196,48 +210,51 @@ const eventsUrl = site.eventsCsvUrl || "";
       if(!src) return;
       if(!/^[A-Za-z0-9-]{2,40}$/.test(src)) return;
       // hub links + the workshop banner: set (or replace) ?src with the platform the visitor came from
-      document.querySelectorAll('a.ln, a.banner').forEach(function(a){
+      document.querySelectorAll('a.ln').forEach(function(a){
         var href = a.getAttribute('href');
         if(href && href.charAt(0)==='/'){ try{ var u = new URL(href, location.origin); u.searchParams.set('src', src); a.setAttribute('href', u.pathname + u.search + u.hash); }catch(e){} }
       });
     })();
   </script>
 
-<script define:vars={{ eventsUrl }}>
-  // Next Nadi Shodhana workshop from the YS Events sheet (Events tab): first upcoming row with Type = Workshop
-  // (blank type allowed), not Status = cancelled. Date as YYYY-MM-DD or 31-Jan-2027. Keeps the fallback text if anything fails.
+<script define:vars={{ calUrl, wsLinks, todayIso }}>
+  // Live next workshop from the TSY Calendar tab (published CSV). Keeps the built-in text if anything fails.
   (function () {
-    var el = document.querySelector('[data-next-ws]'); if (!el || !eventsUrl) return;
-    var MON = { jan:0,feb:1,mar:2,apr:3,may:4,jun:5,jul:6,aug:7,sep:8,oct:9,nov:10,dec:11 };
+    var box = document.querySelector('[data-next-ws]'); if (!box || !calUrl) return;
     var MN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], WD = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+    function norm(x) { return String(x || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); }
     function csv(t) { var rows = [], row = [], cur = '', q = false;
       for (var i = 0; i < t.length; i++) { var c = t[i];
         if (q) { if (c === '"') { if (t[i+1] === '"') { cur += '"'; i++; } else q = false; } else cur += c; }
         else if (c === '"') q = true; else if (c === ',') { row.push(cur); cur = ''; }
         else if (c === '\n') { row.push(cur); rows.push(row); row = []; cur = ''; } else if (c !== '\r') cur += c; }
       if (cur !== '' || row.length) { row.push(cur); rows.push(row); } return rows; }
-    fetch(eventsUrl + (eventsUrl.indexOf('?') > -1 ? '&' : '?') + 'cb=' + Date.now())
+    fetch(calUrl + (calUrl.indexOf('?') > -1 ? '&' : '?') + 'cb=' + Date.now())
       .then(function (r) { return r.ok ? r.text() : Promise.reject(); })
       .then(function (txt) {
-        var rows = csv(txt), h = rows.findIndex(function (r) { var l = r.map(function (x) { return x.toLowerCase().trim(); });
-          return l.some(function (x) { return x.indexOf('title') === 0; }) && l.some(function (x) { return x.indexOf('date') === 0; }); });
-        if (h < 0) return;
-        var H = rows[h].map(function (x) { return x.toLowerCase().trim(); });
-        var col = function (r, n) { for (var i = 0; i < H.length; i++) if (H[i].indexOf(n) === 0) return (r[i] || '').trim(); return ''; };
-        var now = new Date(), ist = new Date(now.getTime() + 330 * 60000), today = Date.UTC(ist.getUTCFullYear(), ist.getUTCMonth(), ist.getUTCDate()), best = null;
-        rows.slice(h + 1).forEach(function (r) {
-          if (col(r, 'status').toLowerCase() === 'cancelled') return;
-          var ty = col(r, 'type').toLowerCase(); if (ty && ty !== 'workshop') return;
-          var ds = col(r, 'date'), m, y, mo, d;
-          if ((m = ds.match(/^(\d{4})-(\d{2})-(\d{2})$/))) { y = +m[1]; mo = +m[2] - 1; d = +m[3]; }
-          else if ((m = ds.match(/^(\d{1,2})[-\/\s]([A-Za-z]{3,})[-\/\s](\d{4})$/)) && MON[m[2].slice(0,3).toLowerCase()] != null) { d = +m[1]; mo = MON[m[2].slice(0,3).toLowerCase()]; y = +m[3]; }
-          else return;
-          var u = Date.UTC(y, mo, d); if (u < today) return;
-          if (!best || u < best.u) best = { u: u, y: y, mo: mo, d: d, time: col(r, 'time') || '7 PM IST' };
+        var rows = csv(txt); if (!rows.length) return;
+        var H = rows[0].map(function (x) { return x.toLowerCase().trim(); });
+        function col(r, n) { var i = H.indexOf(n); return i < 0 ? '' : (r[i] || '').trim(); }
+        var best = null;
+        rows.slice(1).forEach(function (r) {
+          var d = col(r, 'date'); if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || d < todayIso) return;
+          if (!/workshop/i.test(col(r, 'type'))) return;
+          if (col(r, 'show on site') && !/^y/i.test(col(r, 'show on site'))) return;
+          if (/cancel/i.test(col(r, 'status'))) return;
+          if (!best || d < best.d) best = { d: d, title: col(r, 'title'), time: col(r, 'time'), price: col(r, 'price'), reg: col(r, 'register') };
         });
-        if (!best) return;
-        var wd = WD[new Date(best.u).getUTCDay()];
-        el.textContent = wd + ' ' + best.d + ' ' + MN[best.mo] + ' ' + best.y + ' · ' + best.time.replace(':00 ', ' ');
+        if (!best || !best.title) return;
+        var p = best.d.split('-').map(Number), u = new Date(Date.UTC(p[0], p[1] - 1, p[2]));
+        var when = WD[u.getUTCDay()] + ' ' + p[2] + ' ' + MN[p[1] - 1] + (best.time ? ' · ' + best.time.replace(':00 ', ' ') : '');
+        var t = norm(best.title), hit = null;
+        for (var i = 0; i < wsLinks.length; i++) if (t.indexOf(wsLinks[i][0]) === 0) { hit = wsLinks[i][1]; break; }
+        var href = hit || (best.reg.charAt(0) === '/' ? best.reg : '/calendar/');
+        var src = new URLSearchParams(location.search).get('src');
+        if (src && /^[A-Za-z0-9-]{2,40}$/.test(src)) href += (href.indexOf('?') > -1 ? '&' : '?') + 'src=' + src;
+        box.setAttribute('href', href);
+        box.querySelector('[data-ws-title]').textContent = best.title;
+        box.querySelector('[data-ws-when]').textContent = when;
+        var pr = box.querySelector('[data-ws-price]'); pr.textContent = best.price || 'FREE'; pr.hidden = false;
       }).catch(function () {});
   })();
 </script>

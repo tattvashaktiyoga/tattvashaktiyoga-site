@@ -70,8 +70,7 @@ const teacher = 'A family of teachers, disciples of Ma Shakti Devpriya Anandnath
           {slots.map((sl) => (
             <div class="tslot" data-tz={sl.tz} data-h={sl.h} data-m={sl.m}>
               <b>{sl.name}</b> · {sl.days}<br /><span class="tt-time">{sl.label}</span> <span class="small" data-local hidden></span><br />
-              <span class="small">{sl.lang} · with {sl.teachers.join(' and ')}</span>
-              <span class="tph">{sl.teachers.map((n) => photo(n) ? <img src={photo(n)} alt="" width="28" height="28" /> : <img class="em" src="/assets/brand/emblem-128.png" alt="" width="28" height="28" />)}</span>
+              <span class="small">{sl.lang}</span>
             </div>
           ))}
           <p class="small">Choose either slot. Missed a class? Join the other slot the same day.</p>

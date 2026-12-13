@@ -7,15 +7,15 @@ export const promise = [
   { t: "Small batches", s: "No more than 20 in a class", d: "No more than 20 people in a class, so the teacher can see everyone." },
   { t: "Personal attention", s: "Corrected by name, not a tile on a screen", d: "The teacher watches you and corrects you by name. You are not a small tile on a laptop screen that nobody looks at." },
   { t: "Talk to your teacher", s: "Ask questions, get answers the same day", d: "Ask questions before and after class, share how your body feels, and get an answer the same day, in class or on WhatsApp." },
-  { t: "A teacher who knows you", s: "The same teachers in your slot every week", d: "The same teachers in your slot every week, who know your name, your level and any health condition you have told them about." },
+  { t: "Teachers who know you", s: "A small family of teachers who come to know you", d: "A small family of teachers who come to know your name, your level and any health condition you have told them about." },
   { t: "Never miss out", s: "Missed a class? Join the other slot", d: "Missed the morning class? Join the other slot the same day." },
   { t: "Authentic teaching", s: "Rooted in the Guru–Shishya Parampara", d: "Rooted in the Guru–Shishya Parampara and the classical texts, not a fitness routine with Sanskrit names." }
 ];
 
 // Times as IANA zone + local hour/minute so the page can show each visitor their own time.
 export const slots = [
-  { key: "india", name: "India morning", days: "Mon · Wed · Fri", tz: "Asia/Kolkata", h: 6, m: 0, label: "6:00 AM IST", lang: "Hinglish", teachers: ["Ashish", "Alpna"], suits: "Also suits US evenings (the day before)" },
-  { key: "us", name: "US morning", days: "Mon · Wed · Fri", tz: "America/New_York", h: 7, m: 0, label: "7:00 AM US Eastern", lang: "English", teachers: ["Aghdas"], suits: "Also suits India evenings and UAE afternoons" }
+  { key: "india", name: "India morning", days: "Mon · Wed · Fri", tz: "Asia/Kolkata", h: 6, m: 0, label: "6:00 AM IST", lang: "Hinglish", suits: "Also suits US evenings (the day before)" },
+  { key: "us", name: "US morning", days: "Mon · Wed · Fri", tz: "America/New_York", h: 7, m: 0, label: "7:00 AM US Eastern", lang: "English", suits: "Also suits India evenings and UAE afternoons" }
 ];
 
 export const classShape = "45 minutes: 2–3 min settle and breath, 30 min asana for the day's theme, 10 min pranayama and/or relaxation, 2 min closing chant.";
