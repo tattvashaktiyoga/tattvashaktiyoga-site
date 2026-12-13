@@ -5,6 +5,7 @@ export const teachers = [
   {
     id: "aghdas",
     name: "Aghdas Lotfizadeh",
+    based: "US",
     role: "Yoga teacher & energy healer",
     teaches: "Pancha Tattva Yoga (Basic), US slot · Energy healing",
     photo: "/assets/teachers/aghdas.jpg",
@@ -26,6 +27,7 @@ export const teachers = [
   {
     id: "alpna",
     name: "Alpna",
+    based: "India",
     role: "Yoga instructor · Yoga Nidra · Yoga therapy",
     teaches: "Yoga Nidra · Pancha Tattva Yoga (Basic), India slot · Personal guidance",
     photo: null,
@@ -45,6 +47,7 @@ export const teachers = [
   {
     id: "preeti",
     name: "Preeti",
+    based: "India",
     role: "Yoga teacher",
     teaches: "Pancha Tattva Yoga (Basic), US slot",
     photo: null,
@@ -56,6 +59,7 @@ export const teachers = [
   {
     id: "prachi",
     name: "Prachi",
+    based: "India",
     role: "Tantra practitioner · Teacher",
     teaches: "Pancha Mahabhuta Shakti Kriya",
     photo: "/assets/teachers/prachi.jpg",
@@ -70,6 +74,7 @@ export const teachers = [
   {
     id: "ashish",
     name: "Ashish Anant",
+    based: "India",
     role: "Yoga teacher & Tantra practitioner",
     teaches: "Pancha Tattva Yoga (Basic), India slot · Nadi Shodhana & Breathe Better, Live Better workshops · Pranayama",
     photo: "/assets/teachers/ashish.jpg",
