@@ -6,7 +6,7 @@ export const teachers = [
     id: "aghdas",
     name: "Aghdas Lotfizadeh",
     based: "US",
-    role: "Yoga teacher & energy healer",
+    role: "Yoga Teacher · Tantra Practitioner · Energy Healer",
     teaches: "Pancha Tattva Yoga (Basic), US slot · Energy healing",
     photo: "/assets/teachers/aghdas.jpg",
     short: "A lifetime yogi and energy healer who has studied with masters in Iran, India and the United States.",
@@ -28,14 +28,13 @@ export const teachers = [
     id: "alpna",
     name: "Alpna",
     based: "India",
-    role: "Yoga instructor · Yoga Nidra · Yoga therapy",
+    role: "Yoga Teacher · Tantra Practitioner · Yoga Nidra",
     teaches: "Yoga Nidra · Pancha Tattva Yoga (Basic), India slot · Personal guidance",
-    photo: null,
-    short: "A disciple of Tattva Shakti Vigyaan who reinvented herself as a Yoga Instructor after a rewarding corporate career in IT.",
+    photo: "/assets/teachers/alpna.jpg",
+    short: "A dedicated Tantra practitioner who has taught yoga across the US and India for 10 years, with a special love for guiding Yoga Nidra.",
     bio: [
-      "Alpna is a disciple of Tattva Shakti Vigyaan under the guidance of Acharya Agyaatadarshan Anandnath ji and Ma Shakti Devpriya Anandnath ji. Under the guidance of the Masters, she reinvented herself as a Yoga Instructor after a rewarding corporate career in IT.",
-      "She has been teaching Yoga practices for more than 10 years and keeps enriching her knowledge through courses and workshops. Today she would not trade the satisfaction and fulfilment that comes through healing and therapy using Yogic practices for anything else in this world.",
-      "For her, all healing begins in the heart, where compassion arises. Shivoham!"
+      "Following a rewarding corporate career spanning more than two decades, Alpna transitioned into full-time teaching to share the transformative power of yoga. Over the last 10 years, she has taught students across both the US and India, offering sessions rooted in grounding, healing, and deep self-discovery.",
+      "A dedicated Tantra practitioner under the guidance of Acharya Agyaatadarshan Anandnath ji and Ma Shakti Devpriya ji, Alpna integrates the foundational wisdom of Yoga and Tantra into her teaching. She feels that it is easier to work on yourself once you understand the role of Panch Mahabhutas and higher tattvas in your life’s experiences. For her, a sincere yoga practice does more than giving health and happiness—it brings one closer to one’s True Self. She is passionate about empowering her students with the philosophy and deeper meaning behind each practice, and holds a special love for guiding Yoga Nidra. Through regular Yoga Nidra, she helps students experience profound relaxation, master Pratyahara (withdrawal of the senses), and plant positive intentions at the subconscious level."
     ],
     credentials: [
       "Certified Yoga Instructor, Kaivalyadhama Yoga & Research Center, Lonavala",
@@ -63,7 +62,7 @@ export const teachers = [
     id: "ashish",
     name: "Ashish Anant",
     based: "India",
-    role: "Yoga teacher & Tantra practitioner",
+    role: "Yoga Teacher · Tantra Practitioner · Yoga Therapy",
     teaches: "Pancha Tattva Yoga (Basic), India slot · Nadi Shodhana & Breathe Better, Live Better workshops · Pranayama",
     photo: "/assets/teachers/ashish.jpg",
     short: "Brings together traditional yogic learning and the realities of contemporary life.",
