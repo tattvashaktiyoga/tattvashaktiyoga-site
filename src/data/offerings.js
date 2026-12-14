@@ -99,16 +99,16 @@ export const webinars = [
 export const path = [
   { step: "FREE", name: "Discover", href: "#start",
     items: [{ n: "Pancha Tattva Yoga · Trial class", href: "/sessions/register/" }, { n: "Breathe Better, Live Better", href: "/workshops/the-breath/" }, { n: "Nadi Shodhana", href: "/nadi-shodhana/" }, { n: "Yoga Nidra", href: "/workshops/yoga-nidra/" }, { n: "Women Wellness talk", href: "/workshops/women-wellness-awareness/" }, { n: "Stress Relief intro", href: "/workshops/stress-relief-intro/" }],
-    gain: ["Calmer breath, from day one", "A first practice to take home", "A feel for how we teach"] },
+    gain: ["Calmer breath", "A first take-away practice", "A feel for our teaching"] },
   { step: "Regular practice", name: "Practise", href: "#classes",
     items: [{ n: "Pancha Tattva Yoga (Basic)", href: "/pancha-tattva-yoga/" }, { n: "Pranayama and Chanting", href: "/courses/pranayama-and-chanting/" }, { n: "Women Wellness", href: "/courses/women-wellness/" }, { n: "Stress Relief", href: "/courses/stress-relief/" }, { n: "Pancha Tattva Yoga Nidra", href: "/courses/pancha-tattva-yoga-nidra/" }],
-    gain: ["Strength and flexibility", "Better sleep and a calmer mind", "A steady daily habit"], main: true },
+    gain: ["Regular practice", "Strength and flexibility", "Better sleep and a calmer mind", "Understanding of the Pancha Tattvas", "Stress: its causes and therapeutic practices"], main: true },
   { step: "Deeper practice", name: "Deepen", href: "#courses",
     items: [{ n: "Pancha Tattva Yoga (Intermediate)", href: "/courses/pancha-tattva-yoga-intermediate/" }, { n: "Pancha Mahabhuta Shakti Kriya", href: "/pancha-mahabhuta-shakti-kriya/" }, { n: "1:1 and Yoga therapy", href: "/personal/" }],
-    gain: ["Practice fitted to your make-up", "Knowing why each practice works", "Lasting change"] },
+    gain: ["Regular practice", "Deeper understanding of the Pancha Tattvas in your physical and mental make-up", "Practice fitted to your make-up", "Lasting changes at the physical, mental and emotional planes"] },
   { step: "Sadhana", name: "Awaken", href: "#personal",
     items: [{ n: "Pancha Tattva Yoga Retreats", href: "/retreats/" }, { n: "Swara Yoga · with the Masters", href: "https://shaktimultiversity.com/course/swar-yoga-basic", ext: true }, { n: "Tattva Shakti Vigyaan · with the Masters", href: "https://shaktimultiversity.com/course/tattva-shakti-vigyaan-first-initiation", ext: true }],
-    gain: ["The five elements in balance", "Personal guidance", "A living lineage"] }
+    gain: ["Lifestyle changes and personal mastery through personal guidance", "The five elements brought into balance", "Deep rest in silence, nature and satsang", "Spiritual guidance from the Living Masters of an unbroken, sacred Guru lineage"] }
 ];
 
 // Courses with the Masters at Shakti Multiversity (chips in "Go deeper"; open their pages in a new tab)
