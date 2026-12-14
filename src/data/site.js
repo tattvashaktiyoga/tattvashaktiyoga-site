@@ -84,7 +84,7 @@ export const site = {
 
   links: [
     { id: "about",   label: "About Tattva Shakti Yoga", type: "page", href: "/about/" },
-    { id: "shakti",  label: "Book a FREE class", sub: "Live online · Mon · Wed · Fri", type: "page", href: "/sessions/register/" },
+    { id: "shakti",  label: "Book a FREE trial class", sub: "Live online · Mon · Wed · Fri", type: "page", href: "/sessions/register/" },
     { id: "heal",    label: "Nadi Shodhana — The Healing Breath", sub: "FREE workshop", type: "page", href: "/nadi-shodhana/" },
     { id: "breathe", label: "Yogic Breathing Guide", sub: "FREE PDF + workshop invite", type: "page", href: "/guide/" }
   ],
