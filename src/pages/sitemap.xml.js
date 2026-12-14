@@ -1,13 +1,14 @@
 // Sitemap built from the pages themselves (4 Dec 2026), so new pages are listed automatically
 // on the site's own domain (astro.config site). Replaces the old static public/sitemap.xml.
 import { workshops, courses } from '../data/offerings.js';
-const SKIP = [/^\/go\//, /^\/sessions\/$/, /^\/sessions\/(yoga|pranayama)\/$/, /\[/, /^\/404\/$/];
+const SKIP = [/^\/go\//, /^\/links\/$/, /^\/sessions\/$/, /^\/sessions\/(yoga|pranayama)\/$/, /\[/, /^\/404\/$/];
 export function GET({ site }) {
   const base = String(site || 'https://tattvashaktiyoga.com').replace(/\/$/, '');
   const files = Object.keys(import.meta.glob('./**/*.astro'));
   const paths = files.map((f) => f.replace(/^\./, '').replace(/\.astro$/, '').replace(/\/index$/, '') + '/')
     .map((p) => (p === '/index/' ? '/' : p))
-    .concat([...workshops, ...courses].filter((o) => o.slug && o.slug !== 'nadi-shodhana').map((o) => '/register/' + o.slug + '/'))
+    // only Pancha Mahabhuta Shakti Kriya keeps a real /register/ page; the other /register/ and /sessions/ pages just forward (noindex)
+    .concat(['/register/pancha-mahabhuta-shakti-kriya/'])
     .filter((p) => !SKIP.some((r) => r.test(p)));
   const uniq = [...new Set(paths)].sort();
   const pri = (p) => (p === '/' ? '1.0' : /^\/(offerings|nadi-shodhana|calendar|guide)\/$/.test(p) ? '0.9' : /^\/register\//.test(p) ? '0.6' : '0.7');

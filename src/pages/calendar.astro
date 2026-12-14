@@ -69,7 +69,7 @@ const offerLinks = [...workshops, ...courses].map((o) => ({ name: o.name, path: 
         return wa + ' ' + a.d + ' ' + MN[a.m].slice(0, 3);
       }
       function upcoming(o) {
-        if ((o.show || 'yes').toLowerCase() === 'no' || /cancel/i.test(o.status || '')) return false;
+        if ((o.show || 'yes').toLowerCase() === 'no' || /cancel|time to confirm/i.test(o.status || '')) return false;   // 'Time to confirm' rows stay hidden until a time is set
         var e = ymd(o.end) || ymd(o.date); if (!e) return false;
         var n = new Date(Date.now() + IST * 60000), today = Date.UTC(n.getUTCFullYear(), n.getUTCMonth(), n.getUTCDate());
         var last = Date.UTC(e.y, e.m, e.d);

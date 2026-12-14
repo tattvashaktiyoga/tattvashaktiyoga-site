@@ -1,8 +1,11 @@
 ---
+import { personSchemas } from '../data/schema.js';
 import Base from '../layouts/Base.astro';
 import { teachers } from '../data/teachers.js';
+const SITE = (Astro.site ? Astro.site.href : 'https://tattvashaktiyoga.com/').replace(/\/?$/, '/');
+const schema = personSchemas(teachers, SITE);
 ---
-<Base title="Teachers · Tattva Shakti Yoga" description="Meet the teachers of Tattva Shakti Yoga: disciples in the Guru–Shishya Parampara who teach live, in small groups, in India and the US." active="/teachers/">
+<Base schema={schema} title="Teachers · Tattva Shakti Yoga" description="Meet the teachers of Tattva Shakti Yoga: disciples in the Guru–Shishya Parampara who teach live, in small groups, in India and the US." active="/teachers/">
   <main class="wrap page teachers">
     <div class="kicker">A family of teachers</div>
     <h1>Our teachers</h1>

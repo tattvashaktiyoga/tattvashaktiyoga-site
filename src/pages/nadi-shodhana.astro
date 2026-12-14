@@ -3,6 +3,9 @@ import Base from '../layouts/Base.astro';
 import { site } from '../data/site.js';
 import { testimonials } from '../data/testimonials.js';
 import StickyCta from '../components/StickyCta.astro';
+import { eventSchemas } from '../data/schema.js';
+const SITE = (Astro.site ? Astro.site.href : 'https://tattvashaktiyoga.com/').replace(/\/?$/, '/');
+const schema = eventSchemas('nadi-shodhana', 'Nadi Shodhana · The Healing Breath', SITE, '/nadi-shodhana/', 0);
 const heal = site.forms.heal;
 const register = site.registration.heal.path;   // on-site form (was the HEAL Google Form)
 const feats = testimonials.filter(x => x.tag === 'nadi-shodhana').slice(0, 2);
@@ -14,7 +17,7 @@ const workshops = [
   { title: "Nadi Shodhana — The Healing Breath", date: "2027-01-31", when: "31 Jan 2027", time: "7:00 PM IST" }
 ];
 ---
-<Base title="Nadi Shodhana — The Healing Breath · Tattva Shakti Yoga" description="Learn Nadi Shodhana, the yogic cleansing breath — a FREE workshop from Tattva Shakti Yoga, taught in an authentic Tantra lineage." bodyClass="theme-heal" active="/offerings/" ogImage="/assets/og/og-nadi.jpg" ogImageAlt="FREE Nadi Shodhana Workshop — The Healing Breath. Calm, sleep, health, clarity; rooted in the Yogic & Tantric traditions.">
+<Base schema={schema} title="Nadi Shodhana — The Healing Breath · Tattva Shakti Yoga" description="Learn Nadi Shodhana, the yogic cleansing breath — a FREE workshop from Tattva Shakti Yoga, taught in an authentic Tantra lineage." bodyClass="theme-heal" active="/offerings/" ogImage="/assets/og/og-nadi.jpg" ogImageAlt="FREE Nadi Shodhana Workshop — The Healing Breath. Calm, sleep, health, clarity; rooted in the Yogic & Tantric traditions.">
   <main class="wrap page">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/offerings/">Offerings</a> <span aria-hidden="true">›</span> <a href="/offerings/#workshops">Workshops</a> <span aria-hidden="true">›</span> <span aria-current="page">Nadi Shodhana</span></nav>
     <div class="kicker">The Healing Breath</div>

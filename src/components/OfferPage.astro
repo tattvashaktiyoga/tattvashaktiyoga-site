@@ -16,7 +16,7 @@ const price = free ? 'FREE' : '₹' + offer.inr.toLocaleString('en-IN') + ' / $'
 const facts = [
   ['Length', offer.len],
   course ? ['Schedule', offer.sched] : ['How often', offer.often],
-  ['Fee', price + (offer.alt ? ' ' + offer.alt : '')],
+  ['Contribution', price + (offer.alt ? ' ' + offer.alt : '')],
   course && offer.who ? ['Who can join', offer.who] : null
 ].filter(Boolean);
 const title = offer.name.replace(' · FREE intro', ' intro');
@@ -83,7 +83,7 @@ const title = offer.name.replace(' · FREE intro', ' intro');
       </div>
       <div class="card reg-main">
         <h3>{free ? 'Register FREE' : 'Register your interest'}</h3>
-        {!free && <p class="small">We'll confirm the dates, the fee and the next steps with you on WhatsApp.</p>}
+        {!free && <p class="small">We'll confirm the dates, the contribution and the next steps with you on WhatsApp.</p>}
         <RegisterForm type={type} offer={{ slug: offer.slug, name: title, kind: offer.kind }} next={d.next} withCode={!free}
           button={course ? 'Register for the course →' : 'Register →'} />
       </div>

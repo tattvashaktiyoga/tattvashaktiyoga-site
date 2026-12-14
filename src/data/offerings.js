@@ -14,7 +14,7 @@ export const promise = [
 
 // Times as IANA zone + local hour/minute so the page can show each visitor their own time.
 export const slots = [
-  { key: "india", name: "India morning", days: "Mon · Wed · Fri", tz: "Asia/Kolkata", h: 6, m: 0, label: "6:00 AM IST", lang: "Hinglish", suits: "Also suits US evenings (the day before)" },
+  { key: "india", name: "India morning", days: "Mon · Wed · Fri", tz: "Asia/Kolkata", h: 6, m: 0, label: "6:00 AM IST", lang: "", suits: "Also suits US evenings (the day before)" },
   { key: "us", name: "US morning", days: "Mon · Wed · Fri", tz: "America/New_York", h: 7, m: 0, label: "7:00 AM US Eastern", lang: "English", suits: "Also suits India evenings and UAE afternoons" }
 ];
 
@@ -51,7 +51,7 @@ export const workshops = [
 export const specialsIntro = "From time to time, Tattva Shakti Yoga brings you special sessions to deepen your practice and keep step with the yogic calendar: full moons, festivals and seasonal practices from our lineage.";
 export const specials = [
   { name: "Moon Meditation", when: "On selected full-moon days", len: "30 min", who: "FREE and open to all" },
-  { name: "Pancha Tattva Dharana Kriya", when: "Once in 3 months", len: "45 min", who: "FREE for members, students and alumni; newcomers at a nominal fee" }
+  { name: "Pancha Tattva Dharana Kriya", when: "Once in 3 months", len: "45 min", who: "FREE for members, students and alumni; newcomers at a nominal contribution" }
 ];
 
 // page = its own info page, where one exists · slug = the registration page /register/<slug>/ (Nadi Shodhana keeps /nadi-shodhana/register/)

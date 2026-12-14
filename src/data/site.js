@@ -23,7 +23,7 @@ export const site = {
   // Built-in fallback for the weekly timetable (the sheet's Schedule tab overrides it live).
   // key must match the Key column in the sheet. was = regular price in ₹/month (blank = no strike-through).
   schedule: [
-    { key: "morning", name: "Morning sessions (Hinglish)", days: "Mon, Wed & Fri", time: "6:00–7:00 AM IST", was: 2000, now: "FREE", show: true },
+    { key: "morning", name: "Morning sessions", days: "Mon, Wed & Fri", time: "6:00–7:00 AM IST", was: 2000, now: "FREE", show: true },
     { key: "evening", name: "Sunday evening (English)",    days: "Sunday",         time: "5:30 PM IST",      was: 1000, now: "FREE", show: true }
   ],
   // New-site calendar: published CSV of the "TSY Calendar" tab of the YS Events sheet. Blank = the built-in copy in src/data/calendar.js.
@@ -73,8 +73,8 @@ export const site = {
   },
 
   contact: {
-    general: "yogashakti@ashishanant.com",
-    workshops: "workshops@ashishanant.com"
+    general: "namaste@tattvashaktiyoga.com",
+    workshops: "namaste@tattvashaktiyoga.com"
   },
   // The WhatsApp Community is the ANNOUNCEMENTS group only. It does NOT enrol anyone
   // in a specific session/workshop — those have their own sub-groups, entered via registration.

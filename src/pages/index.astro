@@ -45,7 +45,7 @@ const eventsUrl = site.eventsCsvUrl || '';
           ))}
         </div>
         {site.tsyHeroVideo && (
-          <video class="th-video" id="heroVid" muted playsinline preload="auto" poster={site.tsyHeroPoster || ''} aria-hidden="true">
+          <video class="th-video" id="heroVid" muted playsinline preload="metadata" poster={site.tsyHeroPoster || ''} aria-hidden="true">
             <source src={site.tsyHeroVideo} type="video/mp4" />
           </video>
         )}
@@ -97,7 +97,7 @@ const eventsUrl = site.eventsCsvUrl || '';
           </li>
         ))}
       </ol>
-      <div class="cta-row"><a class="btn" href="/offerings/">See all offerings and prices →</a></div>
+      <div class="cta-row"><a class="btn" href="/offerings/">See all offerings and contributions →</a></div>
     </div>
   </section>
 
@@ -142,7 +142,7 @@ const eventsUrl = site.eventsCsvUrl || '';
             {homeTestimonials.map((t) => (
               <div class="tcard">
                 <div class="q">“{t.quote}”</div>
-                <div class="who">{t.photo ? (<img src={t.photo} alt={t.name} />) : (<span class="avatar" aria-hidden="true">{t.name.charAt(0)}</span>)}<div><b>{t.name}</b><span>{t.place}</span></div></div>
+                <div class="who">{t.photo ? (<img src={t.photo} alt={t.name} />) : (<span class="avatar" aria-hidden="true">{t.name.charAt(0)}</span>)}<div><b>{t.name}</b><span>{t.place}{t.tag === "nadi-shodhana" ? " · Nadi Shodhana workshop" : t.tag === "sessions" ? " · Live yoga classes" : ""}</span></div></div>
               </div>
             ))}
           </div>
@@ -172,6 +172,7 @@ const eventsUrl = site.eventsCsvUrl || '';
       var v = document.getElementById('heroVid'), m = v && v.parentNode;
       if (!v) return;
       if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { v.remove(); return; }
+      var c = navigator.connection; if (c && (c.saveData || /(^|-)2g|3g/.test(c.effectiveType || ''))) { v.remove(); return; }   // data saver or slow network: show the wheel straight away
       m.classList.add('playing');
       function done() { v.classList.add('done'); m.classList.remove('playing'); setTimeout(function () { v.remove(); }, 1400); }
       v.addEventListener('ended', done); v.addEventListener('error', done, true);

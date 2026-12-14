@@ -110,7 +110,7 @@ const fallback = heal ? [] : slots.map((s) => ({ name: 'Pancha Tattva Yoga · ' 
       var today = istParts(new Date()), best = null;
       rows.forEach(function (r) {
         if (slugFor(r.title) !== offerSlug) return;
-        var st = (r.status || '').toLowerCase(); if (st === 'cancelled' || st === 'canceled') return;
+        var st = (r.status || '').toLowerCase(); if (st === 'cancelled' || st === 'canceled' || st.indexOf('time to confirm') > -1) return;
         if ((r.show || 'yes').toLowerCase() === 'no') return;
         var m = String(r.date).match(/^(\d{4})-(\d{2})-(\d{2})$/); if (!m) return;
         var y = +m[1], mo = +m[2] - 1, d = +m[3];

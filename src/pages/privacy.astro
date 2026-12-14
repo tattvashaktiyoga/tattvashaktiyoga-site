@@ -1,23 +1,73 @@
 ---
+// Privacy note, rewritten 14 Dec 2026 with India's DPDP Act 2023 / DPDP Rules 2025 in mind (plain-language notice).
+// Have the Trust review it before go-live. Not legal advice.
 import Base from '../layouts/Base.astro';
+import { site } from '../data/site.js';
+const updated = "14 December 2026";
+const mail = site.contact.general;
 ---
-<Base title="Privacy · Tattva Shakti Yoga" description="How Tattva Shakti Yoga collects, uses and protects your data, cookies and analytics, in line with India's DPDP Act.">
+<Base title="Privacy · Tattva Shakti Yoga" description="How Tattva Shakti Yoga collects, uses and protects your personal data, and your rights under India's DPDP Act.">
   <main class="wrap page">
     <div class="kicker">Privacy</div>
     <h1>Privacy note</h1>
-    <p>We keep this simple. This site uses cookies for analytics and to measure our ads, and only if you accept. Declining is completely fine — the site works the same either way.</p>
+    <p class="lead">We collect only what we need to teach you and keep you informed, and we never sell it.</p>
+    <p class="note">Last updated: {updated}</p>
+
+    <h2>Who we are</h2>
+    <p>Tattva Shakti Yoga is an initiative under <b>The Shakti Multiversity Trust</b>, a non-profit organization. The Trust decides how your personal data is used (in the words of India's Digital Personal Data Protection Act, it is the "Data Fiduciary"). You can reach us at <a href={`mailto:${mail}`} style="color:var(--teal)">{mail}</a>.</p>
 
     <h2>What we collect</h2>
-    <p>If you accept, we record usage (which pages are visited, which links are tapped, and the channel you came from) to understand what's helpful. We do not sell data, and there is no advertising on this site.</p>
+    <ul class="rlist">
+      <li><b>When you register</b> for a class, workshop or course: your name, WhatsApp number, and, if you choose to share them, your email, age range, city, what brings you to yoga, and any health conditions you want your teacher to know about.</li>
+      <li><b>When you ask for the Yogic Breathing Guide:</b> your name, email and WhatsApp number.</li>
+      <li><b>When you message us</b> on WhatsApp or email: what you write to us.</li>
+      <li><b>When you use the site,</b> only if you accept cookies: which pages you visit, which links you tap, and the channel you came from (for example, Instagram).</li>
+    </ul>
+    <p>The Stress Check and Guna Check run in your browser. Your answers are not sent to us.</p>
 
-    <h2>Tools we use</h2>
-    <p><strong>Google Analytics</strong> helps us see which pages are useful. <strong>Meta Pixel</strong> (from Meta, the company behind Facebook and Instagram) tells us when someone who saw our post or ad visits the site or signs up, so we can show our sessions to people who may find them helpful and spend less on ads that don't work. Both load only after you tap "Yes, that's fine" on the cookie banner. We do not send your name, phone number or email to Meta or Google. You can change your choice any time by clearing this site's data in your browser.</p>
+    <h2>Why we use it</h2>
+    <ul class="rlist">
+      <li>To send you joining details, reminders and the Breathing Guide, and to add you to the WhatsApp group for what you registered for.</li>
+      <li>So your teacher can keep you safe and adapt the practice, if you share a health condition.</li>
+      <li>To confirm a code you enter and the contribution that applies.</li>
+      <li>To tell you about new dates and offerings, which you can stop at any time.</li>
+      <li>To understand what is helpful on the site and which posts or ads bring people here, only if you accept cookies.</li>
+    </ul>
+    <p>We use your data on the basis of your consent, which you give when you tick the box on a form or accept cookies. You can withdraw it at any time, as easily as you gave it.</p>
 
-    <h2>Forms &amp; sign-ups</h2>
-    <p>When you fill a form to join a session or workshop, the details you provide go only to us, to send you the session link and related information. You can ask us to delete your details at any time.</p>
+    <h2>Who handles it for us</h2>
+    <p>We use a few trusted services to run things. They process your data only on our behalf:</p>
+    <ul class="rlist">
+      <li><b>Google</b> (Workspace, Sheets and Apps Script) stores registrations and sends our emails; <b>Google Analytics</b> measures site use if you accept cookies.</li>
+      <li><b>Brevo</b> sends some of our emails.</li>
+      <li><b>WhatsApp</b> (Meta) for groups and messages, and <b>Zoom</b> for live classes.</li>
+      <li><b>Meta Pixel</b> (Facebook and Instagram) tells us when someone who saw our post or ad visits or signs up, only if you accept cookies. We do not send your name, phone number or email to Meta.</li>
+    </ul>
+    <p>Some of these services store data outside India, for example in the United States.</p>
 
-    <h2>Contact</h2>
-    <p>For any privacy request, reach out via any of the channels linked on the home page.</p>
+    <h2>How long we keep it</h2>
+    <p>We keep your details while you take part in our classes or workshops, and for up to 2 years after your last contact with us, so we can let you know about new dates. After that we delete them, or earlier if you ask. Health notes are deleted when you stop practising with us.</p>
 
+    <h2>Your rights</h2>
+    <ul class="rlist">
+      <li>Ask what personal data we hold about you and how we use it.</li>
+      <li>Ask us to correct, update or delete it.</li>
+      <li>Withdraw your consent, or stop updates (just reply "STOP" on WhatsApp).</li>
+      <li>Name someone to exercise these rights for you if you are unable to.</li>
+      <li>Raise a concern with us; if we do not resolve it, you can approach the Data Protection Board of India.</li>
+    </ul>
+    <p>Write to <a href={`mailto:${mail}`} style="color:var(--teal)">{mail}</a> with "Privacy" in the subject. We will reply within 7 days and resolve your request as soon as we can.</p>
+
+    <h2>Cookies</h2>
+    <p>The site uses cookies for analytics and ad measurement only if you tap "Yes, that's fine" on the banner. Declining is completely fine; the site works the same either way. To change your choice, clear this site's data in your browser.</p>
+
+    <h2>Children</h2>
+    <p>Our offerings are for adults. Anyone under 18 may join only with a parent or guardian, who registers and consents for them.</p>
+
+    <h2>Keeping it safe</h2>
+    <p>Access to your details is limited to the teachers and volunteers who need it to run your class. If a breach ever affects your data, we will tell you and the Data Protection Board as the law requires.</p>
+
+    <h2>Changes</h2>
+    <p>If we change this note, we will update the date above and, for any important change, let you know.</p>
   </main>
 </Base>

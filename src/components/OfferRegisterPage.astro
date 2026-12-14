@@ -16,7 +16,7 @@ const teacher = 'A family of teachers, disciples of Ma Shakti Devpriya Anandnath
 const facts = [
   ['Length', offer.len],
   course ? ['Schedule', offer.sched] : ['How often', offer.often],
-  ['Fee', price + (offer.alt ? ' ' + offer.alt : '')],
+  ['Contribution', price + (offer.alt ? ' ' + offer.alt : '')],
   course && offer.who ? ['Who it is for', offer.who] : null
 ].filter(Boolean);
 ---
@@ -26,7 +26,7 @@ const facts = [
     <h1>{free ? 'Register FREE: ' : 'Register: '}{offer.name}</h1>
     <p class="lead">{offer.what || (course ? 'A course of ' + offer.len + ', taught live in a small group.' : '')} {free
       ? 'Just your name and WhatsApp number: the joining link is shared in the WhatsApp group before the session.'
-      : "Register your interest now. We'll confirm the dates, the fee and the next steps with you on WhatsApp."}</p>
+      : "Register your interest now. We'll confirm the dates, the contribution and the next steps with you on WhatsApp."}</p>
     <div class="next-bar" data-next-card hidden>
       <span><b>{course ? 'Next batch' : 'Next workshop'}:</b> <span data-next-date></span></span>
       <span class="next-rel" data-next-rel></span>

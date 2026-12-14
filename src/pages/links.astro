@@ -31,7 +31,7 @@ const groups = [
   { title: "Awaken", note: "Retreats and learning with the Masters", items: path[3].items }
 ];
 const more = [
-  { label: "All offerings and prices", sub: "Dates, timings and contributions", href: "/offerings/", icon: "calendar" },
+  { label: "All offerings and contributions", sub: "Dates, timings and how to join", href: "/offerings/", icon: "calendar" },
   { label: "Meet our teachers", sub: "A family of teachers in a living lineage", href: "/teachers/", icon: "user" },
   { label: "Message us on WhatsApp", sub: "Quick questions welcome", href: site.whatsappDirect, icon: "chat", external: true }
 ];
@@ -43,7 +43,7 @@ const linkFor = (title, reg) => { const t = norm(title); const hit = wsLinks.fin
 const MN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], WD = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 const fmt = (iso, time) => { const [y, m, d] = iso.split('-').map(Number); const u = new Date(Date.UTC(y, m - 1, d)); return WD[u.getUTCDay()] + ' ' + d + ' ' + MN[m - 1] + (time ? ' · ' + time.replace(':00 ', ' ') : ''); };
 const todayIso = new Date(Date.now() + 330 * 60000).toISOString().slice(0, 10);
-const fb = calFallback.filter((r) => /workshop/i.test(r.type) && /^y/i.test(r.show || 'yes') && !/cancel/i.test(r.status) && r.date >= todayIso).sort((a, b) => a.date.localeCompare(b.date))[0];
+const fb = calFallback.filter((r) => /workshop/i.test(r.type) && /^y/i.test(r.show || 'yes') && !/cancel|time to confirm/i.test(r.status) && r.date >= todayIso).sort((a, b) => a.date.localeCompare(b.date))[0];
 const nextWorkshop = fb
   ? { title: fb.title, when: fmt(fb.date, fb.time), price: fb.price || 'FREE', href: linkFor(fb.title, fb.register) }
   : { title: 'Live workshops', when: 'See the next date', price: '', href: '/calendar/' };
@@ -241,7 +241,7 @@ const calUrl = site.calendarCsvUrl || '';
           var d = col(r, 'date'); if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || d < todayIso) return;
           if (!/workshop/i.test(col(r, 'type'))) return;
           if (col(r, 'show on site') && !/^y/i.test(col(r, 'show on site'))) return;
-          if (/cancel/i.test(col(r, 'status'))) return;
+          if (/cancel|time to confirm/i.test(col(r, 'status'))) return;   // hidden until a time is set
           if (!best || d < best.d) best = { d: d, title: col(r, 'title'), time: col(r, 'time'), price: col(r, 'price'), reg: col(r, 'register') };
         });
         if (!best || !best.title) return;

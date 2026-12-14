@@ -4,6 +4,17 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { site } from '../data/site.js';
 const SITE = (Astro.site ? Astro.site.href : "https://tattvashaktiyoga.com/").replace(/\/?$/, "/");
+const {
+  title = "Tattva Shakti Yoga",
+  description = "Tattva Shakti Yoga: authentic Yoga, Pranayama and Tantra, taught live in small groups by a family of teachers. Start with a FREE class.",
+  bodyClass = "",
+  active = "",
+  ogImage: ogImageIn = "/assets/brand/og-tattva-shakti-yoga.jpg",
+  ogImageAlt = "Tattva Shakti Yoga: Yoga, Pranayama and Tantra in the Guru–Shishya Parampara, taught live.",
+  noindex = false,
+  canonicalPath = null,
+  schema = []
+} = Astro.props;
 const jsonld = JSON.stringify({
   "@context": "https://schema.org",
   "@graph": [
@@ -12,7 +23,8 @@ const jsonld = JSON.stringify({
       "@id": SITE + "#org",
       "name": "Tattva Shakti Yoga",
       "url": SITE,
-      "logo": SITE + "assets/brand/emblem-maroon-760.png",
+      "alternateName": "Tattva Shakti Yoga, an initiative under The Shakti Multiversity Trust",
+      "logo": SITE + "assets/brand/emblem-512.png",
       "email": site.contact.general,
       "sameAs": site.socials.map((s) => s.href)
     },
@@ -22,18 +34,12 @@ const jsonld = JSON.stringify({
       "url": SITE,
       "name": "Tattva Shakti Yoga",
       "publisher": { "@id": SITE + "#org" }
-    }
+    },
+    ...schema
   ]
 });
-const {
-  title = "Tattva Shakti Yoga",
-  description = "Tattva Shakti Yoga: authentic Yoga, Pranayama and Tantra, taught live in small groups by a family of teachers. Start with a FREE class.",
-  bodyClass = "",
-  active = "",
-  ogImage: ogImageIn = "/assets/brand/og-tattva-shakti-yoga.jpg",
-  ogImageAlt = "Tattva Shakti Yoga: Yoga, Pranayama and Tantra in the Guru–Shishya Parampara, taught live."
-} = Astro.props;
-const canonical = new URL(Astro.url.pathname, Astro.site).href;
+
+const canonical = new URL(canonicalPath || Astro.url.pathname, Astro.site).href;
 // Share images: pass a site path ("/assets/og/og-nadi.jpg"); it becomes a full URL on the current domain.
 const ogImage = /^https?:/.test(ogImageIn) ? ogImageIn : new URL(ogImageIn.replace(/^\//, ''), Astro.site || 'https://tattvashaktiyoga.com/').href;
 ---
@@ -45,6 +51,7 @@ const ogImage = /^https?:/.test(ogImageIn) ? ogImageIn : new URL(ogImageIn.repla
   <title>{title}</title>
   <meta name="description" content={description} />
   <link rel="canonical" href={canonical} />
+  {noindex && <meta name="robots" content="noindex, follow" />}
   <script type="application/ld+json" set:html={jsonld} />
   <meta property="og:type" content="website" />
   <meta property="og:title" content={title} />

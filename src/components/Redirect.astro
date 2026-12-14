@@ -4,7 +4,7 @@
 import Base from '../layouts/Base.astro';
 const { to = '/', label = 'Continue' } = Astro.props;
 ---
-<Base title="Moved · Tattva Shakti Yoga" description="This page has moved.">
+<Base title="Moved · Tattva Shakti Yoga" description="This page has moved." noindex={true} canonicalPath={to.split(/[?#]/)[0]}>
   <main class="wrap page">
     <h1>This page has moved</h1>
     <p class="hero-tag">You are being taken to the new page. If nothing happens, <a id="moved" href={to} style="color:var(--maroon)">{label}</a>.</p>

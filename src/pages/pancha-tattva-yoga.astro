@@ -54,7 +54,7 @@ const why = [
         {slots.map((s) => (
           <div class="card pty-slot">
             <h3>{s.name}</h3>
-            <div class="chips"><span class="chip teal">{s.label}</span><span class="chip teal">{s.days}</span><span class="chip teal">{s.lang}</span></div>
+            <div class="chips"><span class="chip teal">{s.label}</span><span class="chip teal">{s.days}</span>{s.lang && <span class="chip teal">{s.lang}</span>}</div>
             <p class="small">{s.suits}</p>
           </div>
         ))}

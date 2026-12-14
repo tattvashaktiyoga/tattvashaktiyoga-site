@@ -4,6 +4,7 @@ import Base from '../../layouts/Base.astro';
 import OfferPage from '../../components/OfferPage.astro';
 import { courses } from '../../data/offerings.js';
 import { details } from '../../data/offerDetails.js';
+import { courseSchema } from '../../data/schema.js';
 export function getStaticPaths() {
   return courses.filter((o) => o.slug && details[o.slug]).map((o) => ({ params: { slug: o.slug }, props: { o: { ...o, kind: 'course' } } }));
 }
@@ -11,7 +12,9 @@ const { o } = Astro.props;
 const name = o.name.replace(' · FREE intro', ' intro');
 const title = (o.inr ? '' : 'FREE ') + name + ' · Tattva Shakti Yoga';
 const description = (details[o.slug].writeup || o.what).replace(/<[^>]+>/g, '').split('. ').slice(0, 2).join('. ').slice(0, 155);
+const SITE = (Astro.site ? Astro.site.href : 'https://tattvashaktiyoga.com/').replace(/\/?$/, '/');
+const schema = [courseSchema(o, SITE, '/courses/' + o.slug + '/')];
 ---
-<Base title={title} description={description} active="/offerings/" ogImage="/assets/og/og-class.jpg" ogImageAlt={name + ' · Tattva Shakti Yoga'}>
+<Base schema={schema} title={title} description={description} active="/offerings/" ogImage="/assets/og/og-class.jpg" ogImageAlt={name + ' · Tattva Shakti Yoga'}>
   <OfferPage offer={o} />
 </Base>

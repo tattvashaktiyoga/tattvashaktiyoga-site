@@ -7,11 +7,12 @@ import { testimonials } from '../data/testimonials.js';
     <div class="kicker">In their words</div>
     <h1>Testimonials</h1>
     <p class="hero-tag">A few words from practitioners around the world.</p>
+    <p class="note">Many of our students began when these classes ran as <i>Yoga Shakti with Ashish Anant</i>. The same teaching, in the same lineage, now continues as Tattva Shakti Yoga, with a larger family of teachers.</p>
 
     {testimonials.map((t) => (
       <div class="tcard">
         <div class="q">“{t.quote}”</div>
-        <div class="who">{t.photo ? (<img src={t.photo} alt={t.name} />) : (<span class="avatar" aria-hidden="true">{t.name.charAt(0)}</span>)}<div><b>{t.name}</b><span>{t.place}</span></div></div>
+        <div class="who">{t.photo ? (<img src={t.photo} alt={t.name} />) : (<span class="avatar" aria-hidden="true">{t.name.charAt(0)}</span>)}<div><b>{t.name}</b><span>{t.place}{t.tag === "nadi-shodhana" ? " · Nadi Shodhana workshop" : t.tag === "sessions" ? " · Live yoga classes" : ""}</span></div></div>
       </div>
     ))}
 
