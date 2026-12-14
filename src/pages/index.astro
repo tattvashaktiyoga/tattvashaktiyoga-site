@@ -92,7 +92,7 @@ const eventsUrl = site.eventsCsvUrl || '';
               <span class="snum">{i + 1}</span>
               <span class="sstep">{s.step}</span>
               <b class="sname">{s.name}</b>
-              <span class="sgain">{s.gain.join(' · ')}</span>
+              <span class="sgain">{s.gain.map((g) => <span class="sg">{g}</span>)}</span>
             </a>
           </li>
         ))}
@@ -357,4 +357,5 @@ const eventsUrl = site.eventsCsvUrl || '';
   .endband p { font-size: 16px; color: #F3E6D3; margin: 0; line-height: 1.6; }
   .th-cta.center { justify-content: center; }
   .signoff { margin-top: 22px; letter-spacing: .16em; font-size: 13px; color: #E3C77E; }
+  .sgain .sg { display: block; } .sgain .sg::before { content: '✓ '; color: var(--gold); }
 </style>

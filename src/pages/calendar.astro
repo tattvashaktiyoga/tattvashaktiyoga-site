@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { site } from '../data/site.js';
 import { calendar } from '../data/calendar.js';
-import { workshops, courses, registerPath } from '../data/offerings.js';
+import { workshops, courses, registerPath, laterNames } from '../data/offerings.js';
 // Calendar of classes, workshops, courses and special days.
 // Source: the "TSY Calendar" tab of the YS Events sheet (site.calendarCsvUrl). Built-in copy = src/data/calendar.js.
 // Past rows hide themselves; rows with "Show on site" = No never appear. The internal "last Sunday" rule is never shown.
@@ -33,7 +33,7 @@ const offerLinks = [...workshops, ...courses].map((o) => ({ name: o.name, path: 
     </div>
   </main>
 
-  <script define:vars={{ csvUrl, fallback, offerLinks }}>
+  <script define:vars={{ csvUrl, fallback, offerLinks, laterNames }}>
     (function () {
       var box = document.getElementById('cal'), none = document.getElementById('calNone');
       var IST = 330, filter = 'all', rows = [];
@@ -70,6 +70,7 @@ const offerLinks = [...workshops, ...courses].map((o) => ({ name: o.name, path: 
       }
       function upcoming(o) {
         if ((o.show || 'yes').toLowerCase() === 'no' || /cancel|time to confirm/i.test(o.status || '')) return false;   // 'Time to confirm' rows stay hidden until a time is set
+        var tn = norm(o.title); if (laterNames.some(function (n) { return tn.indexOf(norm(n)) === 0; })) return false;   // offerings kept for later
         var e = ymd(o.end) || ymd(o.date); if (!e) return false;
         var n = new Date(Date.now() + IST * 60000), today = Date.UTC(n.getUTCFullYear(), n.getUTCMonth(), n.getUTCDate());
         var last = Date.UTC(e.y, e.m, e.d);

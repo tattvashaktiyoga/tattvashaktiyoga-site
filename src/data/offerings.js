@@ -41,8 +41,8 @@ export const founding = { inr: 799, usd: 12, months: 3, window: "15 Jan – 14 F
 export const workshops = [
   { slug: "the-breath", name: "Breathe Better, Live Better", aka: ["The Breath"], len: "1 hr", inr: null, usd: null, often: "Every 2 months", what: "How breathing works, why it shapes stress, sleep and focus, and Yogic Breathing taught and practised in full.", next: "Leads to the Nadi Shodhana workshop, a Pancha Tattva Yoga (Basic) trial, and Swara Yoga with the Masters.", href: "/workshops/the-breath/" },
   { slug: "nadi-shodhana", page: "/nadi-shodhana/", name: "Nadi Shodhana · The Healing Breath", len: "1 hr", inr: null, usd: null, often: "Every 2 months", what: "The classical alternate-nostril breath: the Nadis, the mudra, the technique, the practice and the cautions.", next: "Leads to the Pranayama and Chanting course.", href: "/nadi-shodhana/register/" },
-  { slug: "yoga-nidra", name: "Yoga Nidra", len: "45 min", inr: null, usd: null, often: "Monthly", what: "Guided yogic sleep for deep rest and a quieter mind.", next: "Leads to the Pancha Tattva Yoga Nidra and the Stress Relief course.", href: "/workshops/yoga-nidra/" },
-  { slug: "women-wellness-awareness", name: "Women Wellness Awareness", len: "1 hr", inr: null, usd: null, often: "Every 2 months", what: "Awareness of women's health through the stages of life, with gentle practices.", next: "Leads to the Women Wellness course.", href: "/workshops/women-wellness-awareness/" },
+  { slug: "yoga-nidra", later: true, name: "Yoga Nidra", len: "45 min", inr: null, usd: null, often: "Monthly", what: "Guided yogic sleep for deep rest and a quieter mind.", next: "Leads to the Pancha Tattva Yoga Nidra and the Stress Relief course.", href: "/workshops/yoga-nidra/" },
+  { slug: "women-wellness-awareness", later: true, name: "Women Wellness Awareness", len: "1 hr", inr: null, usd: null, often: "Every 2 months", what: "Awareness of women's health through the stages of life, with gentle practices.", next: "Leads to the Women Wellness course.", href: "/workshops/women-wellness-awareness/" },
   { slug: "stress-relief-intro", name: "Stress Relief · FREE intro", len: "About 1 hr", inr: null, usd: null, often: "New dates on the calendar", what: "How stress starts in the mind and shows in the breath and body, with three simple practices to calm it.", next: "Leads to the Stress Relief course.", href: "/workshops/stress-relief-intro/" },
   { slug: "pancha-mahabhuta-shakti-kriya", page: "/pancha-mahabhuta-shakti-kriya/", name: "Pancha Mahabhuta Shakti Kriya", len: "2 × 2 hrs, one weekend", inr: 1100, usd: 15, often: "Monthly", what: "Practices to balance the five elements, earth, water, fire, air and space, in body and mind.", next: "Open to all; leads to Tattva Shakti Vigyaan with the Masters, 1:1 guidance and retreats.", href: "/register/pancha-mahabhuta-shakti-kriya/" }
 ];
@@ -58,9 +58,9 @@ export const specials = [
 export const courses = [
   { slug: "pranayama-and-chanting", href: "/courses/pranayama-and-chanting/", name: "Pranayama and Chanting", len: "2 months", sched: "Mon · Wed · Fri, 7:00–7:30 AM IST", tz: "Asia/Kolkata", h: 7, m: 0, inr: 2000, usd: 27, alt: "or ₹1,100 / $15 a month", who: "Only for those who have learnt Nadi Shodhana with us" },
   { slug: "pancha-tattva-yoga-intermediate", href: "/courses/pancha-tattva-yoga-intermediate/", name: "Pancha Tattva Yoga (Intermediate)", len: "2 months", sched: "Weekends", inr: 2000, usd: 27, alt: "or ₹1,100 / $15 a month", who: "Open: the next step after Pancha Tattva Yoga (Basic), leading to Pancha Mahabhuta Shakti Kriya and Tattva Shakti Vigyaan" },
-  { slug: "women-wellness", href: "/courses/women-wellness/", name: "Women Wellness", len: "1 month", sched: "Weekends", inr: 1100, usd: 15, alt: "", who: "Women, after the FREE awareness workshop" },
+  { slug: "women-wellness", later: true, href: "/courses/women-wellness/", name: "Women Wellness", len: "1 month", sched: "Weekends", inr: 1100, usd: 15, alt: "", who: "Women, after the FREE awareness workshop" },
   { slug: "stress-relief", href: "/courses/stress-relief/", name: "Stress Relief", len: "1 month", sched: "Weekends", inr: 1100, usd: 15, alt: "", who: "Open to all" },
-  { slug: "pancha-tattva-yoga-nidra", href: "/courses/pancha-tattva-yoga-nidra/", name: "Pancha Tattva Yoga Nidra", len: "4 sessions of 45 min", sched: "Weekends", inr: 499, usd: 8, alt: "", who: "Open to all" }
+  { slug: "pancha-tattva-yoga-nidra", later: true, href: "/courses/pancha-tattva-yoga-nidra/", name: "Pancha Tattva Yoga Nidra", len: "4 sessions of 45 min", sched: "Weekends", inr: 499, usd: 8, alt: "", who: "Open to all" }
 ];
 
 export const personal = [
@@ -98,20 +98,24 @@ export const webinars = [
 // The offer ladder: what you practise and what you gain at each step (mirrors the doc's diagram).
 export const path = [
   { step: "FREE", name: "Discover", href: "#workshops",
-    items: [{ n: "Pancha Tattva Yoga · Trial class", href: "/sessions/register/" }, { n: "Breathe Better, Live Better", href: "/workshops/the-breath/" }, { n: "Nadi Shodhana", href: "/nadi-shodhana/" }, { n: "Yoga Nidra", href: "/workshops/yoga-nidra/" }, { n: "Women Wellness talk", href: "/workshops/women-wellness-awareness/" }, { n: "Stress Relief intro", href: "/workshops/stress-relief-intro/" }],
-    gain: ["Calmer breath", "A first take-away practice", "A feel for our teaching"] },
+    items: [{ n: "Pancha Tattva Yoga · Trial class", href: "/sessions/register/" }, { n: "Breathe Better, Live Better", href: "/workshops/the-breath/" }, { n: "Nadi Shodhana", href: "/nadi-shodhana/" }, { n: "Stress Relief intro", href: "/workshops/stress-relief-intro/" }],
+    gain: ["Calmer breath", "A take-away practice", "A feel for our teaching"] },
   { step: "Regular practice", name: "Practise", href: "#classes",
-    items: [{ n: "Pancha Tattva Yoga (Basic)", href: "/pancha-tattva-yoga/" }, { n: "Pranayama and Chanting", href: "/courses/pranayama-and-chanting/" }, { n: "Women Wellness", href: "/courses/women-wellness/" }, { n: "Stress Relief", href: "/courses/stress-relief/" }, { n: "Pancha Tattva Yoga Nidra", href: "/courses/pancha-tattva-yoga-nidra/" }],
-    gain: ["Regular practice", "Strength and flexibility", "Better sleep and a calmer mind", "Understanding of the Pancha Tattvas", "Stress: its causes and therapeutic practices"], main: true },
+    items: [{ n: "Pancha Tattva Yoga (Basic)", href: "/pancha-tattva-yoga/" }, { n: "Pranayama and Chanting", href: "/courses/pranayama-and-chanting/" }, { n: "Stress Relief", href: "/courses/stress-relief/" }],
+    gain: ["Regular practice", "Strength and flexibility", "Better sleep, calmer mind", "The Pancha Tattvas explained", "Tools for stress"], main: true },
   { step: "Deeper practice", name: "Deepen", href: "#courses",
     items: [{ n: "Pancha Tattva Yoga (Intermediate)", href: "/courses/pancha-tattva-yoga-intermediate/" }, { n: "Pancha Mahabhuta Shakti Kriya", href: "/pancha-mahabhuta-shakti-kriya/" }, { n: "1:1 and Yoga therapy", href: "/personal/" }],
-    gain: ["Regular practice", "Deeper understanding of the Pancha Tattvas in your physical and mental make-up", "Practice fitted to your make-up", "Lasting changes at the physical, mental and emotional planes"] },
+    gain: ["The Pancha Tattvas in your make-up", "Practice fitted to you", "Lasting change in body, mind and emotions"] },
   { step: "Sadhana", name: "Awaken", href: "#deeper",
     items: [{ n: "Pancha Tattva Yoga Retreats", href: "/retreats/" }, { n: "Swara Yoga · with the Masters", href: "https://shaktimultiversity.com/course/swar-yoga-basic", ext: true }, { n: "Tattva Shakti Vigyaan · with the Masters", href: "https://shaktimultiversity.com/course/tattva-shakti-vigyaan-first-initiation", ext: true }],
-    gain: ["Lifestyle changes and personal mastery through personal guidance", "The five elements brought into balance", "Deep rest in silence, nature and satsang", "Spiritual guidance from the Living Masters of an unbroken, sacred Guru lineage"] }
+    gain: ["Personal mastery, with guidance", "The five elements in balance", "Silence, nature and satsang", "Guidance from the Living Masters"] }
 ];
 
 // Courses with the Masters at Shakti Multiversity (chips in "Go deeper"; open their pages in a new tab)
+// Offerings marked later: true are kept for later (14 Dec 2026): not shown, no pages, not in the sitemap.
+export const live = (o) => !o.later;
+export const laterNames = [...workshops, ...courses].filter((o) => o.later).map((o) => o.name);
+
 export const mastersCourses = [
   { n: "Swara Yoga", href: "https://shaktimultiversity.com/course/swar-yoga-basic" },
   { n: "Tattva Shakti Vigyaan", href: "https://shaktimultiversity.com/course/tattva-shakti-vigyaan-first-initiation" }

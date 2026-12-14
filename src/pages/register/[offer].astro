@@ -10,7 +10,7 @@ export function getStaticPaths() {
   return [
     ...workshops.map((w) => ({ ...w, kind: 'workshop' })),
     ...courses.map((c) => ({ ...c, kind: 'course' }))
-  ].filter((o) => o.slug && o.slug !== 'nadi-shodhana')
+  ].filter((o) => o.slug && o.slug !== 'nadi-shodhana' && !o.later)
    .map((o) => ({ params: { offer: o.slug }, props: { o } }));
 }
 const { o } = Astro.props;

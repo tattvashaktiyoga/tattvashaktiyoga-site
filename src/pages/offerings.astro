@@ -2,12 +2,14 @@
 import Base from '../layouts/Base.astro';
 import { site } from '../data/site.js';
 import { teachers } from '../data/teachers.js';
-import { path, promise, workshops, specials, specialsIntro, courses, personal, retreats, retreatsWhy, mastersCourses } from '../data/offerings.js';
+import { path, promise, workshops as allWorkshops, specials, specialsIntro, courses as allCourses, personal, retreats, retreatsWhy, mastersCourses, live } from '../data/offerings.js';
 import { details } from '../data/offerDetails.js';
 // Chips for the two flagship workshops that have their own pages (others come from offerDetails.js)
 const extraChips = { 'nadi-shodhana': [['FREE','gold'],['Live online','teal'],['Step by step','teal'],['Calmer mind','rose'],['Balanced energy','rose']], 'pancha-mahabhuta-shakti-kriya': [['With the Masters','teal'],['Live online','teal'],['Five elements','rose'],['Deep cleansing','rose']] };
 const chipsFor = (slug) => ((details[slug] && details[slug].chips) || extraChips[slug] || []).filter(([t]) => t !== 'FREE').slice(0, 4);
 const book = '/sessions/register/';
+const workshops = allWorkshops.filter(live);
+const courses = allCourses.filter(live);
 const startWs = workshops.filter((w) => w.inr == null);
 const pc = courses.find((c) => c.slug === 'pranayama-and-chanting');
 const deepen = courses.filter((c) => c.slug !== 'pranayama-and-chanting');
@@ -54,7 +56,7 @@ const sections = [["path","Your path"],["classes","Classes"],["workshops","Works
                   <li><a class="rchip" href={x.href} {...(x.ext ? { target: "_blank", rel: "noopener" } : {})}><span>{x.n}{x.ext && <span class="sr-only"> (opens Shakti Multiversity in a new tab)</span>}</span><span class="rgo" aria-hidden="true">{x.ext ? '↗' : '›'}</span></a>{x.note && <small class="rnote">{x.note}</small>}</li>
                 ))}</ul>
                 <span class="rgain">You gain</span>
-                <p class="rgains1">{p.gain.join(' · ')}</p>
+                <ul class="rgl">{p.gain.map((g) => <li>{g}</li>)}</ul>
               </div>
             </li>
           ))}
@@ -376,5 +378,6 @@ const sections = [["path","Your path"],["classes","Classes"],["workshops","Works
     .tile em a { color: var(--maroon); }
     @media (max-width: 900px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 640px) { .orows, .tiles { grid-template-columns: minmax(0, 1fr); } }
+    .rgl { list-style: none; padding: 0; margin: 6px 0 0; } .rgl li { font-size: 13.5px; line-height: 1.45; padding: 2px 0 2px 14px; position: relative; } .rgl li::before { content: '✓'; position: absolute; left: 0; top: 2px; font-size: 11px; color: var(--gold); }
 </style>
 </Base>

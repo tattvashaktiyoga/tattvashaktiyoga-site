@@ -1,6 +1,6 @@
 ---
 import { site } from '../data/site.js';
-import { path, workshops, registerPath } from '../data/offerings.js';
+import { path, workshops, registerPath, laterNames } from '../data/offerings.js';
 import { calendar as calFallback } from '../data/calendar.js';
 import TattvaWheel from '../components/TattvaWheel.astro';
 const SOC = {
@@ -43,7 +43,8 @@ const linkFor = (title, reg) => { const t = norm(title); const hit = wsLinks.fin
 const MN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], WD = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 const fmt = (iso, time) => { const [y, m, d] = iso.split('-').map(Number); const u = new Date(Date.UTC(y, m - 1, d)); return WD[u.getUTCDay()] + ' ' + d + ' ' + MN[m - 1] + (time ? ' · ' + time.replace(':00 ', ' ') : ''); };
 const todayIso = new Date(Date.now() + 330 * 60000).toISOString().slice(0, 10);
-const fb = calFallback.filter((r) => /workshop/i.test(r.type) && /^y/i.test(r.show || 'yes') && !/cancel|time to confirm/i.test(r.status) && r.date >= todayIso).sort((a, b) => a.date.localeCompare(b.date))[0];
+const isLater = (t) => laterNames.some((n) => norm(t).startsWith(norm(n)));
+const fb = calFallback.filter((r) => !isLater(r.title) && /workshop/i.test(r.type) && /^y/i.test(r.show || 'yes') && !/cancel|time to confirm/i.test(r.status) && r.date >= todayIso).sort((a, b) => a.date.localeCompare(b.date))[0];
 const nextWorkshop = fb
   ? { title: fb.title, when: fmt(fb.date, fb.time), price: fb.price || 'FREE', href: linkFor(fb.title, fb.register) }
   : { title: 'Live workshops', when: 'See the next date', price: '', href: '/calendar/' };
@@ -218,7 +219,7 @@ const calUrl = site.calendarCsvUrl || '';
     })();
   </script>
 
-<script define:vars={{ calUrl, wsLinks, todayIso }}>
+<script define:vars={{ calUrl, wsLinks, todayIso, laterNames }}>
   // Live next workshop from the TSY Calendar tab (published CSV). Keeps the built-in text if anything fails.
   (function () {
     var box = document.querySelector('[data-next-ws]'); if (!box || !calUrl) return;
@@ -240,6 +241,7 @@ const calUrl = site.calendarCsvUrl || '';
         rows.slice(1).forEach(function (r) {
           var d = col(r, 'date'); if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || d < todayIso) return;
           if (!/workshop/i.test(col(r, 'type'))) return;
+          var tt = norm(col(r, 'title')); if (laterNames.some(function (n) { return tt.indexOf(norm(n)) === 0; })) return;
           if (col(r, 'show on site') && !/^y/i.test(col(r, 'show on site'))) return;
           if (/cancel|time to confirm/i.test(col(r, 'status'))) return;   // hidden until a time is set
           if (!best || d < best.d) best = { d: d, title: col(r, 'title'), time: col(r, 'time'), price: col(r, 'price'), reg: col(r, 'register') };

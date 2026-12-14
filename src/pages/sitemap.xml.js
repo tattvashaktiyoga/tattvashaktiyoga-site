@@ -9,6 +9,9 @@ export function GET({ site }) {
     .map((p) => (p === '/index/' ? '/' : p))
     // only Pancha Mahabhuta Shakti Kriya keeps a real /register/ page; the other /register/ and /sessions/ pages just forward (noindex)
     .concat(['/register/pancha-mahabhuta-shakti-kriya/'])
+    // one page per live workshop / course (dynamic routes are not in the file list)
+    .concat(workshops.filter((o) => !o.later && o.href && o.href.startsWith('/workshops/')).map((o) => o.href))
+    .concat(courses.filter((o) => !o.later && o.href).map((o) => o.href))
     .filter((p) => !SKIP.some((r) => r.test(p)));
   const uniq = [...new Set(paths)].sort();
   const pri = (p) => (p === '/' ? '1.0' : /^\/(offerings|nadi-shodhana|calendar|guide)\/$/.test(p) ? '0.9' : /^\/register\//.test(p) ? '0.6' : '0.7');

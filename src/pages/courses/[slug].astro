@@ -6,7 +6,7 @@ import { courses } from '../../data/offerings.js';
 import { details } from '../../data/offerDetails.js';
 import { courseSchema } from '../../data/schema.js';
 export function getStaticPaths() {
-  return courses.filter((o) => o.slug && details[o.slug]).map((o) => ({ params: { slug: o.slug }, props: { o: { ...o, kind: 'course' } } }));
+  return courses.filter((o) => o.slug && details[o.slug] && !o.later).map((o) => ({ params: { slug: o.slug }, props: { o: { ...o, kind: 'course' } } }));
 }
 const { o } = Astro.props;
 const name = o.name.replace(' · FREE intro', ' intro');
