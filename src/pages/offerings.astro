@@ -14,7 +14,7 @@ const deepen = courses.filter((c) => c.slug !== 'pranayama-and-chanting');
 const inr = (n) => '₹' + Number(n).toLocaleString('en-IN');
 const P = (o) => (o.inr == null ? null : { inr: o.inr, usd: o.usd });
 const photo = (first) => (teachers.find((t) => t.name.startsWith(first)) || {}).photo;
-const sections = [["path","Your path"],["start","Start here"],["classes","Classes"],["workshops","Workshops"],["courses","Courses"],["personal","1:1"],["retreats","Retreats"],["masters","Go deeper"],["corporate","Corporate"]];
+const sections = [["path","Your path"],["classes","Classes"],["workshops","Workshops"],["courses","Courses"],["deeper","1:1 · Retreats · Masters"]];
 ---
 <Base title="Offerings · Tattva Shakti Yoga" description="Live Pancha Tattva Yoga classes, FREE workshops, courses, 1:1 guidance and retreats, taught by a family of teachers in the Guru–Shishya Parampara." active="/offerings/">
   <header class="ohero">
@@ -62,42 +62,25 @@ const sections = [["path","Your path"],["start","Start here"],["classes","Classe
       </div>
     </section>
 
-    <section id="start" class="oband">
-      <div class="oin">
-        <h2>Start here, FREE</h2>
-        <p class="lede">Two easy ways to begin, before you pay anything.</p>
-        <div class="two">
-          <a class="ocard link" href="/sessions/register/?src=offerings"><span class="free">FREE</span><h3>Pancha Tattva Yoga · Trial class</h3><p>One FREE class per person, in either slot. Book through the website so the teacher knows you are new.</p><ul class="sticks"><li>A full 45-minute live class on the five elements</li><li>India or US morning slot, Mon · Wed · Fri</li><li>Meet your teacher and ask your questions</li><li>No payment, no commitment</li></ul><span class="go">Book a trial class →</span></a>
-          <div class="ocard"><span class="free">FREE</span><h3>A FREE workshop</h3><p>One practice, learnt properly. Most weekends there is one: pick the one that calls you.</p>
-            <div class="wsbtns">{startWs.map((w) => <a class="wsbtn" href={w.page || w.href}>{w.name.replace(' · FREE intro', '')}</a>)}</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <section id="classes" class="oband alt">
       <div class="oin">
         <div class="kicker">Membership</div>
-        <h2>Two ways to practise regularly</h2>
-        <p class="lede">A membership for your body and mind, and a course for the breath. Both live, three times a week. <a href="/pancha-tattva-yoga/#plans">Times and plans →</a></p>
-        <h3 class="mhead"><a href="/pancha-tattva-yoga/">1 · Pancha Tattva Yoga (Basic)</a></h3>
-        <p class="lede">Yoga with the theme of the five elements: postures and practices to connect with, purify and balance earth, water, fire, air and space. Live classes in two slots; join any class in your slot, or the other slot if you miss one.</p>
-        <p class="elig"><b>Eligibility:</b> All are welcome. Your first class is FREE.</p>
-        <ul class="crisp">{promise.map((p) => <li>{p.s}</li>)}</ul>
-
-        <div class="cta-row"><a class="btn teal" href="/sessions/register/?src=offerings">First class FREE: book now</a> <a class="btn ghost" href="/pancha-tattva-yoga/">About Pancha Tattva Yoga</a></div>
-        <div class="pcbox">
-          <h3 class="mhead"><a href={pc.href}>2 · Pranayama and Chanting</a></h3>
-          <p class="lede">The foundations of pranayama, built step by step the way the tradition teaches them: a steady posture, full breathing, purification of the nadis, then the classical pranayamas, with mantra chanting to settle the mind. <b class="k">Pranayama is the training of prana, the life force, through the breath.</b></p>
-          <p class="elig"><b>Eligibility:</b> the FREE <a href="/nadi-shodhana/">Nadi Shodhana workshop</a>.</p>
-          <ul class="crisp">
-            <li>Foundations first: posture, breath, purification, then pranayama</li>
-            <li>Safe and gradual, with the cautions taught every time</li>
-            <li>Om and simple mantras to settle the mind</li>
-            <li>A small group and a teacher who checks your practice</li>
-            <li>Your own daily pranayama practice</li>
-          </ul>
-          <div class="cta-row"><a class="btn teal" href={pc.href}>About Pranayama and Chanting</a> <a class="btn ghost" href="/nadi-shodhana/">Start with Nadi Shodhana (FREE)</a></div>
+        <h2>Practise regularly</h2>
+        <div class="grid2 cls">
+          <div class="ocard">
+            <span class="free">First class FREE</span>
+            <h3><a href="/pancha-tattva-yoga/">Pancha Tattva Yoga (Basic)</a></h3>
+            <div class="meta">Live · Mon · Wed · Fri · India and US morning slots</div>
+            <p>Postures and practices to connect with, purify and balance earth, water, fire, air and space. Open to all.</p>
+            <div class="cta-row"><a class="btn teal" href="/sessions/register/?src=offerings">Book a FREE trial class</a> <a class="btn ghost" href="/pancha-tattva-yoga/">Why it's different · plans →</a></div>
+          </div>
+          <div class="ocard">
+            <span class="paid"><span class="pr" data-inr={pc.inr} data-usd={pc.usd}>{inr(pc.inr)}</span></span>
+            <h3><a href={pc.href}>Pranayama and Chanting</a></h3>
+            <div class="meta">{pc.len} · {pc.sched}</div>
+            <p>The foundations of pranayama, built step by step the way the tradition teaches, with mantra chanting to settle the mind. After the FREE <a href="/nadi-shodhana/">Nadi Shodhana workshop</a>.</p>
+            <div class="cta-row"><a class="btn ghost" href={pc.href}>Details and registration →</a></div>
+          </div>
         </div>
       </div>
     </section>
@@ -106,108 +89,58 @@ const sections = [["path","Your path"],["start","Start here"],["classes","Classe
       <div class="oin">
         <div class="kicker">Learn one practice properly</div>
         <h2>Workshops</h2>
-        <p class="lede">One technique per workshop, taught step by step with the why, the how and the cautions. Practise it live with correction, and leave with a home practice.</p>
-        <div class="grid3">
+        <p class="lede">One technique, taught step by step, with a practice to take home.</p>
+        <ul class="orows">
           {workshops.map((w) => (
-            <div class="ocard">
+            <li><a class="orow" href={w.page || w.href}>
+              <span class="on"><b>{w.name.replace(' · FREE intro', ' intro')}</b><small>{w.len} · {w.often}</small></span>
               {P(w) ? <span class="paid"><span class="pr" data-inr={w.inr} data-usd={w.usd}>{inr(w.inr)}</span></span> : <span class="free">FREE</span>}
-              <h3>{w.name}</h3>
-              <div class="meta">{w.len} · {w.often}</div>
-              <div class="chips">{chipsFor(w.slug).map(([t, c]) => <span class={`chip ${c}`}>{t}</span>)}</div>
-              <p>{w.what}</p>
-              <a class="go" href={w.page || w.href}>Details and registration →</a>
-            </div>
+              <span class="og" aria-hidden="true">›</span>
+            </a></li>
           ))}
-        </div>
-        <h3 class="minor">Special sessions</h3>
-        <p class="lede small">{specialsIntro}</p>
-        <div class="two">
-          {specials.map((s) => (
-            <div class="ocard">{/^FREE and open/.test(s.who) && <span class="free">FREE</span>}<h3>{s.name}</h3><div class="meta">{s.when} · {s.len}</div><p>{s.who}</p></div>
-          ))}
-        </div>
+        </ul>
+        <details class="more">
+          <summary>Special sessions: {specials.map((x) => x.name).join(' · ')}</summary>
+          <p class="lede small">{specialsIntro}</p>
+          <ul class="slist">{specials.map((x) => <li><b>{x.name}</b> · {x.when} · {x.len} · {x.who}</li>)}</ul>
+        </details>
       </div>
     </section>
 
     <section id="courses" class="oband alt">
       <div class="oin">
-        <div class="kicker">Fixed batches</div>
+        <div class="kicker">Fixed batches · small groups</div>
         <h2>Focused courses</h2>
-        <p class="lede">Focused courses for one goal at a time, in a small group of no more than 20 from start to finish. Each week builds on the last, and your teacher checks in on your progress.</p>
-        <div class="grid2">
+        <p class="lede">One goal at a time, each week building on the last. <a href="/calendar/">Next start dates →</a></p>
+        <ul class="orows">
           {deepen.map((c) => (
-            <div class="ocard">
+            <li><a class="orow" href={c.href}>
+              <span class="on"><b>{c.name}</b><small>{c.len} · {c.sched}{c.alt ? ' · ' + c.alt : ''}</small></span>
               <span class="paid"><span class="pr" data-inr={c.inr} data-usd={c.usd}>{inr(c.inr)}</span></span>
-              <h3>{c.name}</h3>
-              <div class="meta">{c.len} · {c.sched}</div>
-              {c.alt && <p class="alt-price">Contribution for the full course; {c.alt}.</p>}
-              <div class="chips">{chipsFor(c.slug).map(([t, k]) => <span class={`chip ${k}`}>{t}</span>)}</div>
-              <p class="who"><b>Who can join:</b> {c.who}</p>
-              <a class="go" href={c.href}>Details and registration →</a>
-            </div>
+              <span class="og" aria-hidden="true">›</span>
+            </a></li>
           ))}
-        </div>
-        <div class="cta-row"><a class="btn ghost" href="/calendar/">See the next start dates</a></div>
+        </ul>
       </div>
     </section>
 
-    <section id="personal" class="oband">
+    <section id="deeper" class="oband">
       <div class="oin">
-        <div class="kicker">Personal guidance and Yoga therapy</div>
-        <h2>1:1 with a teacher</h2>
-        <p class="lede">Every 1:1 path starts with a consultation: a plan written for you after a proper intake, a teacher who stays with you across sessions, and practice that fits your day.</p>
-        <div class="grid3">
-          {personal.map((p, i) => (
-            <div class={`ocard ${i === 0 ? 'pfirst' : ''}`}><span class="pstep">{i === 0 ? 'Step 1 · always first' : 'Step 2 · if recommended'}</span><h3>{p.name}</h3><p>{p.what}</p></div>
-          ))}
-        </div>
-        <div class="cta-row"><a class="btn teal" href="/personal/">How 1:1 works · book a consultation →</a></div>
-      </div>
-    </section>
-
-    <section id="retreats" class="oband alt">
-      <div class="oin">
-        <div class="kicker">Where practice becomes the day itself</div>
-        <h2>Pancha Tattva Yoga Retreats</h2>
-        <p class="lede">{retreatsWhy}</p>
-        <div class="grid3">
-          {retreats.map((r) => (
-            <a class="ocard link" href="/retreats/"><h3>{r.name}</h3><p>{r.core}</p></a>
-          ))}
-        </div>
-        <div class="cta-row"><a class="btn teal" href="/retreats/">Explore Pancha Tattva Yoga Retreats →</a></div>
-      </div>
-    </section>
-
-    <section id="masters" class="oband">
-      <div class="oin masters">
-        <img src="/assets/guru-mandala.jpg" alt="The Guru Mandala" loading="lazy" />
-        <div>
-          <div class="kicker">Go deeper</div>
-          <h2>Learn with the Masters</h2>
-          <p>Deeper learning and Tantric practices for the modern seeker with Ma Shakti Devpriya Anandnath ji and Acharya Agyaatadarshan Anandnath ji, through The Shakti Multiversity.</p>
-          <div class="chips chips-lg">
-            {mastersCourses.map((m) => <a class="chip teal mchip" href={m.href} target="_blank" rel="noopener">{m.n} <span aria-hidden="true">↗</span><span class="sr-only"> (opens Shakti Multiversity in a new tab)</span></a>)}
-          </div>
-          <div class="cta-row"><a class="btn ghost" href="/lineage/">Our Guru Mandala</a></div>
+        <div class="kicker">Go deeper</div>
+        <h2>Personal guidance, retreats and the Masters</h2>
+        <div class="tiles">
+          <a id="personal" class="tile" href="/personal/"><b>1:1 with a teacher</b><span>A consultation first, then guided practice or Yoga therapy, planned for you.</span><em>How 1:1 works →</em></a>
+          <a id="retreats" class="tile" href="/retreats/"><b>Pancha Tattva Yoga Retreats</b><span>Weekend, Himalayan and women's retreats: silence, nature and satsang.</span><em>Explore retreats →</em></a>
+          <div id="masters" class="tile"><b>Learn with the Masters</b><span>Tantric practices with Ma Shakti Devpriya Anandnath ji and Acharya Agyaatadarshan Anandnath ji, at The Shakti Multiversity.</span>
+            <em>{mastersCourses.map((m, k) => <>{k > 0 && ' · '}<a href={m.href} target="_blank" rel="noopener">{m.n} ↗<span class="sr-only"> (opens Shakti Multiversity in a new tab)</span></a></>)}</em></div>
+          <a id="corporate" class="tile" href="/corporate/"><b>Corporate programmes</b><span>Yoga and breathing for teams, online or on-site. Coming soon.</span><em>Express interest →</em></a>
         </div>
       </div>
     </section>
 
-    <section id="corporate" class="oband alt">
-      <div class="oin">
-        <div class="kicker">For teams · coming soon</div>
-        <h2>Corporate programmes</h2>
-        <p class="lede">Live, interactive yoga and breathing for teams, online or on-site, built on the five elements: calmer minds, better sleep, easier backs and sharper focus. Our programmes for companies are launching soon.</p>
-        <div class="cta-row"><a class="btn teal" href="/corporate/">Learn more · express your interest →</a></div>
-      </div>
-    </section>
-
-    <section class="oband">
+    <section class="oband alt">
       <div class="oin center">
-        <h2>Not sure where to begin?</h2>
-        <p class="lede">Start with a FREE class or a FREE workshop. Your teacher will suggest the next step.</p>
-        <div class="cta-row"><a class="btn teal" href="/sessions/register/?src=offerings">Book a FREE trial class</a> <a class="btn ghost" href="/teachers/">Meet the teachers</a></div>
+        <p class="lede">Not sure where to begin? <a href={site.whatsappDirect} target="_blank" rel="noopener">Message us on WhatsApp →</a></p>
         <p class="trust">All contributions received are used towards the initiatives under <b>The Shakti Multiversity Trust</b>, a non-profit organization.</p>
       </div>
     </section>
@@ -419,5 +352,29 @@ const sections = [["path","Your path"],["start","Start here"],["classes","Classe
       .pcbox { margin-top: 24px; padding-top: 18px; } .pprice { font-size: 22px; } .pname { font-size: 11px; letter-spacing: .04em; } .pper, .psave, .pgo { font-size: 11.5px; }
       .oband { padding: 26px 0; }
     }
-  </style>
+  
+    /* compact rows and tiles (14 Dec 2026): the Offerings page is a menu; full details live on each offering's page */
+    .orows { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px; }
+    .orow { display: flex; align-items: center; gap: 12px; padding: 12px 14px; background: #fff; border: .5px solid var(--line); border-radius: 12px; text-decoration: none; color: var(--ink); min-height: 56px; }
+    .oband.alt .orow { background: var(--cream); }
+    .orow:hover { border-color: var(--maroon); }
+    .orow .on { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+    .orow .on b { font-weight: 500; font-size: 15px; line-height: 1.3; }
+    .orow .on small { font-size: 12.5px; color: #6b665c; margin-top: 2px; }
+    .orow .free, .orow .paid, .cls .free, .cls .paid { position: static; flex: 0 0 auto; }
+    .cls .ocard { gap: 6px; } .cls .free, .cls .paid { align-self: flex-start; } .cls h3 a { color: var(--maroon); text-decoration: none; }
+    .cls .cta-row { margin-top: 8px; }
+    .orow .og { color: var(--maroon); font-size: 20px; line-height: 1; }
+    .more { margin-top: 14px; } .more summary { cursor: pointer; font-size: 14px; color: var(--maroon); padding: 6px 0; min-height: 24px; }
+    .slist { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.7; color: #4a4640; }
+    .tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 6px; }
+    .tile { display: flex; flex-direction: column; gap: 6px; padding: 16px; background: #fff; border: .5px solid var(--line); border-radius: 14px; text-decoration: none; color: var(--ink); scroll-margin-top: 112px; }
+    a.tile:hover { border-color: var(--maroon); }
+    .tile b { font-weight: 500; font-size: 15.5px; color: var(--maroon); }
+    .tile span { font-size: 13.5px; line-height: 1.55; color: #4a4640; }
+    .tile em { font-style: normal; margin-top: auto; padding-top: 4px; font-size: 13.5px; color: var(--maroon); font-weight: 500; }
+    .tile em a { color: var(--maroon); }
+    @media (max-width: 900px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 640px) { .orows, .tiles { grid-template-columns: minmax(0, 1fr); } }
+</style>
 </Base>
