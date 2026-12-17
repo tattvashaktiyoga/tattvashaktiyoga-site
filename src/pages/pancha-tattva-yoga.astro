@@ -3,7 +3,7 @@
 // Opening on the Pancha Tattvas reviewed by Ashish (Offer page outlines tab). Class data from src/data/offerings.js.
 import Base from '../layouts/Base.astro';
 import { teachers } from '../data/teachers.js';
-import { slots, classShape, plans, founding } from '../data/offerings.js';
+import { slots, classShape, plans, founding, ptyStart } from '../data/offerings.js';
 import StickyCta from '../components/StickyCta.astro';
 const book = '/sessions/register/';
 const money = (inr, usd) => '₹' + Number(inr).toLocaleString('en-IN') + ' / $' + usd;
@@ -61,6 +61,7 @@ const why = [
       </div>
       <p><b>The class:</b> {classShape}</p>
       <p><b>The month:</b> Monday is a full-body class where newcomers join; Wednesday has a body theme; Friday a practice theme.</p>
+      <p class="small">Classes begin on <b>{ptyStart}</b>.</p>
     </section>
 
     <section class="section" id="plans">

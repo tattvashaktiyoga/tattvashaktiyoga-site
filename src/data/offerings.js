@@ -20,16 +20,18 @@ export const slots = [
 
 export const classShape = "45 minutes: 2–3 min settle and breath, 30 min asana for the day's theme, 10 min pranayama and/or relaxation, 2 min closing chant.";
 
-export const calendar = {
-  head: ["Week", "Monday · General (newcomers join)", "Wednesday · Body theme", "Friday · Practice theme"],
-  rows: [
-    ["Week 1", "Full-body class", "Spine and back", "Strength and stamina"],
-    ["Week 2", "Full-body class", "Hips and lower body", "Flexibility and stretching"],
-    ["Week 3", "Full-body class", "Balance and core", "Pranayama and meditation"],
-    ["Week 4", "Full-body class", "Neck, shoulders and upper body", "Relaxation and restorative practice"],
-    ["Week 5", "Full-body class", "Joints and mobility", "Surya Namaskar flow"]
-  ]
-};
+// Weekly rhythm (agreed 17 Dec 2026; detail in the Offerings doc, Course Content tab):
+// Monday = a general class on all five Tattvas (best day for newcomers); Wednesday and Friday = one Tattva per session,
+// Prithvi → Jala → Agni → Vayu → Akasha, then the cycle repeats. DRAFT for discussion (17 Dec 2026): tattvaCycle is NOT shown
+// on the site yet; publish by adding it back to the Pancha Tattva Yoga page and FAQ once agreed. Classes begin Monday 1 February 2027.
+export const ptyStart = "Monday 1 February 2027";
+export const tattvaCycle = [
+  { n: "Prithvi", en: "earth", focus: "stability and grounding" },
+  { n: "Jala", en: "water", focus: "flow and ease in the hips and spine" },
+  { n: "Agni", en: "fire", focus: "energy, core and digestion" },
+  { n: "Vayu", en: "air", focus: "breath, chest and openness" },
+  { n: "Akasha", en: "space", focus: "stillness and inner awareness" }
+];
 
 export const plans = [
   { key: "monthly", name: "Monthly", inr: 1100, usd: 15, per: "1 month", note: "" },

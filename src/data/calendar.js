@@ -2,9 +2,9 @@
 // The /calendar/ page shows the live sheet when site.calendarCsvUrl is set; this list is only the fallback.
 export const calendar = [
  {
-  "date": "2027-01-15",
+  "date": "2027-02-01",
   "end": "",
-  "shown": "Starts Fri 15 Jan",
+  "shown": "Starts Mon 1 Feb",
   "time": "Mon · Wed · Fri, 6:00 AM IST and 7:00 AM US Eastern",
   "title": "Pancha Tattva Yoga (Basic): live classes begin",
   "type": "Class",
