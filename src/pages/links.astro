@@ -94,9 +94,9 @@ const calUrl = site.calendarCsvUrl || '';
     .mini{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 12px}
     .mini img{display:block;height:34px;width:auto}
     .mini .mini-wm{height:36px}
-    .band-logo{position:absolute;top:12px;right:14px;display:flex;align-items:center;gap:5px}
-    .band-logo img{display:block;height:26px;width:auto}
-    .band-logo .bl-wm{height:28px}
+    .band-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .band-top :global(.twheel){margin:0;width:min(60vw,var(--tw))}
+    .band-wm{flex:0 1 auto;width:min(26vw,112px);height:auto;display:block;margin-right:2px}
     .lead-sub.tri{font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;font-weight:400}
     .banner .bwhen{font-size:13px;color:#5f5a52;display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:2px}
     .banner .bprice{font-size:11.5px;font-weight:500;color:#3A2A08;background:var(--gold);border-radius:999px;padding:1px 9px}
@@ -149,8 +149,10 @@ const calUrl = site.calendarCsvUrl || '';
   <main class="wrap">
     <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:-1px">Tattva Shakti Yoga</h1>
     <div class="hero-band">
-      <div class="band-logo" aria-hidden="true"><img src="/assets/brand/emblem-128.png" width="26" height="26" alt="" /><img class="bl-wm" src="/assets/brand/wordmark-gold-192h.png" width="30" height="28" alt="" /></div>
-      <TattvaWheel width={230} />
+      <div class="band-top">
+        <TattvaWheel width={230} />
+        <img class="band-wm" src="/assets/brand/wordmark-gold-192h.png" width="112" height="105" alt="" aria-hidden="true" />
+      </div>
       <p class="lead-h">Find your balance through the five elements.</p>
       <p class="lead-sub tri">Yoga · Pranayama · Tantra</p>
       <p class="trust-line">A volunteer-led initiative under The Shakti Multiversity Trust, a non-profit.</p>

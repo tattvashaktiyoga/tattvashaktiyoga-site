@@ -24,7 +24,7 @@ a{color:inherit}
 .theme-heal .site-nav{background:rgba(207,235,243,.94)}
 .navwrap{max-width:1120px;margin:0 auto;padding:0 22px;height:66px;display:flex;align-items:center;justify-content:space-between}
 .brandmark{display:flex;align-items:center;height:100%}
-.brandmark{gap:12px;text-decoration:none;color:var(--maroon)}
+.brandmark{gap:6px;text-decoration:none;color:var(--maroon)}
 .brandmark img.emblem{height:44px;width:44px;display:block}
 .brandmark img.wordmark-img{height:46px;width:auto;display:block}
 .wordmark{display:flex;flex-direction:column;line-height:1.05}
