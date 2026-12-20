@@ -100,7 +100,7 @@ export const details = {
 
   "pranayama-and-chanting": {
     kicker: "Live course · the foundations of pranayama",
-    writeup: "Pranayama is not just breathing exercises: <b class=\"k\">it is the training of prana, the life force, through the breath</b>. Over two months, build its foundations step by step, the way the tradition teaches them: posture, breath, purification, then the classical pranayamas, with chanting to settle the mind.",
+    writeup: "Pranayama is not just breathing exercises: <b class=\"k\">it is the training of prana, the life force, through the breath</b>. A proper foundation is needed before one can step into pranayama, and this course covers it all. Over two months and 8 sessions, build its foundations step by step, the way the tradition teaches them: posture, breath training, and purification with chanting to expand the capacity and settle the mind.",
     chips: [["Live online", "teal"], ["Mon · Wed · Fri, 7:30–8:00 AM IST", "teal"], ["2 months", "teal"], ["Small group", "teal"], ["After Nadi Shodhana", "rose"]],
     intro: "<b class=\"k\">Why foundations first:</b> the <cite class=\"t\">Vedas</cite> declare that one disciplined by yama, niyama and asana first purifies the nadis, then practises pranayama. The <cite class=\"t\">Hatha Yoga Pradeepika</cite> (2.16) warns that pranayama <em>done properly removes disease, and done wrongly creates it</em>. So the course builds slowly, and teaches the cautions with every practice.",
     outlineTitle: "What the course covers",
