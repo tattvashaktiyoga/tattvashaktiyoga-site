@@ -1,7 +1,7 @@
 // Sitemap built from the pages themselves (4 Dec 2026), so new pages are listed automatically
 // on the site's own domain (astro.config site). Replaces the old static public/sitemap.xml.
 import { workshops, courses } from '../data/offerings.js';
-const SKIP = [/^\/go\//, /^\/links\/$/, /^\/sessions\/$/, /^\/sessions\/(yoga|pranayama)\/$/, /\[/, /^\/404\/$/];
+const SKIP = [/^\/go\//, /^\/links\/$/, /^\/sessions\/$/, /^\/sessions\/(yoga|pranayama)\/$/, /\[/, /^\/404\/$/, /^\/stress-test\/$/, /^\/stress-check\/$/, /^\/guna-check\/$/, /^\/events\/$/];
 export function GET({ site }) {
   const base = String(site || 'https://tattvashaktiyoga.com').replace(/\/$/, '');
   const files = Object.keys(import.meta.glob('./**/*.astro'));

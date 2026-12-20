@@ -1,0 +1,293 @@
+---
+// HIDDEN PREVIEW (20 Dec 2026): noindex, not in the sitemap, not linked from any page. Open it only by its address.
+// To release: remove `noindex`, remove the preview bar, drop /stress-test/ from SKIP in sitemap.xml.js, link it
+// (Resources, footer, guide email). Target searches: "stress level test", "how stressed am I", "stress test online free",
+// "stress calculator", "perceived stress scale". Avoids plain "stress test" (mostly the medical heart test).
+// Perceived Stress Scale (PSS-10): Cohen, Kamarck & Mermelstein (1983). Items 4, 5, 7, 8 are reverse-scored. Total 0–40.
+import Base from '../layouts/Base.astro';
+const SRC = '?src=Stress-Test';
+const items = [
+  "been upset because of something that happened unexpectedly?",
+  "felt that you were unable to control the important things in your life?",
+  "felt nervous and stressed?",
+  "felt confident about your ability to handle your personal problems?",
+  "felt that things were going your way?",
+  "found that you could not cope with all the things that you had to do?",
+  "been able to control irritations in your life?",
+  "felt that you were on top of things?",
+  "been angered because of things that were outside of your control?",
+  "felt difficulties were piling up so high that you could not overcome them?"
+];
+const opts = [
+  { v: 0, t: "Never" }, { v: 1, t: "Almost never" }, { v: 2, t: "Sometimes" },
+  { v: 3, t: "Fairly often" }, { v: 4, t: "Very often" }
+];
+// Next steps. `bands` = the results that show this card; the order in each band comes from `order`.
+const steps = [
+  { key: "trial", badge: "FREE trial class", title: "Pancha Tattva Yoga (Basic)", text: "Live classes, Mon · Wed · Fri, so calm becomes your everyday baseline.", cta: "Book a FREE trial class", href: "/sessions/register/" + SRC, bands: { low: 1, mod: 4 } },
+  { key: "breath", badge: "FREE live workshop", title: "Breathe Better, Live Better", text: "One hour, live: how the breath steadies the mind, and a practice to take home.", cta: "See the workshop", href: "/workshops/the-breath/" + SRC, bands: { low: 2, mod: 1 } },
+  { key: "nadi", badge: "FREE live workshop", title: "Nadi Shodhana · The Healing Breath", text: "Learn the classical balancing breath, live and step by step.", cta: "See the workshop", href: "/nadi-shodhana/" + SRC, bands: { mod: 2 } },
+  { key: "intro", badge: "FREE live intro", title: "Stress Relief · FREE intro", text: "A gentle first session on easing stress with yoga, breath and relaxation.", cta: "See the intro", href: "/workshops/stress-relief-intro/" + SRC, bands: { mod: 3 } },
+  { key: "pranayama", badge: "2-month course", title: "Pranayama and Chanting", text: "Mon · Wed · Fri, 30 minutes. For those who have learnt Nadi Shodhana with us.", cta: "See the course", href: "/courses/pranayama-and-chanting/" + SRC, bands: { mod: 5 } },
+  { key: "pmbsk", badge: "Weekend workshop · 2 × 2 hrs", title: "Pancha Mahabhuta Shakti Kriya", text: "Practices to balance the five elements, earth, water, fire, air and space, in body and mind.", cta: "See the workshop", href: "/pancha-mahabhuta-shakti-kriya/" + SRC, bands: { high: 1 } },
+  { key: "personal", badge: "1:1", title: "Personal guidance", text: "A practice fitted to you, with one of our teachers. It starts with a consultation.", cta: "See 1:1 guidance", href: "/personal/" + SRC, bands: { high: 2 } },
+  { key: "helpline", badge: "FREE · 24x7 · India", title: "Talk to someone: Tele-MANAS", text: "The Government of India's free mental-health helpline. Outside India, contact your doctor or local helpline.", cta: "Call 14416", href: "tel:14416", bands: { high: 3 } }
+];
+const faq = [
+  { q: "What is a stress level test?", a: "It is a short set of questions about how your life has felt lately. This one uses the Perceived Stress Scale (PSS-10), one of the most widely used stress questionnaires in research. It measures how unpredictable, uncontrollable and overloaded your last month has felt." },
+  { q: "How is my score worked out?", a: "Each of the 10 answers scores 0 to 4. Four of the questions are positive (for example, feeling on top of things), so they are scored the other way round. The total runs from 0 to 40. A higher score means more stress." },
+  { q: "What is a normal stress score?", a: "A common guide is 0–13 low, 14–26 moderate and 27–40 high. These bands are a general guide, not medical cut-offs. The most useful thing is your own trend: take the test again in a few weeks and compare." },
+  { q: "Is this a medical diagnosis?", a: "No. It is a self-check for reflection and education. If stress feels overwhelming or lasts a long time, please speak with your doctor or a mental-health professional." },
+  { q: "Is my data stored?", a: "No. Your answers are worked out in your own browser. Nothing is saved or sent to us." },
+  { q: "How often should I take it?", a: "Once a month is enough, because the questions ask about the last month. It is a simple way to see whether a new practice, like daily breathing, is making a difference." },
+  { q: "Can yoga and breathwork help with stress?", a: "Breath-led yoga is one of the most studied practices for stress. In practice, a few minutes of slow, conscious breathing each day is the simplest place to begin." }
+];
+const faqLd = { "@type": "FAQPage", "mainEntity": faq.map((f) => ({ "@type": "Question", "name": f.q, "acceptedAnswer": { "@type": "Answer", "text": f.a } })) };
+---
+<Base
+  title="FREE Stress Level Test (PSS-10) · 2 minutes · Tattva Shakti Yoga"
+  description="How stressed am I? Take this FREE, private 2-minute stress level test based on the Perceived Stress Scale (PSS-10). See your score, what it means, and gentle next steps."
+  noindex={true}
+  schema={[faqLd]}
+  active="">
+  <div class="pv-bar" role="note">PREVIEW · hidden page, not linked and not indexed · the “yogic view” paragraph needs Ashish’s approval</div>
+  <main class="wrap page">
+    <div class="kicker">FREE · private · about 2 minutes</div>
+    <h1>FREE Stress Level Test: how stressed am I?</h1>
+    <p class="hero-tag">Ten short questions about your last month. You get your stress score straight away, what it means, and calm next steps that fit your result.</p>
+
+    <ul class="pss-how">
+      <li>10 questions, about 2 minutes</li>
+      <li>Think about the <b>last month</b></li>
+      <li>Private: nothing is stored or sent</li>
+      <li>Based on the Perceived Stress Scale (PSS-10)</li>
+    </ul>
+
+    <form id="pssForm" class="pss-form" novalidate>
+      <p class="pss-stem">In the <b>last month</b>, how often have you…</p>
+      {items.map((text, i) => (
+        <fieldset class="pss-q" aria-describedby={`q${i + 1}err`}>
+          <legend class="qtext"><span class="qn">{i + 1}.</span> …{text}</legend>
+          <div class="opts">
+            {opts.map((o) => (
+              <span class="opt">
+                <input type="radio" id={`q${i + 1}o${o.v}`} name={`q${i + 1}`} value={o.v} />
+                <label for={`q${i + 1}o${o.v}`}>{o.t}</label>
+              </span>
+            ))}
+          </div>
+          <p class="q-err" id={`q${i + 1}err`} hidden>Please choose an answer for this question.</p>
+        </fieldset>
+      ))}
+      <div class="pss-actions">
+        <button type="submit" class="btn teal">See my stress score</button>
+        <span id="pssProgress" class="pss-progress" aria-live="polite">0 of 10 answered</span>
+      </div>
+      <p id="pssWarn" class="pss-warn" role="alert" hidden>Please answer all 10 questions to see your score.</p>
+    </form>
+
+    <section id="pssResult" class="pss-result" hidden aria-live="polite" tabindex="-1">
+      <div class="pss-scorecard">
+        <div class="pss-score"><span id="pssNum">0</span><small>/40</small></div>
+        <div class="pss-band">
+          <div id="pssBand" class="pss-bandlabel">–</div>
+          <div class="pss-meter" aria-hidden="true"><span id="pssFill"></span></div>
+          <div class="pss-scale" aria-hidden="true"><span style="left:0">0 Low</span><span style="left:35%">14 Moderate</span><span style="left:67.5%">27 High</span></div>
+        </div>
+      </div>
+      <p id="pssMsg" class="pss-msg"></p>
+      <div id="pssSupport" class="pss-support" role="note" hidden>
+        <b>You don't have to carry this alone.</b> If stress feels overwhelming, talk to someone today. In India, <b>Tele-MANAS</b> offers free, 24x7 support: call <a href="tel:14416">14416</a> or <a href="tel:18008914416">1800-891-4416</a>. Outside India, please contact your doctor or local helpline. If you feel unsafe right now, call your local emergency number.
+      </div>
+      <div class="pss-sub">
+        <div><b>Feeling overloaded</b> <span id="pssHelp">0</span>/24 <small>(questions 1, 2, 3, 6, 9, 10: higher means more pressure)</small></div>
+        <div><b>Feeling able to cope</b> <span id="pssCope">0</span>/16 <small>(questions 4, 5, 7, 8: higher means more confidence)</small></div>
+      </div>
+
+      <h2 class="pss-next">Your next steps</h2>
+      <p id="pssPathIntro" class="pss-pathintro"></p>
+      <ol class="pss-path" id="pssPath">
+        {steps.map((s) => (
+          <li class="pstep" data-key={s.key} data-low={s.bands.low || ''} data-mod={s.bands.mod || ''} data-high={s.bands.high || ''} hidden>
+            <a class="card ctacard" href={s.href} data-cta={s.key}>
+              <span class="badge">{s.badge}</span>
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
+              <span class="btn ghost">{s.cta} →</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+      <p class="pss-more"><a href={'/offerings/' + SRC}>See all our offerings →</a></p>
+      <p class="pss-actions"><button type="button" id="pssRetake" class="btn ghost">Take the test again</button></p>
+      <p class="pss-disclaim">This self-check is for reflection and education. It is not a medical diagnosis, and the bands are a general guide, not clinical cut-offs. If stress feels overwhelming or lasting, please speak with your doctor or a mental-health professional. In India, the free government helpline <b>Tele-MANAS</b> is available 24x7 on <a href="tel:14416">14416</a>. If you feel unsafe right now, call your local emergency number.</p>
+    </section>
+
+    <section class="pss-info">
+      <h2>What your stress score means</h2>
+      <table class="pss-table">
+        <thead><tr><th>Score</th><th>Level</th><th>What it usually feels like</th></tr></thead>
+        <tbody>
+          <tr><td>0–13</td><td>Low</td><td>Life feels mostly manageable. The aim is to keep this balance.</td></tr>
+          <tr><td>14–26</td><td>Moderate</td><td>A steady load that is common and very workable. Small daily habits help most.</td></tr>
+          <tr><td>27–40</td><td>High</td><td>Things feel heavy or out of control. Be gentle with yourself and get support.</td></tr>
+        </tbody>
+      </table>
+      <p class="pss-note">The bands are a widely used general guide. Your own trend over time tells you more than any single score.</p>
+
+      <h2>About the Perceived Stress Scale (PSS-10)</h2>
+      <p>The PSS was developed by psychologist Sheldon Cohen and colleagues in 1983. It does not count stressful events. It asks how your life has <i>felt</i>: unpredictable, out of control or overloaded. That is why two people with the same week can score very differently, and why the score can change when your inner response changes.</p>
+
+      <h2>A yogic view of stress</h2>
+      <p class="pv-flag">In yoga, the breath is the bridge between the body and the mind. When we are stressed, the breath becomes short and high in the chest. When we slow it down, the mind follows. This is why every practice we teach begins with the breath. You do not need to change your whole life to feel calmer. You need a few quiet minutes, every day, and a breath you can return to.</p>
+      <p class="pss-sign">Tattva Shakti Yoga</p>
+
+      <h2>Questions people ask</h2>
+      <div class="faq">
+        {faq.map((f) => (
+          <details>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+
+      <p class="pss-cite">Source: Cohen, S., Kamarck, T., &amp; Mermelstein, R. (1983). A global measure of perceived stress. <i>Journal of Health and Social Behavior</i>, 24(4), 385–396. Last reviewed: December 2026.</p>
+    </section>
+  </main>
+
+  <style>
+    .pv-bar{background:#B3261E;color:#fff;font-size:12.5px;text-align:center;padding:7px 14px;letter-spacing:.02em}
+    .pv-flag{border-left:3px dashed #B3261E;padding-left:12px}
+    .pss-how{list-style:none;padding:0;margin:18px 0 6px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px}
+    .pss-how li{position:relative;padding-left:18px;font-size:15px;color:var(--ink)}
+    .pss-how li::before{content:"";position:absolute;left:0;top:.55em;width:8px;height:8px;border-radius:50%;background:var(--gold)}
+    @media (max-width:560px){.pss-how{grid-template-columns:1fr}}
+    .pss-stem{font-weight:500;color:var(--teal);margin:22px 0 6px;font-size:18px}
+    .pss-q{border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:14px 0;background:#fff;min-width:0}
+    .pss-q legend{float:left;width:100%;padding:0}
+    .pss-q .opts{clear:both}
+    .q-err{color:#a12f2f;font-size:14px;margin:8px 0 0}
+    .pss-support{margin:14px 0;padding:14px 16px;border-left:4px solid var(--teal);background:#F6E9F0;border-radius:10px;line-height:1.55}
+    .pss-support a{color:var(--teal);font-weight:600}
+    .pss-q .qtext{font-weight:500;line-height:1.45;margin:0}
+    .pss-q .qn{color:var(--gold-ink);font-weight:600;margin-right:4px}
+    .opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+    .opt{display:inline-flex}
+    .opt input{position:absolute;opacity:0;width:0;height:0}
+    .opt label{display:inline-block;padding:8px 14px;border:1px solid var(--line);border-radius:22px;font-size:14.5px;color:var(--ink);cursor:pointer;transition:all .15s ease;background:#FAF6EF}
+    .opt input:hover + label{border-color:var(--gold)}
+    .opt input:checked + label{background:var(--teal);color:#fff;border-color:var(--teal)}
+    .opt input:focus-visible + label{outline:3px solid var(--teal);outline-offset:2px}
+    .pss-q.unanswered{border-color:#c98a8a;box-shadow:0 0 0 2px rgba(201,138,138,.18)}
+    .pss-actions{display:flex;align-items:center;gap:16px;margin-top:20px;flex-wrap:wrap}
+    .pss-progress{color:#6b665c;font-size:14px}
+    .pss-warn{color:#a12f2f;font-weight:500;margin-top:10px}
+    .pss-result{margin-top:26px;border-top:2px solid var(--line);padding-top:26px;scroll-margin-top:90px}
+    .pss-scorecard{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+    .pss-score{font-size:56px;font-weight:600;color:var(--teal);line-height:1}
+    .pss-score small{font-size:22px;color:#6b665c;font-weight:400}
+    .pss-band{flex:1;min-width:220px}
+    .pss-bandlabel{font-size:22px;font-weight:600;margin-bottom:10px}
+    .pss-meter{height:12px;border-radius:8px;background:linear-gradient(90deg,#7bbf8f 0%,#e6c15a 50%,#d98a6a 100%);position:relative;overflow:hidden}
+    .pss-meter span{position:absolute;top:-3px;width:4px;height:18px;background:var(--ink);border-radius:3px;transform:translateX(-50%)}
+    .pss-scale{position:relative;height:16px;font-size:12px;color:#6b665c;margin-top:6px}
+    .pss-scale span{position:absolute;top:0;white-space:nowrap}
+    .pss-msg{margin-top:16px;font-size:17px;line-height:1.6}
+    .pss-sub{display:grid;gap:6px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px;font-size:15px}
+    .pss-sub small{color:#6b665c}
+    .band-low .pss-bandlabel{color:#24703c}.band-mod .pss-bandlabel{color:#7A5E12}.band-high .pss-bandlabel{color:#a12f2f}
+    .pss-next{margin-top:26px}
+    .pss-path{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:12px;counter-reset:st}
+    .pstep{counter-increment:st;position:relative;padding-left:40px}
+    .pstep::before{content:counter(st);position:absolute;left:0;top:18px;width:28px;height:28px;border-radius:50%;background:var(--teal);color:#fff;font-size:14px;font-weight:500;display:flex;align-items:center;justify-content:center}
+    .pstep[hidden]{display:none}
+    .ctacard{text-decoration:none;color:inherit;padding:16px 18px}
+    .ctacard h3{margin:0 0 4px}
+    .ctacard p{flex:none;margin:0 0 10px}
+    .pstep:first-child .ctacard{border:2px solid var(--gold);box-shadow:0 8px 22px rgba(201,162,74,.18)}
+    .pss-more a{color:var(--teal);font-size:14.5px}
+    .pss-disclaim{margin-top:22px;font-size:13.5px!important;color:#5f5a52!important;line-height:1.55;background:#FAF6EF;border-radius:12px;padding:14px 16px}
+    .pss-info{margin-top:40px}
+    .pss-info h2{margin-top:34px}
+    .pss-table{width:100%;border-collapse:collapse;font-size:15px;background:#fff;border-radius:12px;overflow:hidden}
+    .pss-table th,.pss-table td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+    .pss-table th{background:var(--teal);color:#fff;font-weight:500}
+    .pss-note{font-size:14px!important}
+    .pss-sign{font-style:italic;color:var(--gold-ink)!important}
+    .faq details{border:1px solid var(--line);border-radius:12px;background:#fff;padding:12px 16px;margin:10px 0}
+    .faq summary{cursor:pointer;font-weight:500}
+    .faq p{margin:10px 0 2px}
+    .pss-cite{font-size:12.5px!important;margin-top:22px}
+    @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+  </style>
+
+  <script is:inline>
+    (function () {
+      var form = document.getElementById('pssForm');
+      if (!form) return;
+      var REV = [4, 5, 7, 8], HELP = [1, 2, 3, 6, 9, 10], N = 10;
+      var progress = document.getElementById('pssProgress');
+      var warn = document.getElementById('pssWarn');
+      function val(i) { var p = form.querySelector('input[name="q' + i + '"]:checked'); return p ? parseInt(p.value, 10) : null; }
+      function countAnswered() { var c = 0; for (var i = 1; i <= N; i++) if (val(i) !== null) c++; return c; }
+      form.addEventListener('change', function () { progress.textContent = countAnswered() + ' of ' + N + ' answered'; });
+      function bandFor(score) {
+        if (score <= 13) return { key: 'low', cls: 'band-low', label: 'Low stress',
+          msg: "Your stress looks low right now. A good place to be. The aim from here is to keep the balance you have found: a short, steady practice a few times a week keeps stress low and energy steady.",
+          path: "To keep this balance, a regular practice is the best next step:" };
+        if (score <= 26) return { key: 'mod', cls: 'band-mod', label: 'Moderate stress',
+          msg: "You are carrying a moderate load. Very common, and very workable. Slow, conscious breathing is one of the quickest ways to settle the nervous system. A few minutes a day can take the edge off and help you sleep and focus better.",
+          path: "Start with the breath today, then learn live with us, one step at a time:" };
+        return { key: 'high', cls: 'band-high', label: 'High stress',
+          msg: "Your stress is running high at the moment. Please be gentle with yourself. Ease it in layers: a practice that steadies body and mind, guidance fitted to you, and support whenever you need it. If it feels overwhelming or lasting, please also reach out to your doctor or a mental-health professional.",
+          path: "Go gently, one step at a time:" };
+      }
+      function showPath(band) {
+        var list = document.getElementById('pssPath'), lis = Array.prototype.slice.call(list.children);
+        lis.forEach(function (li) { li.hidden = !li.getAttribute('data-' + band); });
+        lis.filter(function (li) { return !li.hidden; })
+          .sort(function (a, b) { return +a.getAttribute('data-' + band) - +b.getAttribute('data-' + band); })
+          .forEach(function (li) { list.appendChild(li); });
+        lis.filter(function (li) { return li.hidden; }).forEach(function (li) { list.appendChild(li); });
+      }
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var first = null, answered = 0, qs = form.querySelectorAll('.pss-q');
+        for (var i = 1; i <= N; i++) {
+          var er = document.getElementById('q' + i + 'err');
+          if (val(i) !== null) { answered++; qs[i - 1].classList.remove('unanswered'); qs[i - 1].removeAttribute('aria-invalid'); er.hidden = true; }
+          else { qs[i - 1].classList.add('unanswered'); qs[i - 1].setAttribute('aria-invalid', 'true'); er.hidden = false; if (!first) first = qs[i - 1]; }
+        }
+        if (answered < N) { warn.hidden = false; if (first) { first.scrollIntoView({ behavior: 'smooth', block: 'center' }); var fi = first.querySelector('input'); if (fi) fi.focus({ preventScroll: true }); } return; }
+        warn.hidden = true;
+        var total = 0, help = 0, cope = 0;
+        for (var j = 1; j <= N; j++) {
+          var raw = val(j);
+          if (REV.indexOf(j) !== -1) { total += 4 - raw; cope += raw; } else { total += raw; }
+          if (HELP.indexOf(j) !== -1) help += raw;
+        }
+        var b = bandFor(total), res = document.getElementById('pssResult');
+        document.getElementById('pssNum').textContent = total;
+        document.getElementById('pssBand').textContent = b.label;
+        document.getElementById('pssHelp').textContent = help;
+        document.getElementById('pssCope').textContent = cope;
+        res.className = 'pss-result ' + b.cls;
+        document.getElementById('pssMsg').textContent = b.msg;
+        document.getElementById('pssPathIntro').textContent = b.path;
+        document.getElementById('pssSupport').hidden = (b.key !== 'high');
+        document.getElementById('pssFill').style.left = Math.round((total / 40) * 100) + '%';
+        showPath(b.key);
+        res.hidden = false; res.focus(); res.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (typeof gtag === 'function') gtag('event', 'stress_test_complete', { band: b.label, score: total });
+      });
+      document.getElementById('pssRetake').addEventListener('click', function () {
+        form.reset(); document.getElementById('pssResult').hidden = true;
+        progress.textContent = '0 of ' + N + ' answered';
+        form.querySelectorAll('.pss-q').forEach(function (q) { q.classList.remove('unanswered'); q.removeAttribute('aria-invalid'); });
+        form.querySelectorAll('.q-err').forEach(function (x) { x.hidden = true; });
+        form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    })();
+  </script>
+</Base>

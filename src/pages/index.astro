@@ -58,6 +58,7 @@ const eventsUrl = site.eventsCsvUrl || '';
           <a class="btn gold" href={trial}>Book a FREE trial class</a>
           <a class="btn ghost-light" href="/offerings/">See our offerings</a>
         </div>
+        <p class="th-note th-trust">A volunteer-led initiative under The Shakti Multiversity Trust, a non-profit.</p>
       </div>
     </div>
   </section>
@@ -241,7 +242,7 @@ const eventsUrl = site.eventsCsvUrl || '';
         list.sort(function (a, b) { return a.t - b.t; }); list = list.slice(0, 3); if (!list.length) return;
         var nonIST = now.getTimezoneOffset() !== -IST;
         box.innerHTML = list.map(function (w) {
-          var nadi = /nadi/i.test(w.title), href = nadi ? '/nadi-shodhana/register/?src=Home' : '/events/';
+          var nadi = /nadi/i.test(w.title), href = nadi ? '/nadi-shodhana/register/?src=Home' : '/calendar/';
           return '<a class="wscard" href="' + href + '"><span class="wsbadge">FREE</span><b>' + esc(w.title) + '</b>' +
             '<span class="wswhen">' + esc(fmt(w.t, 'Asia/Kolkata')) + ' IST</span>' +
             (nonIST ? '<span class="wslocal">Your time: ' + esc(fmt(w.t)) + '</span>' : '') +
@@ -271,11 +272,12 @@ const eventsUrl = site.eventsCsvUrl || '';
   .btn.ghost-light:hover { border-color: #FFF8EC; }
   @media (max-width: 620px) { .tsy-hero .th-inner { padding: 20px 18px 30px; gap: 12px; } .tsy-hero .th-media { max-width: 230px; } .tsy-hero .wheel { width: min(58vw, 230px); } }
   .th-note { font-size: 13px; color: #E9D8BF; margin: 16px 0 0; line-height: 1.6; }
+  .th-trust { color: #E3C77E; font-size: 12.5px; }
 
   /* The tattva wheel: emblem in the centre, the five elements around it, lighting up in the order of creation */
   .wheel { position: relative; width: min(76vw, 380px); aspect-ratio: 1; margin: 0 auto; }
   .halo { position: absolute; inset: 14%; border-radius: 50%; border: 1px solid rgba(227,199,126,.35); box-shadow: 0 0 0 1px rgba(227,199,126,.08) inset; }
-  .w-emblem { position: absolute; left: 50%; top: 50%; width: 38%; height: auto; transform: translate(-50%, -50%); border-radius: 50%; filter: drop-shadow(0 0 0 rgba(227,199,126,0)); animation: settle 10s ease-in-out infinite; }
+  .w-emblem { position: absolute; left: 50%; top: 50%; width: 38%; height: auto; transform: translate(-50%, -50%); border-radius: 50%; opacity: .55; filter: blur(.6px) drop-shadow(0 0 0 rgba(227,199,126,0)); animation: settle 10s ease-in-out infinite; }
   .el { position: absolute; width: 30%; display: flex; flex-direction: column; align-items: center; gap: 2px; opacity: .28; animation: glow 10s ease-in-out infinite; animation-delay: calc(var(--i) * 1.3s); }
   .el-shape { width: 34%; display: block; }
   .el-shape :global(svg) { width: 100%; height: auto; display: block; }
@@ -294,8 +296,8 @@ const eventsUrl = site.eventsCsvUrl || '';
   .el-jala .el-shape    { color: #E8EEF2; }
   .el-prithvi .el-shape { color: #E7C14B; }
   @keyframes glow { 0% { opacity: .28; transform: scale(.96); } 8% { opacity: 1; transform: scale(1.04); } 55% { opacity: 1; transform: scale(1); } 88% { opacity: .28; transform: scale(.96); } 100% { opacity: .28; } }
-  @keyframes settle { 0%, 52% { filter: drop-shadow(0 0 0 rgba(227,199,126,0)); transform: translate(-50%, -50%) scale(1); } 64% { filter: drop-shadow(0 0 22px rgba(227,199,126,.75)); transform: translate(-50%, -50%) scale(1.06); } 80%, 100% { filter: drop-shadow(0 0 6px rgba(227,199,126,.25)); transform: translate(-50%, -50%) scale(1); } }
-  @media (prefers-reduced-motion: reduce) { .el, .w-emblem { animation: none; opacity: 1; } }
+  @keyframes settle { 0%, 52% { filter: blur(.6px) drop-shadow(0 0 0 rgba(227,199,126,0)); transform: translate(-50%, -50%) scale(1); } 64% { filter: blur(.6px) drop-shadow(0 0 22px rgba(227,199,126,.75)); transform: translate(-50%, -50%) scale(1.06); } 80%, 100% { filter: blur(.6px) drop-shadow(0 0 6px rgba(227,199,126,.25)); transform: translate(-50%, -50%) scale(1); } }
+  @media (prefers-reduced-motion: reduce) { .el, .w-emblem { animation: none; opacity: 1; } .w-emblem { opacity: .55; } }
 
   @media (min-width: 860px) {
     .th-inner { flex-direction: row; text-align: left; gap: 54px; padding: 40px 22px 44px; }
