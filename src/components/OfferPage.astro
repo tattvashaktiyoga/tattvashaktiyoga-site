@@ -94,7 +94,7 @@ const title = offer.name.replace(' · FREE intro', ' intro');
 <NextUp type={type} offer={{ slug: offer.slug, name: offer.name, kind: offer.kind }} />
 {offer.tz && (
   <script is:inline>
-    document.querySelectorAll('.op-local').forEach(function (s) {
+    function tsyOpLocal() { document.querySelectorAll('.op-local').forEach(function (s) {
       try {
         var zone = s.getAttribute('data-tz'), tz = Intl.DateTimeFormat().resolvedOptions().timeZone; if (zone === tz) return;
         var now = new Date(), p = new Intl.DateTimeFormat('en-US', { timeZone: zone, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }).formatToParts(now);
@@ -104,7 +104,8 @@ const title = offer.name.replace(' · FREE intro', ' intro');
         var same = t.toLocaleDateString('en-CA', { timeZone: zone }) === t.toLocaleDateString('en-CA');
         s.querySelector('dd').textContent = t.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) + (same ? '' : ' (the day before)'); s.hidden = false;
       } catch (e) {}
-    });
+    }); }
+    tsyOpLocal(); document.addEventListener('tsy:classtimes', tsyOpLocal);
   </script>
 )}
 <StickyCta text={title + (free ? ' · FREE' : '')} label={free ? 'Register FREE' : 'Register'} href="#register" hideOn="#register" />

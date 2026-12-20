@@ -28,6 +28,8 @@ export const site = {
   ],
   // New-site calendar: published CSV of the "TSY Calendar" tab of the YS Events sheet. Blank = the built-in copy in src/data/calendar.js.
   calendarCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQurwDFxEAjf94Per8cVx0Uo3xmliRXFq2DRg_98H7yaBg0OZ_RUQaHVEAiXPVniyPBLsdJyGiUOn8K/pub?gid=1634425591&single=true&output=csv",   // TSY Calendar tab (published 4 Dec 2026)
+  // Live class times (20 Dec 2026): published CSV of the "TSY Classes" tab. Read by src/components/ClassTimes.astro; blank = built-in times only.
+  classTimesCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQurwDFxEAjf94Per8cVx0Uo3xmliRXFq2DRg_98H7yaBg0OZ_RUQaHVEAiXPVniyPBLsdJyGiUOn8K/pub?gid=1246326252&single=true&output=csv",
   statsCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQurwDFxEAjf94Per8cVx0Uo3xmliRXFq2DRg_98H7yaBg0OZ_RUQaHVEAiXPVniyPBLsdJyGiUOn8K/pub?gid=1155328677&single=true&output=csv",      // published CSV of the "Stats" tab (for a future "by the numbers" section)
 
   // Hero video: drop a calm 6–10s muted clip at /public/assets/hero.mp4 and set the path

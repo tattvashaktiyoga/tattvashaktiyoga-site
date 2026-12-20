@@ -1,0 +1,63 @@
+---
+// Live class times (20 Dec 2026). The built-in times in src/data/offerings.js are what every page shows first
+// and what Google sees. If the "TSY Classes" tab of the YS Events sheet (site.classTimesCsvUrl) has a valid,
+// different time for a class, this swaps it in on the page: the shown label wherever it appears, and the
+// data-tz / data-h / data-m attributes that the "your time" scripts use (they re-run on the tsy:classtimes event).
+// Safety: a row is used only if the hour/minute are whole numbers in range, the time zone is real, and the
+// "Shown as" text contains the same clock time (6:30 AM …). Anything else is ignored and the built-in time stays.
+import { slots, courses } from '../data/offerings.js';
+import { site } from '../data/site.js';
+const CT = [
+  ...slots.map((s) => ({ key: s.key, label: s.label, tz: s.tz, h: s.h, m: s.m })),
+  ...courses.filter((c) => c.ctLabel && c.tz).map((c) => ({ key: c.slug, label: c.ctLabel, tz: c.tz, h: c.h, m: c.m }))
+];
+const CTURL = site.classTimesCsvUrl || '';
+---
+<script is:inline define:vars={{ CT, CTURL }}>
+  (function () {
+    if (!CTURL || !CT.length || !window.fetch) return;
+    function csv(t) { var rows = [], row = [], cur = '', q = false;
+      for (var i = 0; i < t.length; i++) { var c = t[i];
+        if (q) { if (c === '"') { if (t[i + 1] === '"') { cur += '"'; i++; } else q = false; } else cur += c; }
+        else if (c === '"') q = true; else if (c === ',') { row.push(cur); cur = ''; }
+        else if (c === '\n') { row.push(cur); rows.push(row); row = []; cur = ''; } else if (c !== '\r') cur += c; }
+      if (cur !== '' || row.length) { row.push(cur); rows.push(row); } return rows; }
+    function ok(r) {
+      var h = Number(r.h), m = Number(r.m);
+      if (!(String(r.h).trim() !== '' && String(r.m).trim() !== '' && Number.isInteger(h) && h >= 0 && h <= 23 && Number.isInteger(m) && m >= 0 && m <= 59)) return false;
+      if (!r.label || r.label.length > 48 || /[<>]/.test(r.label)) return false;
+      try { new Intl.DateTimeFormat('en-US', { timeZone: r.tz }).format(new Date()); } catch (e) { return false; }
+      var hm = (((h + 11) % 12) + 1) + ':' + (m < 10 ? '0' : '') + m;
+      var re = new RegExp('(^|[^0-9])' + hm.replace(':', '\\:') + '\\b');
+      if (!re.test(r.label)) return false;
+      if (r.label.indexOf(h < 12 ? 'AM' : 'PM') < 0) return false;
+      return true;
+    }
+    function apply(rows) {
+      var changed = CT.map(function (b) { var r = rows[b.key]; return r && ok(r) && (r.label !== b.label || +r.h !== b.h || +r.m !== b.m || r.tz !== b.tz) ? [b, r] : null; }).filter(Boolean);
+      if (!changed.length) return;
+      var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, { acceptNode: function (n) { var p = n.parentNode && n.parentNode.nodeName; return p === 'SCRIPT' || p === 'STYLE' ? 2 : 1; } });
+      var nodes = []; while (w.nextNode()) nodes.push(w.currentNode);
+      nodes.forEach(function (n) { var v = n.nodeValue, o = v; changed.forEach(function (c) { if (v.indexOf(c[0].label) > -1) v = v.split(c[0].label).join(c[1].label); }); if (v !== o) n.nodeValue = v; });
+      changed.forEach(function (c) {
+        document.querySelectorAll('[data-tz="' + c[0].tz + '"][data-h="' + c[0].h + '"][data-m="' + c[0].m + '"]').forEach(function (el) {
+          el.setAttribute('data-tz', c[1].tz); el.setAttribute('data-h', String(+c[1].h)); el.setAttribute('data-m', String(+c[1].m)); });
+        c[0].label = c[1].label; c[0].tz = c[1].tz; c[0].h = +c[1].h; c[0].m = +c[1].m;
+      });
+      var detail = {}; CT.forEach(function (b) { detail[b.key] = { label: b.label, tz: b.tz, h: b.h, m: b.m }; });
+      document.dispatchEvent(new CustomEvent('tsy:classtimes', { detail: detail }));
+    }
+    fetch(CTURL + (CTURL.indexOf('?') > -1 ? '&' : '?') + 'cb=' + Date.now())
+      .then(function (r) { return r.ok ? r.text() : Promise.reject(); })
+      .then(function (t) {
+        var rows = csv(t); if (!rows.length) return;
+        var hd = rows[0].map(function (x) { return x.toLowerCase().trim(); });
+        var ix = function (p) { return hd.findIndex(function (x) { return x.indexOf(p) === 0; }); };
+        var K = ix('key'), TZ = ix('time zone'), H = ix('hour'), M = ix('minute'), L = ix('shown as');
+        if ([K, TZ, H, M, L].some(function (i) { return i < 0; })) return;
+        var map = {};
+        rows.slice(1).forEach(function (r) { var k = (r[K] || '').trim(); if (k) map[k] = { tz: (r[TZ] || '').trim(), h: (r[H] || '').trim(), m: (r[M] || '').trim(), label: (r[L] || '').trim() }; });
+        apply(map);
+      }).catch(function () {});
+  })();
+</script>

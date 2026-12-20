@@ -132,7 +132,7 @@ const teacher = 'A family of teachers, disciples of Ma Shakti Devpriya Anandnath
 {!heal && <StickyCta text="Pancha Tattva Yoga · FREE trial class" label="Book FREE" href="#reg-top" hideOn=".reg-main" />}
 {!heal && (
   <script is:inline>
-    document.querySelectorAll('.tslot').forEach(function (s) {
+    function tsyTslots() { document.querySelectorAll('.tslot').forEach(function (s) {
       try {
         var zone = s.getAttribute('data-tz'), tz = Intl.DateTimeFormat().resolvedOptions().timeZone; if (zone === tz) return;
         var now = new Date(), p = new Intl.DateTimeFormat('en-US', { timeZone: zone, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }).formatToParts(now);
@@ -141,7 +141,8 @@ const teacher = 'A family of teachers, disciples of Ma Shakti Devpriya Anandnath
         var t = new Date(Date.UTC(g('year'), g('month') - 1, g('day'), +s.getAttribute('data-h'), +s.getAttribute('data-m')) - off * 60000);
         var el = s.querySelector('[data-local]'); el.textContent = '(your time ' + t.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) + ')'; el.hidden = false;
       } catch (e) {}
-    });
+    }); }
+    tsyTslots(); document.addEventListener('tsy:classtimes', tsyTslots);
   </script>
 )}
 <style>

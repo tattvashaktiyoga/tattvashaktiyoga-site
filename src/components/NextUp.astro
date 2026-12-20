@@ -21,7 +21,7 @@ const offerNames = [...workshops, ...courses].flatMap((o) => [o.name, ...(o.aka 
 const scheduleUrl = '';
 const eventsUrl = heal ? (site.eventsCsvUrl || '') : '';
 const SITE = (Astro.site ? Astro.site.href : 'https://tattvashaktiyoga.com/');
-const fallback = heal ? [] : slots.map((s) => ({ name: 'Pancha Tattva Yoga · ' + s.name, days: s.days, time: s.label, tz: s.tz, h: s.h, m: s.m, dur: 45 }));
+const fallback = heal ? [] : slots.map((s) => ({ key: s.key, name: 'Pancha Tattva Yoga · ' + s.name, days: s.days, time: s.label, tz: s.tz, h: s.h, m: s.m, dur: 45 }));
 ---
 <script define:vars={{ type, scheduleUrl, eventsUrl, fallback, SITE, offerSlug, offerName, calendarUrl, calFallback, offerNames }}>
   (function () {
@@ -165,7 +165,9 @@ const fallback = heal ? [] : slots.map((s) => ({ name: 'Pancha Tattva Yoga · ' 
       return;
     }
     var url = type === 'heal' ? eventsUrl : scheduleUrl;
-    if (type !== 'heal') paint(sessions(fallback));
+    if (type !== 'heal') { paint(sessions(fallback));
+      // live class times (ClassTimes.astro): repaint the next class with the sheet's time
+      document.addEventListener('tsy:classtimes', function (e) { fallback.forEach(function (f) { var r = e.detail && e.detail[f.key]; if (r) { f.time = r.label; f.tz = r.tz; f.h = r.h; f.m = r.m; } }); paint(sessions(fallback)); }); }
     if (url) fetch(url + (url.indexOf('?') > -1 ? '&' : '?') + 'cb=' + Date.now())
       .then(function (r) { return r.ok ? r.text() : Promise.reject(); })
       .then(function (txt) {
