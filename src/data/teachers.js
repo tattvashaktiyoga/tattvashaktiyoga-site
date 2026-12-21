@@ -1,4 +1,4 @@
-// Teachers of Tattva Shakti Yoga, in the order shown on the site (Ashish last).
+// Teachers of Tattva Shakti Yoga, in the order shown on the site (Ashish last). Jhankhna added 21 Dec 2026 (her own profile text).
 // photo: null = emblem placeholder until a photo is supplied.
 // Sources: Alpna's "About Tattva Shakti Yoga" input (Dec 2026), supremelighthealing.com (Aghdas), ashishanant.com (Ashish).
 export const teachers = [
@@ -59,6 +59,26 @@ export const teachers = [
     link: null
   },
   {
+    id: "jhankhna",
+    name: "Jhankhna",
+    based: "US",
+    role: "Tantra Practitioner · Ayurveda Practitioner · Yoga Teacher",
+    teaches: "Pancha Tattva Yoga (Basic), US slot",
+    photo: "/assets/teachers/jhankhna.jpg",
+    short: "A Tantra practitioner, Ayurveda practitioner and yoga teacher who has taught yoga in her community for over 14 years.",
+    bio: [
+      "Jhankhna is a Tantra practitioner, Ayurveda practitioner and yoga teacher. She is a disciple of Ma Shakti Devpriya Anandnath ji and Acharya Agyaatadarshan Anandnath ji. After the first three decades of her journey, spent on Wall Street, she found her path to healing, physically, mentally, emotionally and spiritually, through the blessings and guidance of the Guru Mandala. Her passion for healing has now become the motivation for practising, teaching and sharing the knowledge of our ancient Vedic systems of Ayurveda and Yoga.",
+      "Jhankhna is an ardent practitioner of Tattva Shakti Vigyaan. As a TSV practitioner, she has been able to continuously expand her vision and knowledge, which brings her closer to her inner Self.",
+      "As an Ayurveda Wellness Counselor and a Panchakarma specialist, Jhankhna focuses on diet and lifestyle changes first, as that, she believes, is the only way one can take charge of one's health. Both diet and lifestyle can help us bring and maintain balance and harmony with the environment around us.",
+      "Jhankhna has been teaching yoga in her community for over 14 years."
+    ],
+    credentials: [
+      "Ayurveda Wellness Counselor",
+      "Panchakarma specialist"
+    ],
+    link: null
+  },
+  {
     id: "ashish",
     name: "Ashish Anant",
     based: "India",
@@ -67,8 +87,8 @@ export const teachers = [
     photo: "/assets/teachers/ashish.jpg",
     short: "Brings together traditional yogic learning and the realities of contemporary life.",
     bio: [
-      "Ashish Anant is a Yoga teacher and a Tantra practitioner whose journey brings together years of disciplined practice and the realities of contemporary life. He is a disciple of Ma Shakti Devpriya Anandnath ji and Acharya Agyaatadarshan Anandnath ji, and has received the blessings of Yoga Param Guru Shri Balendu Giri Maharaj ji.",
-      "He believes that true learning comes from experience, and that only the Masters can facilitate it. Alongside his sadhana under their guidance, he has trained formally in Yoga at Sivananda and S-VYASA, where he is now pursuing a Master's degree in Yoga.",
+      "Ashish Anant is a Yoga teacher and a Tantra practitioner whose journey brings together years of disciplined practice and the realities of contemporary life. He is a disciple of Ma Shakti Devpriya Anandnath ji and Acharya Agyaatadarshan Anandnath ji, and has also received the blessings of Yoga Param Guru Shri Balendu Giri Maharaj ji.",
+      "He believes that true learning comes from experience, and that only the Masters can facilitate it. Alongside his sadhana under their guidance, he has trained formally in Yoga at Sivananda and S-VYASA, where he is also pursuing a Master's degree in Yoga.",
       "His corporate background brings a practical, grounded perspective, making traditional yogic wisdom relevant to modern life. His teaching is progressive and experiential. It draws on traditional practices, classical texts and contemporary research, while staying rooted in the lineage from which he has learnt.",
       "He also volunteers with Shri Anand Shakti Ashram and The Shakti Multiversity, helping make authentic yogic knowledge accessible to sincere seekers."
     ],
@@ -77,6 +97,6 @@ export const teachers = [
       "Yoga Instructor Course (YIC), S-VYASA (Swami Vivekananda Yoga Anusandhana Samsthana), Bengaluru",
       "M.Sc. (Yoga), S-VYASA (pursuing)"
     ],
-    link: { label: "YouTube: @tattvashaktiyoga", href: "https://www.youtube.com/@tattvashaktiyoga" }
+    link: null
   }
 ];
