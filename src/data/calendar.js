@@ -5,7 +5,7 @@ export const calendar = [
   "date": "2027-02-01",
   "end": "",
   "shown": "Starts Mon 1 Feb",
-  "time": "Mon · Wed · Fri, 6:30 AM IST and 7:45 AM US Eastern",
+  "time": "Mon · Wed · Fri, 6:30 AM IST and 8:00 AM US Eastern",
   "title": "Pancha Tattva Yoga (Basic): live classes begin",
   "type": "Class",
   "price": "First class FREE",
