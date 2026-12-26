@@ -7,7 +7,7 @@ const { type = 'shakti', button = 'Register →', offer = null, next = null, wi
 // Coupon code box (12 Dec 2026): on the class booking form and paid courses/workshops; never on FREE workshops.
 // The site only collects the code; the funnel engine checks it against the Coupons tab (Website development tab, section 10).
 const showCode = withCode !== null ? withCode : (type === 'shakti');
-// next = { label, href, text }: the "Goes well with" card on the thank-you screen
+// next = { label, href, text }: the "Also explore" card on the thank-you screen
 // offer = { slug, name, kind: 'workshop' | 'course' } for the per-offer pages /register/<slug>/.
 // Until the go-live engine update, workshops post as type "heal" and courses as "shakti" (so today's engine
 // still logs them); the extra "offer" field tells the updated engine which workshop/course it is.
@@ -151,7 +151,7 @@ const waIcon = '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentCol
     <p class="t-code" hidden>Your code <b></b> is noted. We'll confirm it with you on WhatsApp.</p>
     {heal && <p>We are glad that you have chosen this step in your yogic journey. 🌿</p>}
     {!heal && <p>See you on the mat 🧘‍♂️</p>}
-    {next && <div class="t-next"><span>Goes well with</span><a href={next.href}><b>{next.label}</b> →</a><small>{next.text}</small></div>}
+    {next && <div class="t-next"><span>Also explore</span><a href={next.href}><b>{next.label}</b> →</a><small>{next.text}</small></div>}
     <p class="t-sign">In the service of divinity within you,<br /><b>Tattva Shakti Yoga</b></p>
     <div class="t-act"><a class="btn ghost" href={shareUrl} target="_blank" rel="noopener"><Fragment set:html={waIcon} /> Invite a friend</a></div>
     <p class="note">Questions? <a href={waDirect} target="_blank" rel="noopener">Message us on WhatsApp</a>.</p>

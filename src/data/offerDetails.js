@@ -2,7 +2,7 @@
 // Source: "Offer page outlines" tab of the Offerings Framework doc (reviewed by Ashish, 5 Dec 2026).
 // Facts (length, schedule, fee) come from src/data/offerings.js; this file holds the words.
 // chips: tone "gold" = FREE / price, "teal" = format, "rose" = benefit.
-// next = the small "Goes well with" card at the bottom of the page and on the thank-you screen.
+// next = the small "Also explore" card at the bottom of the page and on the thank-you screen.
 // Text fields may use <b class="k">key words</b> (maroon, bold) and <em>…</em> (italic) for emphasis; they are rendered as HTML.
 // Optional: theme (page colour theme), quote {text, src}, why [{t, d}] cards, gains [] (benefit chips).
 

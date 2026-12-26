@@ -2,7 +2,7 @@
 // Pancha Tattva Yoga (Basic): info page for the membership (5 Dec 2026). Booking: /sessions/register/ (?plan= preselects).
 // Opening on the Pancha Tattvas reviewed by Ashish (Offer page outlines tab). Class data from src/data/offerings.js.
 // 26 Dec 2026: more graphical: element symbols (same shapes as the Tattva wheel), icon cards, slot cards with
-// local time. Same day: rings (no symbols) for the universe and the Pancha Koshas, practice list, no week themes. "Your next step" became "Goes well with" (the offers are not a sequence).
+// local time. Same day: rings (no symbols) for the universe and the Pancha Koshas, practice list, no week themes. "Your next step" became "Also explore" (the offers are not a sequence).
 import Base from '../layouts/Base.astro';
 import TattvaWheel from '../components/TattvaWheel.astro';
 import { slots, plans, founding, ptyStart } from '../data/offerings.js';
@@ -125,12 +125,12 @@ const icon = {
         <ul>{cantIgnore.map(([k, t]) => <li class={`t-${k}`}><b>{E[k].en}</b><span>{t}</span></li>)}</ul>
       </div>
 
-      <div class="pg-so">
-        <div class="pg-wheel"><TattvaWheel width={190} /></div>
+      <div class="pg-panel pg-so">
+        <div class="pg-wheel"><TattvaWheel width={180} /></div>
         <div>
-          <span class="pg-n light">4</span>
-          <h3>And so, Pancha Tattva Yoga</h3>
-          <p><b>When the elements are in balance, we are well</b>; when one is disturbed, it shows in body and mind. Pancha Tattva Yoga works directly with these five, through yoga.</p>
+          <div class="pg-head"><span class="pg-n">4</span><h3>And so, Pancha Tattva Yoga</h3></div>
+          <p><b class="k">When the elements are in balance, we are well.</b> When one is disturbed, body and mind feel it.</p>
+          <p>Pancha Tattva Yoga works with all five, in every class.</p>
         </div>
       </div>
     </section>
@@ -186,7 +186,7 @@ const icon = {
     </section>
 
     <section class="section">
-      <a class="card op-nextstep" href="/courses/pranayama-and-chanting/"><span>Goes well with</span><b>Pranayama and Chanting →</b><small>The foundations of pranayama, Mon · Wed · Fri, after Nadi Shodhana.</small></a>
+      <a class="card op-nextstep" href="/courses/pranayama-and-chanting/"><span>Also explore</span><b>Pranayama and Chanting →</b><small>The foundations of pranayama.</small></a>
     </section>
   </main>
   <StickyCta text="Pancha Tattva Yoga · first class FREE" label="Book FREE trial" href={book + '?src=pty-page'} hideOn=".pty .cta-row" />
@@ -245,17 +245,15 @@ const icon = {
   .dosha small { font-size: 11.5px; color: #5c5650; }
   .tr-row { display: flex; flex-wrap: wrap; gap: 6px 12px; }
   .mini { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; }
-  .pg-so { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 22px; align-items: center; background: linear-gradient(135deg, #4A0A30, #6E1446); color: #F7EDE3; border-radius: 16px; padding: 24px 26px; }
-  .pg-so h3 { color: #FFF8EC; margin: 0 0 8px; font-family: 'Marcellus', Georgia, serif; font-size: 22px; font-weight: 400; }
-  .pg-so p { margin: 0; color: #F1E2D6; }
-  .pg-so b { color: #F3D98B; font-weight: 600; }
+  .pg-so { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 24px; align-items: center; }
+  .pg-wheel { background: radial-gradient(circle, #6E1446 0%, #4A0A30 80%); border-radius: 18px; padding: 14px; aspect-ratio: 1; display: flex; align-items: center; justify-content: center; }
   @media (max-width: 600px) {
     .pg-chain { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
     .tok { padding: 10px 2px 8px; } .tok-s { width: 30px; height: 30px; } .tok-d { font-size: 14px; } .tok-e { font-size: 10px; letter-spacing: .02em; }
     .pg-arrow { display: none; }
     .tr { grid-template-columns: minmax(0, 1fr); gap: 8px; }
     .tr-doshas { flex-wrap: nowrap; gap: 6px; } .dosha { min-width: 0; flex: 1 1 0; padding: 8px 4px; }
-    .pg-so { grid-template-columns: minmax(0, 1fr); text-align: center; padding: 22px 18px; }
+    .pg-so { grid-template-columns: minmax(0, 1fr); } .pg-wheel { max-width: 220px; margin: 0 auto; }
   }
 
   .pty-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 6px 0 16px; }
