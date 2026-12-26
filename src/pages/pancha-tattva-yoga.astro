@@ -6,6 +6,8 @@
 import Base from '../layouts/Base.astro';
 import TattvaWheel from '../components/TattvaWheel.astro';
 import { slots, plans, founding, ptyStart } from '../data/offerings.js';
+import { teachers } from '../data/teachers.js';
+import { testimonials } from '../data/testimonials.js';
 import StickyCta from '../components/StickyCta.astro';
 const book = '/sessions/register/';
 const money = (inr, usd) => '₹' + Number(inr).toLocaleString('en-IN') + ' / $' + usd;
@@ -48,6 +50,19 @@ const youRings = nest([
   { t: 'Anandamaya', w: 'bliss', fill: '#F7E3EC' }, { t: 'Vijnanamaya', w: 'wisdom', fill: '#F1D3E1' }, { t: 'Manomaya', w: 'mind', fill: '#EAC5D7' }, { t: 'Pranamaya', w: 'energy', fill: '#E2B6CC' }, { t: 'Annamaya', w: 'body', fill: '#F3E7CC' }
 ], 'Five layers: anandamaya (bliss), the widest, then vijnanamaya (wisdom), manomaya (mind), pranamaya (energy), and annamaya (the body) at the core', true);
 const cantIgnore = [['earth', 'You stand on it and live on what grows from it'], ['water', 'Most of your body is water'], ['fire', 'Warmth and digestion keep you alive'], ['air', 'You breathe it in, thousands of times a day'], ['space', 'Everything, in you and around you, happens in it']];
+// Who teaches (Schedule and Teachers tab: Ashish, Alpna, Aghdas; Jhankhna from 1 March 2027)
+const team = ['ashish', 'alpna', 'aghdas', 'jhankhna'].map((id) => teachers.find((t) => t.id === id)).filter(Boolean);
+const quotes = ['vijay', 'pablo'].map((id) => testimonials.find((t) => t.id === id)).filter(Boolean);
+const monthly = plans.find((p) => p.key === 'monthly');
+const india = slots.find((x) => x.key === 'india'), us = slots.find((x) => x.key === 'us');
+// Before you start: answers taken from the FAQ page (settled answers only)
+const before = [
+  ['Is it for beginners?', 'Yes. No experience is needed: your teacher shows easier versions of every pose. Mondays are the best day to start.'],
+  ['How do I join?', 'Live online. Once you have booked, the joining link comes on WhatsApp before each class.'],
+  ['What do I need?', 'A mat, a quiet space with room to stretch, comfortable clothes, and a device with a camera. Practise on a light stomach.'],
+  ['I have a health condition.', 'Tell your teacher before your first class so the practice can be adapted. For heart conditions, high blood pressure and similar, check with your doctor first.'],
+  ['Can I pay monthly?', 'Yes. Choose monthly, quarterly or half-yearly after your FREE trial; we share the contribution details on WhatsApp.']
+];
 const practice = ['Breathwork', 'Asanas', 'Pranayama', 'Relaxation', 'Meditation'];
 const tradLine = { ay: 'Health is a balance of three doshas, each made of two elements.', na: 'Heals with the elements themselves.', un: 'Works with four elements and the humours that come from them.' };
 const doshas = [['Vata', ['air', 'space']], ['Pitta', ['fire', 'water']], ['Kapha', ['earth', 'water']]];
@@ -55,7 +70,7 @@ const doshas = [['Vata', ['air', 'space']], ['Pitta', ['fire', 'water']], ['Kaph
 const why = [
   { t: 'Built on the five elements', ico: 'five', lead: 'Every class works with the <b class="k">five elements</b>, so you understand <em>why</em> a practice helps.', pts: ['Learn which practice balances which element', 'Tailor your practice to your own make-up', 'Rooted in the <b class="k">Guru–Shishya Parampara</b> and the classical texts'] },
   { t: 'Your growth, not a crowd', ico: 'group', lead: 'Unlike mass yoga apps and recorded videos, <b class="k">our focus is your growth</b>, in live classes where real interaction is possible.', pts: ['No more than <b class="k">20 people</b> in a class', 'The teacher can <b class="k">see and guide</b> the group', 'Room to ask questions, in class or on WhatsApp'] },
-  { t: 'Teachers who know you', ico: 'teacher', lead: 'A <b class="k">small family of teachers</b> who come to know you and your practice.', pts: ['They come to know your level and any health condition you share', 'Guidance on adapting the practice to you', 'Missed a class? <b class="k">Join the other slot</b> the same day'] }
+  { t: 'Teachers who know you', ico: 'teacher', lead: 'A <b class="k">small family of teachers</b> who come to know you and your practice.', pts: ['They come to know your level and any health condition you share', 'Guidance on adapting the practice to you'] }
 ];
 const icon = {
   group: '<svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="32" cy="20" r="7"/><path d="M19 46c1.5-8 6.5-12 13-12s11.5 4 13 12"/><circle cx="14" cy="26" r="5"/><path d="M5 46c1-6 4.5-9 9-9 2.6 0 4.8 1 6.3 2.8"/><circle cx="50" cy="26" r="5"/><path d="M59 46c-1-6-4.5-9-9-9-2.6 0-4.8 1-6.3 2.8"/></g></svg>',
@@ -63,17 +78,24 @@ const icon = {
   five: '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="3 4"/><g><circle cx="32" cy="11" r="5" fill="#7A6BB8"/><circle cx="52" cy="26" r="5" fill="#5E9BC9"/><path d="M44 47l5 9h-10z" fill="#E63B2E"/><path d="M15 50a6 6 0 0 0 12 0a6 4 0 0 1-12 0z" fill="#2F6F9F"/><rect x="8" y="21" width="10" height="10" fill="#B8892E"/></g><circle cx="32" cy="32" r="4" fill="currentColor"/></svg>'
 };
 ---
-<Base title="Pancha Tattva Yoga (Basic) · Live yoga classes online" description="Live online yoga three mornings a week, India and US slots: asanas, breath, relaxation and chanting on the theme of the five elements. First class FREE." active="/offerings/" ogImage="/assets/og/og-class.jpg" ogImageAlt="Pancha Tattva Yoga (Basic) · Tattva Shakti Yoga">
+<Base title="Pancha Tattva Yoga · Live online yoga classes (India & US)" description="Live online yoga classes three mornings a week, India and US slots: breathwork, asanas, pranayama, relaxation and meditation on the theme of the five elements. First class FREE." active="/offerings/" ogImage="/assets/og/og-class.jpg" ogImageAlt="Pancha Tattva Yoga (Basic) · Tattva Shakti Yoga">
   <main class="wrap page pty">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/offerings/">Offerings</a> <span aria-hidden="true">›</span> <a href="/offerings/#classes">Classes</a> <span aria-hidden="true">›</span> <span aria-current="page">Pancha Tattva Yoga (Basic)</span></nav>
     <div class="kicker">Membership · live online classes</div>
-    <h1>Pancha Tattva Yoga (Basic)</h1>
-    <p class="lead">A full yoga practice, three mornings a week: asanas, breath, relaxation and chanting. What makes it different is the theme running through every class: <b class="k">connecting with the five elements</b>, earth, water, fire, air and space, within you, and <em>strengthening, purifying and balancing them</em>.</p>
-    <div class="chips pty-els">{els.map(([e, w, c]) => <span class={`chip ${c}`}><b>{e}</b>&nbsp;· {w}</span>)}</div>
-    <div class="chips">
-      <span class="chip gold">First class FREE</span><span class="chip teal">Live online</span><span class="chip teal">Mon · Wed · Fri</span><span class="chip teal">45 min</span><span class="chip teal">Max 20 people</span><span class="chip teal">India and US mornings</span>
-    </div>
+    <div class="pty-title"><h1>Pancha Tattva Yoga (Basic)</h1><a class="free-flash" href={book + '?src=pty-badge'}><span>First class</span><b>FREE</b></a></div>
+    <p class="lead">A full yoga practice, three mornings a week: breathwork, asanas, pranayama, relaxation and meditation. What makes it different is the theme running through every class: <b class="k">connecting with the five elements</b>, earth, water, fire, air and space, within you, and <em>strengthening, purifying and balancing them</em>.</p>
     <div class="cta-row"><a class="cta" href={book + '?src=pty-page'}>Book your FREE trial class</a> <a class="cta gold" href="#plans">See the plans</a></div>
+    <dl class="pty-facts">
+      <div><dt>When</dt><dd>Mon · Wed · Fri, 45 min</dd></div>
+      <div><dt>Time</dt><dd>{india.label} or {us.label}</dd></div>
+      <div><dt>Where</dt><dd>Live online</dd></div>
+      <div><dt>Plans</dt><dd>{money(monthly.inr, monthly.usd)} a month</dd></div>
+      <div><dt>Trial</dt><dd>First class FREE</dd></div>
+    </dl>
+    <div class="pty-team">
+      <span class="tm-faces">{team.map((t) => <img src={t.photo} alt="" width="44" height="44" loading="lazy" />)}</span>
+      <span>Taught by {team.map((t) => t.name.split(' ')[0]).slice(0, -1).join(', ')} and {team[team.length - 1].name.split(' ')[0]}, from our family of teachers. <a href="/teachers/">Meet them →</a></span>
+    </div>
 
     <section class="section pty-glory">
       <h2>Five elements make up the universe. They make you too.</h2>
@@ -118,19 +140,21 @@ const icon = {
             <div class="tr-row">{['earth', 'water', 'fire', 'air'].map((k) => <span class={`mini t-${k}`}><span class="tok-s sm" set:html={E[k].svg}></span>{k}</span>)}</div>
           </div>
         </div>
+        <div class="pg-ignore">
+          <h4>You can't ignore them</h4>
+          <ul>{cantIgnore.map(([k, t]) => <li class={`t-${k}`}><b>{E[k].en}</b><span>{t}</span></li>)}</ul>
+        </div>
       </div>
 
-      <div class="pg-ignore">
-        <h3>You can't ignore them</h3>
-        <ul>{cantIgnore.map(([k, t]) => <li class={`t-${k}`}><b>{E[k].en}</b><span>{t}</span></li>)}</ul>
-      </div>
-
-      <div class="pg-panel pg-so">
-        <div class="pg-wheel"><TattvaWheel width={180} /></div>
-        <div>
-          <div class="pg-head"><span class="pg-n">4</span><h3>And so, Pancha Tattva Yoga</h3></div>
-          <p><b class="k">When the elements are in balance, we are well.</b> When one is disturbed, body and mind feel it.</p>
-          <p>Pancha Tattva Yoga works with all five, in every class.</p>
+      <div class="pg-panel">
+        <div class="pg-head"><span class="pg-n">4</span><h3>And so, Pancha Tattva Yoga</h3></div>
+        <div class="pg-so">
+          <div class="pg-wheel"><TattvaWheel width={172} /></div>
+          <div>
+            <p><b class="k">When the elements are in balance, we are well.</b> When one is disturbed, body and mind feel it.</p>
+            <p>Pancha Tattva Yoga works with all five, in every class.</p>
+            <p class="pg-unique">A unique offering, drawing on both <b>Yoga</b> and <b>Tantra</b>.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -149,6 +173,10 @@ const icon = {
           <h3>{w.t}</h3><p set:html={w.lead} /><ul class="ticks">{w.pts.map((x) => <li set:html={x} />)}</ul>
         </div>
       ))}</div>
+      <div class="pty-quotes">{quotes.map((q) => (
+        <figure class="pq"><blockquote>“{q.excerpt}”</blockquote><figcaption>{q.photo && <img src={q.photo} alt="" width="36" height="36" loading="lazy" />}<span><b>{q.name}</b>, {q.place}</span></figcaption></figure>
+      ))}</div>
+      <p class="small"><a href="/testimonials/">More from our students →</a></p>
     </section>
 
     <section class="section">
@@ -171,9 +199,15 @@ const icon = {
       <p class="small">Classes begin on <b>{ptyStart}</b>.</p>
     </section>
 
+    <section class="section">
+      <h2>Before you start</h2>
+      <div class="pty-before">{before.map(([q, a]) => <div class="pb"><b>{q}</b><p>{a}</p></div>)}</div>
+      <p class="small">More answers on the <a href="/faq/">FAQ page</a>.</p>
+    </section>
+
     <section class="section" id="plans">
       <h2>Plans</h2>
-      <p>Start with a FREE class. Choose a plan and we'll confirm it, and the payment, with you on WhatsApp after your trial.</p>
+      <p>Every plan covers <b>all three classes a week, in either slot</b>. Start with a FREE class; after your trial, choose a plan and we confirm it, and the contribution details, with you on WhatsApp.</p>
       <div class="pty-plans">
         {plans.map((p) => (
           <a class={`card pty-plan ${p.key === 'quarterly' ? 'feat' : ''}`} href={book + '?plan=' + p.key}>
@@ -182,13 +216,29 @@ const icon = {
           </a>
         ))}
       </div>
-      <a class="card pty-founding" href={book + '?plan=founding'}><b>Founding members:</b> join between {founding.window} and pay {money(founding.inr, founding.usd)} a month for your first {founding.months} months. <span class="go">Choose →</span></a>
+      <a class="card pty-founding" href={book + '?plan=founding'}><b>Founding members:</b> join from {founding.window.replace(" – ", " to ")} and pay {money(founding.inr, founding.usd)} a month for your first {founding.months} months. <span class="go">Choose →</span></a>
     </section>
 
     <section class="section">
       <a class="card op-nextstep" href="/courses/pranayama-and-chanting/"><span>Also explore</span><b>Pranayama and Chanting →</b><small>The foundations of pranayama.</small></a>
     </section>
   </main>
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org', '@type': 'Course',
+    name: 'Pancha Tattva Yoga (Basic)',
+    description: 'Live online yoga classes three mornings a week: breathwork, asanas, pranayama, relaxation and meditation on the theme of the five elements.',
+    url: 'https://tattvashaktiyoga.com/pancha-tattva-yoga/',
+    provider: { '@type': 'Organization', name: 'Tattva Shakti Yoga', url: 'https://tattvashaktiyoga.com/' },
+    inLanguage: 'en',
+    offers: [
+      { '@type': 'Offer', category: 'Subscription', price: monthly.inr, priceCurrency: 'INR', url: 'https://tattvashaktiyoga.com/pancha-tattva-yoga/#plans' },
+      { '@type': 'Offer', category: 'Subscription', price: monthly.usd, priceCurrency: 'USD', url: 'https://tattvashaktiyoga.com/pancha-tattva-yoga/#plans' }
+    ],
+    hasCourseInstance: slots.map((sl) => ({
+      '@type': 'CourseInstance', name: sl.name, courseMode: 'online', location: { '@type': 'VirtualLocation', url: 'https://tattvashaktiyoga.com/pancha-tattva-yoga/' },
+      courseSchedule: { '@type': 'Schedule', repeatFrequency: 'P1W', byDay: ['https://schema.org/Monday', 'https://schema.org/Wednesday', 'https://schema.org/Friday'], startDate: '2027-02-01', startTime: String(sl.h).padStart(2, '0') + ':' + String(sl.m).padStart(2, '0'), duration: 'PT45M', scheduleTimezone: sl.tz }
+    }))
+  })}></script>
   <StickyCta text="Pancha Tattva Yoga · first class FREE" label="Book FREE trial" href={book + '?src=pty-page'} hideOn=".pty .cta-row" />
   <script is:inline>
     // "That's 8:00 PM where you are": converts each slot to the visitor's time zone (skipped if it's the same zone).
@@ -209,6 +259,44 @@ const icon = {
   </script>
 </Base>
 <style>
+  .pty-title { display: flex; align-items: center; gap: 14px 18px; flex-wrap: wrap; }
+  .pty-title h1 { margin-bottom: 0; }
+  .free-flash { position: relative; overflow: hidden; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1; padding: 9px 14px 8px; border-radius: 12px; background: linear-gradient(135deg, #E2B746, #C9A24A); color: #3A2A08; text-decoration: none; box-shadow: 0 4px 14px rgba(201,162,74,.45); transform: rotate(-4deg); animation: ff-pulse 2.6s ease-in-out infinite; }
+  .free-flash span { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; font-weight: 600; }
+  .free-flash b { font-size: 22px; letter-spacing: .06em; font-weight: 700; color: #6E1446; margin-top: 2px; }
+  .free-flash::after { content: ""; position: absolute; top: -20%; left: -60%; width: 40%; height: 140%; background: linear-gradient(100deg, rgba(255,255,255,0), rgba(255,255,255,.75), rgba(255,255,255,0)); transform: skewX(-20deg); animation: ff-shine 2.6s ease-in-out infinite; }
+  .free-flash:hover { box-shadow: 0 6px 18px rgba(201,162,74,.6); }
+  @keyframes ff-pulse { 0%, 100% { transform: rotate(-4deg) scale(1); } 50% { transform: rotate(-4deg) scale(1.06); } }
+  @keyframes ff-shine { 0%, 55% { left: -60%; } 85%, 100% { left: 130%; } }
+  @media (prefers-reduced-motion: reduce) { .free-flash, .free-flash::after { animation: none; } }
+  .pty-facts { margin: 18px 0 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; background: #fff; border: .5px solid var(--line); border-radius: 14px; overflow: hidden; }
+  .pty-facts div { padding: 10px 12px; border-left: .5px solid var(--line); }
+  .pty-facts div:first-child { border-left: 0; }
+  .pty-facts dt { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--gold-ink); }
+  .pty-facts dd { margin: 2px 0 0; font-size: 14px; color: var(--ink); line-height: 1.35; }
+  .pty-team { display: flex; align-items: center; gap: 12px; margin-top: 14px; font-size: 14.5px; color: #5c5650; }
+  .pty-team a { color: var(--maroon); }
+  .tm-faces { display: inline-flex; flex: 0 0 auto; }
+  .tm-faces img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; border: 2px solid #fff; margin-left: -10px; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+  .tm-faces img:first-child { margin-left: 0; }
+  .pty-quotes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 16px; }
+  .pq { margin: 0; background: #FBF6EE; border-left: 3px solid var(--gold); border-radius: 10px; padding: 14px 16px; }
+  .pq blockquote { margin: 0 0 10px; font-family: 'Marcellus', Georgia, serif; font-size: 17px; line-height: 1.45; color: var(--maroon); }
+  .pq figcaption { display: flex; align-items: center; gap: 8px; font-size: 13.5px; color: #5c5650; }
+  .pq img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; }
+  .pty-before { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .pb { background: #fff; border: .5px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+  .pb b { color: var(--maroon); font-weight: 600; }
+  .pb p { margin: 4px 0 0; font-size: 14.5px; }
+  .pty-trust { margin-top: 12px; color: #5c5650; }
+  @media (max-width: 700px) {
+    .pty-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pty-facts div { border-left: 0; border-top: .5px solid var(--line); }
+    .pty-facts div:nth-child(-n+2) { border-top: 0; }
+    .pty-facts div:nth-child(even) { border-left: .5px solid var(--line); }
+    .pty-facts div:last-child { grid-column: 1 / -1; border-left: 0; }
+    .pty-quotes, .pty-before { grid-template-columns: minmax(0, 1fr); }
+  }
   .pty-els { margin-top: 14px; }
   .pty-els .chip { font-size: 14px; padding: 8px 14px; }
   /* element colours on a light background */
@@ -245,7 +333,10 @@ const icon = {
   .dosha small { font-size: 11.5px; color: #5c5650; }
   .tr-row { display: flex; flex-wrap: wrap; gap: 6px 12px; }
   .mini { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; }
-  .pg-so { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 24px; align-items: center; }
+  .pg-so { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 24px; align-items: center; margin-top: 14px; }
+  .pg-so p:first-child { margin-top: 0; }
+  .pg-unique { display: inline-block; background: #FBF3E0; border-left: 3px solid var(--gold); border-radius: 6px; padding: 8px 12px; font-size: 15px; }
+  .pg-unique b { color: var(--maroon); font-weight: 600; }
   .pg-wheel { background: radial-gradient(circle, #6E1446 0%, #4A0A30 80%); border-radius: 18px; padding: 14px; aspect-ratio: 1; display: flex; align-items: center; justify-content: center; }
   @media (max-width: 600px) {
     .pg-chain { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
@@ -253,7 +344,7 @@ const icon = {
     .pg-arrow { display: none; }
     .tr { grid-template-columns: minmax(0, 1fr); gap: 8px; }
     .tr-doshas { flex-wrap: nowrap; gap: 6px; } .dosha { min-width: 0; flex: 1 1 0; padding: 8px 4px; }
-    .pg-so { grid-template-columns: minmax(0, 1fr); } .pg-wheel { max-width: 220px; margin: 0 auto; }
+    .pg-so { grid-template-columns: minmax(0, 1fr); } .pg-wheel { max-width: 210px; margin: 0 auto; }
   }
 
   .pty-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 6px 0 16px; }
@@ -297,8 +388,8 @@ const icon = {
   .ps-row:first-child { border-top: 0; }
   .ps-h { background: #FBEFF5; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--maroon); }
   .ps-row .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--c); margin-right: 8px; }
-  .pg-ignore { background: #FBF3E0; border: .5px solid #E9D29A; border-radius: 16px; padding: 20px 22px; }
-  .pg-ignore h3 { margin: 0 0 10px; color: var(--maroon); font-family: 'Marcellus', Georgia, serif; font-weight: 400; font-size: 22px; }
+  .pg-ignore { background: #FBF3E0; border: .5px solid #E9D29A; border-radius: 12px; padding: 16px 18px; margin-top: 16px; }
+  .pg-ignore h4 { margin: 0 0 10px; color: var(--maroon); font-family: 'Marcellus', Georgia, serif; font-weight: 400; font-size: 20px; }
   .pg-ignore ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
   .pg-ignore li { display: grid; gap: 4px; align-content: start; padding-top: 10px; border-top: 3px solid var(--c); font-size: 14px; line-height: 1.4; }
   .pg-ignore li b { color: var(--maroon); font-weight: 600; }

@@ -15,10 +15,10 @@ export const promise = [
 // Times as IANA zone + local hour/minute so the page can show each visitor their own time.
 export const slots = [
   { key: "india", name: "India morning", days: "Mon · Wed · Fri", tz: "Asia/Kolkata", h: 6, m: 30, label: "6:30 AM IST", lang: "", suits: "Also suits US evenings (the day before)" },
-  { key: "us", name: "US morning", days: "Mon · Wed · Fri", tz: "America/New_York", h: 8, m: 0, label: "8:00 AM US Eastern", lang: "English", suits: "Also suits India evenings and UAE afternoons" }
+  { key: "us", name: "US morning", days: "Mon · Wed · Fri", tz: "America/New_York", h: 8, m: 0, label: "8:00 AM US Eastern", lang: "English", suits: "Also suits India evenings and late afternoons in the UAE" }
 ];
 
-export const classShape = "45 minutes: 2–3 min settle and breath, 30 min asana for the day's theme, 10 min pranayama and/or relaxation, 2 min closing chant.";
+export const classShape = "45 minutes of breathwork, asanas, pranayama, relaxation and meditation.";
 
 // Weekly rhythm (agreed 17 Dec 2026; detail in the Offerings doc, Course Content tab):
 // Monday = a general class on all five Tattvas (best day for newcomers); Wednesday and Friday = one Tattva per session,
@@ -38,7 +38,7 @@ export const plans = [
   { key: "quarterly", name: "Quarterly", inr: 2999, usd: 41, per: "3 months", note: "Save about 9%" },
   { key: "halfyearly", name: "Half-yearly", inr: 5499, usd: 75, per: "6 months", note: "Save about 17%" }
 ];
-export const founding = { inr: 799, usd: 12, months: 3, window: "15 Jan – 14 Feb 2027", cap: 50 };
+export const founding = { inr: 799, usd: 12, months: 3, window: "15 Jan – 29 Jan 2027", cap: 50 };
 
 export const workshops = [
   { slug: "the-breath", name: "Breathe Better, Live Better", aka: ["The Breath"], len: "1 hr", inr: null, usd: null, often: "Every 2 months", what: "How breathing works, why it shapes stress, sleep and focus, and Yogic Breathing taught and practised in full.", next: "Leads to the Nadi Shodhana workshop, a Pancha Tattva Yoga (Basic) trial, and Swara Yoga with the Masters.", href: "/workshops/the-breath/" },
