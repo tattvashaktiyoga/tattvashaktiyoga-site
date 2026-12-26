@@ -16,7 +16,7 @@ const groups = [
   { title: 'Classes', items: [
     { q: 'When are the classes?', a: `Monday, Wednesday and Friday, in two slots: the India morning at ${india.label} and the US morning at ${us.label} (in English). The <a href="/offerings/#classes">Offerings page</a> shows both in your own time zone.` },
     { q: 'How long is a class, and what happens in it?', a: `Each class is ${classShape}` },
-    { q: 'How many people are in a class?', a: 'No more than 20, so your teacher can see everyone and correct you by name.' },
+    { q: 'How many people are in a class?', a: 'No more than 20, so your teacher can see everyone and guide the practice.' },
     { q: 'Should I keep my camera on?', a: 'We recommend it, so your teacher can watch your practice and keep you safe. It is your choice.' },
     { q: 'What is taught each week?', a: 'Mondays are a full-body class. Wednesdays focus on one part of the body (for example the spine, or the hips) and Fridays on one practice (for example balance, or pranayama). The themes follow a fixed monthly plan, so each week builds on the last.' },
     { q: 'I missed my class. What can I do?', a: 'Join the other slot the same day.' },
@@ -52,7 +52,7 @@ const ld = JSON.stringify({
   <main class="wrap page">
     <div class="kicker">Questions</div>
     <h1>Frequently asked questions</h1>
-    <p class="hero-tag">Can't find your answer? <a href={site.whatsappDirect} target="_blank" rel="noopener" style="color:var(--maroon)">Message us on WhatsApp</a> and we'll reply the same day where we can.</p>
+    <p class="hero-tag">Can't find your answer? <a href={site.whatsappDirect} target="_blank" rel="noopener" style="color:var(--maroon)">Message us on WhatsApp</a> and we'll reply as soon as we can.</p>
 
     <nav class="faqjump" aria-label="FAQ sections">
       {groups.map((g, i) => <a href={`#faq-${i}`}>{g.title}</a>)}

@@ -5,9 +5,9 @@
 export const promise = [
   { t: "Focus on the Pancha Tattvas", s: "Every class works with the five elements", d: "Every class works with the five elements, earth, water, fire, air and space, in body and mind, so you understand why a practice helps and how to tailor it to your own make-up." },
   { t: "Small batches", s: "No more than 20 in a class", d: "No more than 20 people in a class, so the teacher can see everyone." },
-  { t: "Personal attention", s: "Corrected by name, not a tile on a screen", d: "The teacher watches you and corrects you by name. You are not a small tile on a laptop screen that nobody looks at." },
-  { t: "Talk to your teacher", s: "Ask questions, get answers the same day", d: "Ask questions before and after class, share how your body feels, and get an answer the same day, in class or on WhatsApp." },
-  { t: "Teachers who know you", s: "A small family of teachers who come to know you", d: "A small family of teachers who come to know your name, your level and any health condition you have told them about." },
+  { t: "Guided live", s: "A teacher who can see and guide the class", d: "Classes are live, so the teacher can see the group and guide the practice as it happens, not a recorded video." },
+  { t: "Talk to your teacher", s: "Room to ask questions", d: "Ask questions before and after class and share how your body feels, in class or on WhatsApp." },
+  { t: "Teachers who know you", s: "A small family of teachers who come to know you", d: "A small family of teachers who come to know your level and any health condition you have told them about." },
   { t: "Never miss out", s: "Missed a class? Join the other slot", d: "Missed the morning class? Join the other slot the same day." },
   { t: "Authentic teaching", s: "Rooted in the Guru–Shishya Parampara", d: "Rooted in the Guru–Shishya Parampara and the classical texts, not a fitness routine with Sanskrit names." }
 ];

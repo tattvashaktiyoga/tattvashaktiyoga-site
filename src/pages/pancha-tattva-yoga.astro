@@ -1,23 +1,67 @@
 ---
 // Pancha Tattva Yoga (Basic): info page for the membership (5 Dec 2026). Booking: /sessions/register/ (?plan= preselects).
 // Opening on the Pancha Tattvas reviewed by Ashish (Offer page outlines tab). Class data from src/data/offerings.js.
+// 26 Dec 2026: more graphical: element symbols (same shapes as the Tattva wheel), icon cards, slot cards with
+// local time. Same day: rings (no symbols) for the universe and the Pancha Koshas, practice list, no week themes. "Your next step" became "Goes well with" (the offers are not a sequence).
 import Base from '../layouts/Base.astro';
-import { teachers } from '../data/teachers.js';
-import { slots, classShape, plans, founding, ptyStart } from '../data/offerings.js';
+import TattvaWheel from '../components/TattvaWheel.astro';
+import { slots, plans, founding, ptyStart } from '../data/offerings.js';
 import StickyCta from '../components/StickyCta.astro';
 const book = '/sessions/register/';
 const money = (inr, usd) => '₹' + Number(inr).toLocaleString('en-IN') + ' / $' + usd;
-const photo = (first) => (teachers.find((t) => t.name.startsWith(first)) || {}).photo;
 const els = [
   ['Earth', 'stability and strength', 'el-earth'], ['Water', 'flow and flexibility', 'el-water'], ['Fire', 'energy and focus', 'el-fire'],
   ['Air', 'breath and lightness', 'el-air'], ['Space', 'calm and clarity', 'el-space']
 ];
+// Element symbols: the same shapes as the Tattva wheel (TattvaWheel.astro), coloured for a light background.
+const E = {
+  space: { dev: 'आकाश', en: 'Space', svg: '<svg viewBox="0 0 40 40" aria-hidden="true"><g fill="currentColor"><circle cx="20" cy="20" r="2.6"/><circle cx="11" cy="14" r="1.8"/><circle cx="29" cy="13" r="1.8"/><circle cx="12" cy="27" r="1.8"/><circle cx="28" cy="28" r="1.8"/><circle cx="20" cy="9" r="1.4"/><circle cx="20" cy="31" r="1.4"/></g></svg>' },
+  air: { dev: 'वायु', en: 'Air', svg: '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="12" fill="currentColor"/></svg>' },
+  fire: { dev: 'अग्नि', en: 'Fire', svg: '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 7 L33 31 H7 Z" fill="currentColor"/></svg>' },
+  water: { dev: 'जल', en: 'Water', svg: '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M7 15 A13 13 0 0 0 33 15 A13 9 0 0 1 7 15 Z" fill="currentColor"/></svg>' },
+  earth: { dev: 'पृथ्वी', en: 'Earth', svg: '<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="9" y="9" width="22" height="22" fill="currentColor"/></svg>' }
+};
+const creation = ['space', 'air', 'fire', 'water', 'earth'];
+// Nested circles (no symbols), all resting on one base point, so each layer shows as a crescent at the top.
+// items: outermost (subtlest, widest) first, innermost (most solid) last. Each item: t (name), w (one word, optional), fill.
+const nest = (items, label, arcs) => {
+  const n = items.length, r0 = 44, d = 22, R = r0 + d * (n - 1), cx = R + 4, base = 2 * R + 4;
+  let out = `<svg viewBox="0 0 ${2 * R + 8} ${2 * R + 8}" role="img" aria-label="${label}">`;
+  items.forEach((it, i) => { const r = R - d * i; out += `<circle cx="${cx}" cy="${base - r}" r="${r}" fill="${it.fill}" stroke="#fff" stroke-width="2"/>`; });
+  if (arcs) {
+    const C = 2 * Math.PI * r0, cols = ['#B8892E', '#2F6F9F', '#E63B2E', '#5E9BC9', '#7A6BB8'];
+    cols.forEach((c, i) => { out += `<circle cx="${cx}" cy="${base - r0}" r="${r0}" fill="none" stroke="${c}" stroke-width="4" stroke-dasharray="${(C / 5).toFixed(2)} ${C.toFixed(2)}" stroke-dashoffset="${(-i * C / 5).toFixed(2)}" transform="rotate(-90 ${cx} ${base - r0})"/>`; });
+  }
+  items.forEach((it, i) => {
+    const r = R - d * i, inner = i === n - 1;
+    const top = base - 2 * r;                       // top of this circle
+    const y = inner ? base - r - (it.w ? 3 : -4) : top + (it.w ? 17 : 27);
+    out += `<text x="${cx}" y="${y}" text-anchor="middle" font-size="13" font-weight="600" fill="#4A0A30" font-family="Poppins, sans-serif">${it.t}</text>`;
+    if (it.w) out += `<text x="${cx}" y="${y + 15}" text-anchor="middle" font-size="12" fill="#5c5650" font-family="Poppins, sans-serif">${it.w}</text>`;
+  });
+  return out + '</svg>';
+};
+const uniRings = nest([
+  { t: 'Space', fill: '#E4DEF4' }, { t: 'Air', fill: '#D9E9F6' }, { t: 'Fire', fill: '#F8D7D0' }, { t: 'Water', fill: '#CFE1F0' }, { t: 'Earth', fill: '#EEDDB8' }
+], 'Space holds everything; within it air, then fire, then water, and earth, the most solid, at the core');
+const youRings = nest([
+  { t: 'Anandamaya', w: 'bliss', fill: '#F7E3EC' }, { t: 'Vijnanamaya', w: 'wisdom', fill: '#F1D3E1' }, { t: 'Manomaya', w: 'mind', fill: '#EAC5D7' }, { t: 'Pranamaya', w: 'energy', fill: '#E2B6CC' }, { t: 'Annamaya', w: 'body', fill: '#F3E7CC' }
+], 'Five layers: anandamaya (bliss), the widest, then vijnanamaya (wisdom), manomaya (mind), pranamaya (energy), and annamaya (the body) at the core', true);
+const cantIgnore = [['earth', 'You stand on it and live on what grows from it'], ['water', 'Most of your body is water'], ['fire', 'Warmth and digestion keep you alive'], ['air', 'You breathe it in, thousands of times a day'], ['space', 'Everything, in you and around you, happens in it']];
+const practice = ['Breathwork', 'Asanas', 'Pranayama', 'Relaxation', 'Meditation'];
+const tradLine = { ay: 'Health is a balance of three doshas, each made of two elements.', na: 'Heals with the elements themselves.', un: 'Works with four elements and the humours that come from them.' };
+const doshas = [['Vata', ['air', 'space']], ['Pitta', ['fire', 'water']], ['Kapha', ['earth', 'water']]];
 // "Why our classes are different" (6 Dec, Ashish: bullets in the boxes; growth vs mass apps)
 const why = [
-  { t: 'Your growth, not a crowd', lead: 'Unlike mass yoga apps and recorded videos, <b class="k">our focus is your growth</b>, in live classes where real interaction is possible.', pts: ['No more than <b class="k">20 people</b> in a class', 'The teacher <b class="k">corrects you by name</b>', 'Ask questions and get answers the same day, in class or on WhatsApp'] },
-  { t: 'Teachers who know you', lead: 'A <b class="k">small family of teachers</b> who come to know you and your practice.', pts: ['They know your level and any health condition you share', 'Practice adjusted for you, not a one-size routine', 'Missed a class? <b class="k">Join the other slot</b> the same day'] },
-  { t: 'Practice with meaning', lead: 'Every class works with the <b class="k">five elements</b>, so you understand <em>why</em> a practice helps.', pts: ['Learn which practice balances which element', 'Tailor your practice to your own make-up', 'Rooted in the <b class="k">Guru–Shishya Parampara</b> and the classical texts'] }
+  { t: 'Built on the five elements', ico: 'five', lead: 'Every class works with the <b class="k">five elements</b>, so you understand <em>why</em> a practice helps.', pts: ['Learn which practice balances which element', 'Tailor your practice to your own make-up', 'Rooted in the <b class="k">Guru–Shishya Parampara</b> and the classical texts'] },
+  { t: 'Your growth, not a crowd', ico: 'group', lead: 'Unlike mass yoga apps and recorded videos, <b class="k">our focus is your growth</b>, in live classes where real interaction is possible.', pts: ['No more than <b class="k">20 people</b> in a class', 'The teacher can <b class="k">see and guide</b> the group', 'Room to ask questions, in class or on WhatsApp'] },
+  { t: 'Teachers who know you', ico: 'teacher', lead: 'A <b class="k">small family of teachers</b> who come to know you and your practice.', pts: ['They come to know your level and any health condition you share', 'Guidance on adapting the practice to you', 'Missed a class? <b class="k">Join the other slot</b> the same day'] }
 ];
+const icon = {
+  group: '<svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="32" cy="20" r="7"/><path d="M19 46c1.5-8 6.5-12 13-12s11.5 4 13 12"/><circle cx="14" cy="26" r="5"/><path d="M5 46c1-6 4.5-9 9-9 2.6 0 4.8 1 6.3 2.8"/><circle cx="50" cy="26" r="5"/><path d="M59 46c-1-6-4.5-9-9-9-2.6 0-4.8 1-6.3 2.8"/></g></svg>',
+  teacher: '<svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="22" cy="18" r="6.5"/><path d="M10 50V40c0-7 5-11 12-11s12 4 12 11v10"/><circle cx="46" cy="30" r="5"/><path d="M37 50v-5c0-5 4-8 9-8s9 3 9 8v5"/><path d="M33 33l7-4"/><path d="M44 12c3 0 5 2 5 4.5S47 21 44 21l-3 3v-3.5c-1.8-.8-3-2.4-3-4 0-2.5 2.7-4.5 6-4.5z"/></g></svg>',
+  five: '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="3 4"/><g><circle cx="32" cy="11" r="5" fill="#7A6BB8"/><circle cx="52" cy="26" r="5" fill="#5E9BC9"/><path d="M44 47l5 9h-10z" fill="#E63B2E"/><path d="M15 50a6 6 0 0 0 12 0a6 4 0 0 1-12 0z" fill="#2F6F9F"/><rect x="8" y="21" width="10" height="10" fill="#B8892E"/></g><circle cx="32" cy="32" r="4" fill="currentColor"/></svg>'
+};
 ---
 <Base title="Pancha Tattva Yoga (Basic) · Live yoga classes online" description="Live online yoga three mornings a week, India and US slots: asanas, breath, relaxation and chanting on the theme of the five elements. First class FREE." active="/offerings/" ogImage="/assets/og/og-class.jpg" ogImageAlt="Pancha Tattva Yoga (Basic) · Tattva Shakti Yoga">
   <main class="wrap page pty">
@@ -32,35 +76,98 @@ const why = [
     <div class="cta-row"><a class="cta" href={book + '?src=pty-page'}>Book your FREE trial class</a> <a class="cta gold" href="#plans">See the plans</a></div>
 
     <section class="section pty-glory">
-      <h2>The five elements: in the universe, and in you</h2>
-      <div class="grid cols-2">
-        <div class="card pg el-space"><span class="pg-n">1</span><h3>The universe</h3><p>The <cite class="t">Taittiriya Upanishad</cite> (2.1) describes creation unfolding from the Self: from it arose space, from space air, from air fire, from fire water, and from water earth. The same five, the <b class="k">Pancha Mahabhutas</b>, make up everything we see.</p></div>
-        <div class="card pg el-earth"><span class="pg-n">2</span><h3>Our own make-up</h3><p>The body is made of the same five. Goswami Tulsidas ji puts it in one line of the <cite class="t">Ramcharitmanas</cite>: <i>"kshiti jal pavak gagan sameera, pancha rachit ati adham sareera"</i>: of earth, water, fire, space and air is this body made.</p></div>
-        <div class="card pg el-water"><span class="pg-n">3</span><h3>India's healing traditions</h3><p><b class="k">Ayurveda</b> builds on the five elements and their three doshas (vata from air and space, pitta from fire and water, kapha from earth and water). Indian <b class="k">naturopathy</b> heals with the elements themselves: earth, water, sunlight, air and fasting. <b class="k">Unani</b> works with four of them, earth, water, fire and air, and the humours that come from them.</p></div>
-        <div class="card pg el-fire pg-so"><span class="pg-n">4</span><h3>And so, Pancha Tattva Yoga</h3><p><b class="k">When the elements are in balance, we are well</b>; when one is disturbed, it shows in body and mind. Pancha Tattva Yoga works directly with these five, through yoga.</p></div>
+      <h2>Five elements make up the universe. They make you too.</h2>
+
+      <div class="pg-panel">
+        <div class="pg-head"><span class="pg-n">1</span><h3>The universe</h3></div>
+        <div class="pg-rings">
+          <div class="rg" set:html={uniRings}></div>
+          <div>
+            <p>The <cite class="t">Taittiriya Upanishad</cite> (2.1) describes creation unfolding from the Self: from it arose <b class="k">space</b>, from space air, from air fire, from fire water, and from water <b class="k">earth</b>.</p>
+            <p>These five, the <b class="k">Pancha Mahabhutas</b>, make up everything we see.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="pg-panel">
+        <div class="pg-head"><span class="pg-n">2</span><h3>In you: more than the body</h3></div>
+        <div class="pg-rings">
+          <div class="rg" set:html={youRings}></div>
+          <div>
+            <p>We are not only the body. The <cite class="t">Taittiriya Upanishad</cite> (2.2–2.5) describes five layers, the <b class="k">Pancha Koshas</b>, each subtler and wider than the last.</p>
+            <p>The elements reach beyond the body too: the classical texts link them to the <b class="k">five senses</b>, the sense organs (<i>jnanendriyas</i>) and the organs of action (<i>karmendriyas</i>).</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="pg-panel">
+        <div class="pg-head"><span class="pg-n">3</span><h3>India's healing traditions</h3></div>
+        <div class="pg-trad">
+          <div class="tr">
+            <div class="tr-l"><b>Ayurveda</b><span>{tradLine.ay}</span></div>
+            <div class="tr-doshas">{doshas.map(([d, ks]) => (
+              <span class="dosha"><span class="dosha-n">{d}</span><span class="dosha-t">{ks.map((k) => <span class={`tok-s sm t-${k}`} title={E[k].en} set:html={E[k].svg}></span>)}</span><small>{ks.map((k) => E[k].en.toLowerCase()).join(' + ')}</small></span>
+            ))}</div>
+          </div>
+          <div class="tr">
+            <div class="tr-l"><b>Naturopathy</b><span>{tradLine.na}</span></div>
+            <div class="tr-row"><span class="mini t-earth"><span class="tok-s sm" set:html={E.earth.svg}></span>earth</span><span class="mini t-water"><span class="tok-s sm" set:html={E.water.svg}></span>water</span><span class="mini t-fire"><span class="tok-s sm" set:html={E.fire.svg}></span>sunlight</span><span class="mini t-air"><span class="tok-s sm" set:html={E.air.svg}></span>air</span><span class="mini t-space"><span class="tok-s sm" set:html={E.space.svg}></span>fasting</span></div>
+          </div>
+          <div class="tr">
+            <div class="tr-l"><b>Unani</b><span>{tradLine.un}</span></div>
+            <div class="tr-row">{['earth', 'water', 'fire', 'air'].map((k) => <span class={`mini t-${k}`}><span class="tok-s sm" set:html={E[k].svg}></span>{k}</span>)}</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pg-ignore">
+        <h3>You can't ignore them</h3>
+        <ul>{cantIgnore.map(([k, t]) => <li class={`t-${k}`}><b>{E[k].en}</b><span>{t}</span></li>)}</ul>
+      </div>
+
+      <div class="pg-so">
+        <div class="pg-wheel"><TattvaWheel width={190} /></div>
+        <div>
+          <span class="pg-n light">4</span>
+          <h3>And so, Pancha Tattva Yoga</h3>
+          <p><b>When the elements are in balance, we are well</b>; when one is disturbed, it shows in body and mind. Pancha Tattva Yoga works directly with these five, through yoga.</p>
+        </div>
       </div>
     </section>
 
     <section class="section">
       <h2>Why our classes are different</h2>
-      <div class="grid cols-3 pty-promise">{why.map((w) => (
-        <div class="card"><h3>{w.t}</h3><p set:html={w.lead} /><ul class="ticks">{w.pts.map((x) => <li set:html={x} />)}</ul></div>
+      <div class="pty-stats" role="list">
+        <div role="listitem"><b>5</b><span>elements in every class</span></div>
+        <div role="listitem"><b>20</b><span>people at most in a class</span></div>
+        <div role="listitem"><b>Live</b><span>with a teacher, in real time</span></div>
+        <div role="listitem"><b>2</b><span>slots every class day</span></div>
+      </div>
+      <div class="pty-promise">{why.map((w) => (
+        <div class="card pw">
+          <span class={`pw-ico ${w.ico}`} set:html={icon[w.ico]}></span>
+          <h3>{w.t}</h3><p set:html={w.lead} /><ul class="ticks">{w.pts.map((x) => <li set:html={x} />)}</ul>
+        </div>
       ))}</div>
     </section>
 
     <section class="section">
       <h2>Two slots, every Monday, Wednesday and Friday</h2>
-      <div class="grid cols-2">
+      <div class="pty-slots">
         {slots.map((s) => (
-          <div class="card pty-slot">
-            <h3>{s.name}</h3>
-            <div class="chips"><span class="chip teal">{s.label}</span><span class="chip teal">{s.days}</span>{s.lang && <span class="chip teal">{s.lang}</span>}</div>
+          <div class={`card pty-slot slot-${s.key}`}>
+            <span class="ps-name">{s.name}</span>
+            <span class="ps-time">{s.label}</span>
+            <span class="ps-local" data-tz={s.tz} data-h={s.h} data-m={s.m} hidden>That's <b></b> where you are</span>
+            <div class="chips"><span class="chip teal">{s.days}</span><span class="chip teal">45 min</span></div>
             <p class="small">{s.suits}</p>
           </div>
         ))}
       </div>
-      <p><b>The class:</b> {classShape}</p>
-      <p><b>The month:</b> Monday is a full-body class where newcomers join; Wednesday has a body theme; Friday a practice theme.</p>
+      <p class="small ps-miss">Missed your slot? Join the other one the same day.</p>
+
+      <h3 class="pty-sub">In the 45-minute class</h3>
+      <ul class="pty-practice">{practice.map((x) => <li>{x}</li>)}</ul>
       <p class="small">Classes begin on <b>{ptyStart}</b>.</p>
     </section>
 
@@ -70,7 +177,7 @@ const why = [
       <div class="pty-plans">
         {plans.map((p) => (
           <a class={`card pty-plan ${p.key === 'quarterly' ? 'feat' : ''}`} href={book + '?plan=' + p.key}>
-            <span class="pn">{p.name}</span><span class="pp">{money(p.inr, p.usd)}</span><span class="pd">{p.per}</span>{p.note && <span class="chip gold">{p.note}</span>}
+            <span class="pn">{p.name}</span><span class="pp">{money(p.inr, p.usd)}</span><span class="pd2">{p.per}</span>{p.note && <span class="chip gold">{p.note}</span>}
             <span class="go">Choose →</span>
           </a>
         ))}
@@ -79,33 +186,151 @@ const why = [
     </section>
 
     <section class="section">
-      <a class="card op-nextstep" href="/courses/pranayama-and-chanting/"><span>Your next step</span><b>Pranayama and Chanting →</b><small>The foundations of pranayama, Mon · Wed · Fri, after Nadi Shodhana.</small></a>
+      <a class="card op-nextstep" href="/courses/pranayama-and-chanting/"><span>Goes well with</span><b>Pranayama and Chanting →</b><small>The foundations of pranayama, Mon · Wed · Fri, after Nadi Shodhana.</small></a>
     </section>
   </main>
   <StickyCta text="Pancha Tattva Yoga · first class FREE" label="Book FREE trial" href={book + '?src=pty-page'} hideOn=".pty .cta-row" />
+  <script is:inline>
+    // "That's 8:00 PM where you are": converts each slot to the visitor's time zone (skipped if it's the same zone).
+    function tsyPtyLocal() { document.querySelectorAll('.ps-local').forEach(function (s) {
+      try {
+        var zone = s.getAttribute('data-tz'), tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+        if (zone === tz) { s.hidden = true; return; }
+        var now = new Date(), p = new Intl.DateTimeFormat('en-US', { timeZone: zone, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }).formatToParts(now);
+        var g = function (t) { return +p.find(function (x) { return x.type === t; }).value; };
+        var off = (Date.UTC(g('year'), g('month') - 1, g('day'), g('hour') % 24, g('minute')) - now.getTime()) / 60000;
+        var t = new Date(Date.UTC(g('year'), g('month') - 1, g('day'), +s.getAttribute('data-h'), +s.getAttribute('data-m')) - off * 60000);
+        var a = t.toLocaleDateString('en-CA', { timeZone: zone }), b = t.toLocaleDateString('en-CA');
+        var when = a === b ? '' : (b < a ? ' (the day before)' : ' (the day after)');
+        s.querySelector('b').textContent = t.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) + when; s.hidden = false;
+      } catch (e) {}
+    }); }
+    tsyPtyLocal(); document.addEventListener('tsy:classtimes', tsyPtyLocal);
+  </script>
 </Base>
 <style>
-  .pty-glory .card p, .pty-promise .card p { margin: 0; }
-  .pty-glory .chips { margin-top: 16px; }
-  .pty-t { display: inline-flex; align-items: center; gap: 6px; margin-right: 10px; }
-  .pty-t img { border-radius: 50%; object-fit: cover; }
   .pty-els { margin-top: 14px; }
   .pty-els .chip { font-size: 14px; padding: 8px 14px; }
-  .pg { position: relative; border-top: 3px solid; padding-top: 20px; }
-  .pg.el-space { border-top-color: #7A6BB8; } .pg.el-earth { border-top-color: #A9844F; } .pg.el-water { border-top-color: #4F8DBA; } .pg.el-fire { border-top-color: #D0673C; }
-  .pg-n { position: absolute; top: 14px; right: 16px; font-family: 'Marcellus', Georgia, serif; font-size: 28px; color: rgba(110,20,35,.18); }
-  .pg h3 { color: var(--maroon); }
-  .pg-so { background: #FBEFF5; }
-  .pty-promise .card h3 { color: var(--maroon); margin-bottom: 6px; }
-  .pty-promise .ticks { margin: 10px 0 0; }
-  @media (max-width: 900px) { .grid.cols-3.pty-promise { grid-template-columns: minmax(0, 1fr); } }
+  /* element colours on a light background */
+  .t-space { --c: #7A6BB8; } .t-air { --c: #5E9BC9; } .t-fire { --c: #E63B2E; } .t-water { --c: #2F6F9F; } .t-earth { --c: #B8892E; }
+  .tok-s { display: block; width: 40px; height: 40px; color: var(--c); }
+  .tok-s.sm { width: 22px; height: 22px; }
+  .tok-s :global(svg) { width: 100%; height: 100%; display: block; }
+
+  .pty-glory { display: grid; gap: 14px; }
+  .pg-panel { background: #fff; border: .5px solid var(--line); border-radius: 16px; padding: 20px 22px; }
+  .pg-panel p { margin: 12px 0 0; }
+  .pg-head { display: flex; align-items: center; gap: 10px; }
+  .pg-head h3 { margin: 0; color: var(--maroon); }
+  .pg-n { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: #FBEFF5; color: var(--maroon); font-family: 'Marcellus', Georgia, serif; font-size: 15px; flex: 0 0 28px; }
+  .pg-n.light { background: rgba(255,255,255,.14); color: #F3E2B8; margin-bottom: 6px; }
+  .pg-chain { list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+  .tok { position: relative; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 12px 4px 10px; border-radius: 12px; background: color-mix(in srgb, var(--c) 9%, #fff); }
+  .tok-d { font-family: 'Mukta', sans-serif; font-size: 17px; line-height: 1.1; color: var(--ink); }
+  .tok-e { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: #5c5650; }
+  .pg-arrow { position: absolute; right: -9px; top: 22px; font-size: 14px; color: var(--gold-ink); z-index: 1; }
+  .pg-verse { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .vw { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 12px; border-radius: 12px; background: color-mix(in srgb, var(--c) 9%, #fff); min-width: 84px; flex: 1 1 84px; }
+  .vw i { font-family: 'Marcellus', Georgia, serif; font-size: 17px; color: var(--maroon); }
+  .vw small { font-size: 12px; color: #5c5650; }
+  .pg-trad { display: grid; gap: 10px; margin-top: 14px; }
+  .tr-l { display: grid; gap: 3px; } .tr-l span { font-size: 13.5px; color: #5c5650; line-height: 1.4; }
+  .tr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 10px; align-items: center; padding: 10px 0; border-top: .5px solid var(--line); }
+  .tr:first-child { border-top: 0; padding-top: 0; }
+  .tr-l b { color: var(--maroon); font-weight: 600; }
+  .tr-doshas { display: flex; flex-wrap: wrap; gap: 8px; }
+  .dosha { display: grid; justify-items: center; gap: 3px; padding: 8px 12px; border: .5px solid var(--line); border-radius: 12px; min-width: 96px; }
+  .dosha-n { font-weight: 600; font-size: 14px; }
+  .dosha-t { display: flex; gap: 4px; }
+  .dosha small { font-size: 11.5px; color: #5c5650; }
+  .tr-row { display: flex; flex-wrap: wrap; gap: 6px 12px; }
+  .mini { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; }
+  .pg-so { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 22px; align-items: center; background: linear-gradient(135deg, #4A0A30, #6E1446); color: #F7EDE3; border-radius: 16px; padding: 24px 26px; }
+  .pg-so h3 { color: #FFF8EC; margin: 0 0 8px; font-family: 'Marcellus', Georgia, serif; font-size: 22px; font-weight: 400; }
+  .pg-so p { margin: 0; color: #F1E2D6; }
+  .pg-so b { color: #F3D98B; font-weight: 600; }
+  @media (max-width: 600px) {
+    .pg-chain { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
+    .tok { padding: 10px 2px 8px; } .tok-s { width: 30px; height: 30px; } .tok-d { font-size: 14px; } .tok-e { font-size: 10px; letter-spacing: .02em; }
+    .pg-arrow { display: none; }
+    .tr { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+    .tr-doshas { flex-wrap: nowrap; gap: 6px; } .dosha { min-width: 0; flex: 1 1 0; padding: 8px 4px; }
+    .pg-so { grid-template-columns: minmax(0, 1fr); text-align: center; padding: 22px 18px; }
+  }
+
+  .pty-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 6px 0 16px; }
+  .pty-stats div { background: #FBEFF5; border-radius: 14px; padding: 14px 10px; text-align: center; display: grid; gap: 2px; }
+  .pty-stats b { font-family: 'Marcellus', Georgia, serif; font-size: 30px; font-weight: 400; color: var(--maroon); line-height: 1.1; }
+  .pty-stats span { font-size: 12.5px; color: #5c5650; line-height: 1.3; }
+  .pty-promise { display: grid; gap: 14px; }
+  .pw { display: grid; grid-template-columns: 64px minmax(0, 1fr); column-gap: 18px; align-items: start; }
+  .pw-ico { grid-row: span 3; width: 64px; height: 64px; border-radius: 50%; background: #FBF3E0; color: var(--maroon); display: flex; align-items: center; justify-content: center; }
+  .pw-ico :global(svg) { width: 40px; height: 40px; }
+  .pw h3 { color: var(--maroon); margin: 0 0 6px; }
+  .pw p { margin: 0; }
+  .pw .ticks { margin: 10px 0 0; }
+  @media (max-width: 600px) {
+    .pty-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pw { grid-template-columns: minmax(0, 1fr); }
+    .pw-ico { grid-row: auto; margin-bottom: 10px; width: 54px; height: 54px; }
+  }
+
+  .pty-week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; margin: 8px 0 14px; }
+  .pty-week span { text-align: center; padding: 8px 0; border-radius: 10px; font-size: 13.5px; color: #6f665f; background: #F3EEE6; }
+  .pty-week span.on { background: var(--maroon); color: #fff; font-weight: 600; }
+  .pty-slots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .pty-slot { position: relative; gap: 6px; border-top: 4px solid var(--gold); }
+  .slot-us { border-top-color: var(--maroon); }
+  .ps-ico { position: absolute; top: 16px; right: 18px; font-size: 22px; color: var(--gold); }
+  .slot-us .ps-ico { color: var(--maroon); }
+  .ps-name { font-size: 12.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold-ink); }
+  .ps-time { font-family: 'Marcellus', Georgia, serif; font-size: 28px; color: var(--maroon); line-height: 1.15; }
+  .ps-local { font-size: 14px; color: var(--ink); background: #FBF3E0; border-radius: 8px; padding: 5px 10px; justify-self: start; align-self: flex-start; }
+  .pty-slot .small { margin: 4px 0 0; }
+  .ps-miss { margin-top: 10px; }
+  .pg-rings { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 24px; align-items: center; margin-top: 14px; }
+  .rg :global(svg) { width: 100%; height: auto; display: block; }
+  .pg-rings p:first-child { margin-top: 0; } .rg-cap { margin: 0 !important; font-size: 15px; color: #5c5650; }
+  .rg-cap b { color: var(--maroon); font-weight: 600; }
+  .rg-list { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 6px; font-size: 14.5px; }
+  .rg-list b { color: var(--maroon); font-weight: 600; margin-right: 4px; }
+  .pg-senses { margin-top: 12px; border: .5px solid var(--line); border-radius: 12px; overflow: hidden; font-size: 14.5px; }
+  .ps-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 8px 14px; border-top: .5px solid var(--line); }
+  .ps-row:first-child { border-top: 0; }
+  .ps-h { background: #FBEFF5; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--maroon); }
+  .ps-row .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--c); margin-right: 8px; }
+  .pg-ignore { background: #FBF3E0; border: .5px solid #E9D29A; border-radius: 16px; padding: 20px 22px; }
+  .pg-ignore h3 { margin: 0 0 10px; color: var(--maroon); font-family: 'Marcellus', Georgia, serif; font-weight: 400; font-size: 22px; }
+  .pg-ignore ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+  .pg-ignore li { display: grid; gap: 4px; align-content: start; padding-top: 10px; border-top: 3px solid var(--c); font-size: 14px; line-height: 1.4; }
+  .pg-ignore li b { color: var(--maroon); font-weight: 600; }
+  @media (max-width: 640px) { .pg-ignore ul { grid-template-columns: minmax(0, 1fr); } .pg-ignore li { grid-template-columns: 5.5em minmax(0, 1fr); align-items: baseline; } }
+  .pty-practice { list-style: none; padding: 0; margin: 0 0 14px; display: flex; flex-wrap: wrap; gap: 8px; counter-reset: p; }
+  .pty-practice li { counter-increment: p; background: #fff; border: .5px solid var(--line); border-radius: 22px; padding: 8px 16px; font-size: 15px; color: var(--maroon); display: inline-flex; align-items: center; gap: 8px; }
+  @media (max-width: 600px) { .pg-rings { grid-template-columns: minmax(0, 1fr); } .rg { max-width: 320px; margin: 0 auto; } }
+  .pty-sub { font-size: 16px; color: var(--maroon); margin: 26px 0 10px; font-weight: 600; }
+  .pty-bar { display: flex; height: 18px; border-radius: 9px; overflow: hidden; gap: 2px; }
+  .c1 { background: #C9A24A; } .c2 { background: #7B1450; } .c3 { background: #5E9BC9; } .c4 { background: #7A6BB8; }
+  .pty-legend { list-style: none; padding: 0; margin: 10px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 16px; font-size: 14px; }
+  .pty-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: middle; }
+  .pty-days { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
+  .pd { background: #fff; border: .5px solid var(--line); border-radius: 14px; padding: 14px; display: grid; gap: 3px; }
+  .pd span { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold-ink); }
+  .pd b { color: var(--maroon); font-weight: 600; }
+  .pd small { color: #5c5650; font-size: 13px; }
+  @media (max-width: 600px) {
+    .pty-slots, .pty-legend { grid-template-columns: minmax(0, 1fr); }
+    .pd { padding: 12px 10px; }
+    .pty-week span { font-size: 12px; }
+  }
+
   .pty-plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin: 14px 0; }
   .pty-plan { display: grid; gap: 6px; text-decoration: none; color: var(--ink); padding: 18px; transition: border-color .15s, transform .15s; }
   .pty-plan:hover, .pty-founding:hover { border-color: var(--maroon); transform: translateY(-2px); }
   .pty-plan.feat { border: 1.5px solid var(--maroon); }
   .pty-plan .pn { font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--gold-ink); }
   .pty-plan .pp { font-size: 24px; color: var(--maroon); font-family: 'Marcellus', Georgia, serif; }
-  .pty-plan .pd { color: #5c5650; font-size: 14px; }
+  .pty-plan .pd2 { color: #5c5650; font-size: 14px; }
   .pty-plan .chip { justify-self: start; }
   .go { color: var(--maroon); font-weight: 600; font-size: 14px; }
   .pty-founding { display: block; padding: 14px 18px; text-decoration: none; color: var(--ink); background: #FBF3E0; border-color: #E9D29A; }
