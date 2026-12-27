@@ -60,8 +60,8 @@ let count = 0;
       <p>Yoga practices at Tattva Shakti Yoga are rooted in the wisdom of the Yogic and Tantric traditions, and guided with the intention to empower you with a deeper understanding and experience of the practices.</p>
     </div>
 
-    <div class="section" id="tattvas">
-      <h2>The 25 tattvas of Samkhya</h2>
+    <details class="section tattva-dd" id="tattvas">
+      <summary><h2>The 25 tattvas of Samkhya</h2></summary>
       <p>From the subtlest to the most tangible. Yoga works its way back up this ladder, from the body and the elements towards pure awareness.</p>
       <ol class="ladder">
         {tiers.map((t) => {
@@ -69,7 +69,7 @@ let count = 0;
           return <li><span class="num">{label}</span><span class="tname">{t.name}</span><span class="tnote">{t.note}</span></li>;
         })}
       </ol>
-    </div>
+    </details>
 
     <div class="section">
       <h2>The lineage</h2>
@@ -97,6 +97,13 @@ let count = 0;
   </main>
 
   <style>
+    .tattva-dd > summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 10px; margin-top: 26px; }
+    .tattva-dd > summary h2 { margin: 0; }
+    .tattva-dd > summary::-webkit-details-marker { display: none; }
+    .tattva-dd > summary::before { content: "▸"; color: var(--maroon); font-size: 16px; transition: transform .15s; line-height: 1; }
+    .tattva-dd[open] > summary::before { transform: rotate(90deg); }
+    .tattva-dd > summary h2 { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+    .tattva-dd[open] > summary h2 { text-decoration: none; }
     .about-top { display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center; margin-bottom: 8px; }
     .about-painting { margin: 0; width: min(78vw, 340px); }
     .about-painting img { display: block; width: 100%; height: auto; border-radius: 50%; }
