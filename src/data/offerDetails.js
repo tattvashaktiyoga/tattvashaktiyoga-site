@@ -104,6 +104,7 @@ export const details = {
     chips: [["Live online", "teal"], ["Mon · Wed · Fri, 7:30–8:00 AM IST", "teal"], ["2 months", "teal"], ["Small group", "teal"], ["After Nadi Shodhana", "rose"]],
     // 27 Dec: facts strip, entry note, course stages and cautions (shown instead of chips / outline / safety line)
     factsStrip: [["Sessions", "24 live classes"], ["Length", "2 months"], ["Days", "Mon · Wed · Fri"], ["Time", "7:30–8:00 AM IST"], ["Contribution", "₹2,000 / $27 for the course"]],
+    unique: "A unique offering, drawn from our rich Yoga and Tantra tradition, to build the foundation of pranayama.",
     gate: { t: "Who can join:", d: "those who have learnt Nadi Shodhana with us. New to it? <a href=\"/nadi-shodhana/\">Start with the FREE Nadi Shodhana workshop →</a>" },
     stages: [
       { t: "The foundation", d: "The posture and breath awareness." },
@@ -131,7 +132,7 @@ export const details = {
       "Breath retention is not for people with heart conditions, high blood pressure or in pregnancy without the teacher's guidance.",
       "Tell your teacher about any health condition before you begin."
     ],
-    intro: "<b class=\"k\">Why foundations first?</b> The <cite class=\"t\">Vedas</cite> set an order: yama, niyama and asana, then purifying the nadis, and only then pranayama.<br>The <cite class=\"t\">Hatha Yoga Pradeepika</cite> (2.16) is clear: <em>done properly, pranayama removes disease; done wrongly, it creates it.</em><br>So we build slowly, and teach the cautions with every practice.",
+    intro: "<b class=\"k\">Why foundations first?</b> The <cite class=\"t\">Vedas</cite> set an order: yama, niyama and asana, then purifying the nadis, and only then pranayama.<span class=\"ib\">The <cite class=\"t\">Hatha Yoga Pradeepika</cite> (2.16) is clear: <em>done properly, pranayama removes disease; done wrongly, it creates it.</em></span><span class=\"ib\">So we build slowly, and teach the cautions with every practice.</span>",
     outlineTitle: "What the course covers",
     outline: [
       "The ground: a steady seated posture, breath awareness, Yogic Breathing revisited, and the parts of a breath.",

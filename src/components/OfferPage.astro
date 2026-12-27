@@ -31,6 +31,7 @@ const quotes = (d.quotes || []).map((q) => ({ ...q, who: testimonials.find((t) =
   {d.factsStrip ? (
     <dl class="op-strip">{d.factsStrip.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
   ) : d.chips && <div class="chips">{d.chips.map(([t, tone]) => <span class={`chip ${tone}`}>{t}</span>)}</div>}
+  {d.unique && <p class="op-unique">{d.unique}</p>}
   {d.gate && <p class="op-gate"><b>{d.gate.t}</b> <span set:html={d.gate.d} /></p>}
   <div class="next-bar op-next" data-next-card hidden>
     <span><b>{course ? 'Next batch' : 'Next date'}:</b> <span data-next-date></span></span>
@@ -147,6 +148,8 @@ const quotes = (d.quotes || []).map((q) => ({ ...q, who: testimonials.find((t) =
   .op-strip div:first-child { border-left: 0; }
   .op-strip dt { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--gold-ink); }
   .op-strip dd { margin: 2px 0 0; font-size: 14px; line-height: 1.35; }
+  .op-unique { margin: 14px 0 0; background: #FBF3E0; border-left: 3px solid var(--gold); border-radius: 8px; padding: 10px 14px; font-size: 15px; color: var(--maroon); font-weight: 500; max-width: 760px; }
+  .op-intro :global(.ib) { display: block; margin-top: 10px; }
   .op-gate { margin: 14px 0 0; background: #FBEFF5; border-left: 3px solid var(--maroon); border-radius: 8px; padding: 10px 14px; font-size: 14.5px; max-width: 760px; }
   .op-gate b { color: var(--maroon); }
   .op-gate a { color: var(--maroon); font-weight: 600; }
