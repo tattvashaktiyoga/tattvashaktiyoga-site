@@ -1,6 +1,7 @@
 // Offerings of Tattva Shakti Yoga. Source: "Offerings Framework" Claude Doc (Dec 2026).
 // Prices are the doc's suggested prices: change them here only. inr / usd as numbers; null = FREE.
 // USD rule: about 1.5 x INR at ~Rs 88/$; Rs 1,100 items stay at $15.
+// Exception (27 Dec 2026, Ashish): Pancha Tattva Yoga plans in USD are $30 a month, $82 quarterly, $150 half-yearly (same savings as INR).
 
 export const promise = [
   { t: "Focus on the Pancha Tattvas", s: "Every class works with the five elements", d: "Every class works with the five elements, earth, water, fire, air and space, in body and mind, so you understand why a practice helps and how to tailor it to your own make-up." },
@@ -34,11 +35,11 @@ export const tattvaCycle = [
 ];
 
 export const plans = [
-  { key: "monthly", name: "Monthly", inr: 1100, usd: 15, per: "1 month", note: "" },
-  { key: "quarterly", name: "Quarterly", inr: 2999, usd: 41, per: "3 months", note: "Save about 9%" },
-  { key: "halfyearly", name: "Half-yearly", inr: 5499, usd: 75, per: "6 months", note: "Save about 17%" }
+  { key: "monthly", name: "Monthly", inr: 1100, usd: 30, per: "1 month", note: "" },
+  { key: "quarterly", name: "Quarterly", inr: 2999, usd: 82, per: "3 months", note: "Save about 9%" },
+  { key: "halfyearly", name: "Half-yearly", inr: 5499, usd: 150, per: "6 months", note: "Save about 17%" }
 ];
-export const founding = { inr: 799, usd: 12, months: 3, window: "15 Jan – 29 Jan 2027", cap: 50 };
+export const founding = { inr: 799, usd: 22, months: 3, window: "15 Jan – 29 Jan 2027", cap: 50 };
 
 export const workshops = [
   { slug: "the-breath", name: "Breathe Better, Live Better", aka: ["The Breath"], len: "1 hr", inr: null, usd: null, often: "Every 2 months", what: "How breathing works, why it shapes stress, sleep and focus, and Yogic Breathing taught and practised in full.", next: "Leads to the Nadi Shodhana workshop, a Pancha Tattva Yoga (Basic) trial, and Swara Yoga with the Masters.", href: "/workshops/the-breath/" },

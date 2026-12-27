@@ -16,16 +16,16 @@ export const calendar = [
   "notes": "Launch of the new class model"
  },
  {
-  "date": "2027-01-17",
+  "date": "2027-01-31",
   "end": "",
   "shown": "",
-  "time": "",
+  "time": "7:00 PM IST",
   "title": "Breathe Better, Live Better",
   "type": "Workshop",
   "price": "FREE",
-  "register": "",
+  "register": "/workshops/the-breath/",
   "teachers": "",
-  "status": "Time to confirm",
+  "status": "Scheduled",
   "show": "Yes",
   "notes": "Launch month"
  },
@@ -44,7 +44,7 @@ export const calendar = [
   "notes": "Launch month"
  },
  {
-  "date": "2027-01-31",
+  "date": "2027-02-07",
   "end": "",
   "shown": "",
   "time": "7:00 PM IST",
@@ -142,16 +142,16 @@ export const calendar = [
   "notes": "Confirm with the panchang, then set Show = Yes"
  },
  {
-  "date": "2027-03-07",
+  "date": "2027-03-28",
   "end": "",
   "shown": "",
-  "time": "",
+  "time": "7:00 PM IST",
   "title": "Breathe Better, Live Better",
   "type": "Workshop",
   "price": "FREE",
-  "register": "",
+  "register": "/workshops/the-breath/",
   "teachers": "",
-  "status": "Time to confirm",
+  "status": "Scheduled",
   "show": "Yes",
   "notes": ""
  },
@@ -170,7 +170,7 @@ export const calendar = [
   "notes": ""
  },
  {
-  "date": "2027-03-28",
+  "date": "2027-04-04",
   "end": "",
   "shown": "",
   "time": "7:00 PM IST",
@@ -268,16 +268,16 @@ export const calendar = [
   "notes": ""
  },
  {
-  "date": "2027-05-02",
+  "date": "2027-05-23",
   "end": "",
   "shown": "",
-  "time": "",
+  "time": "7:00 PM IST",
   "title": "Breathe Better, Live Better",
   "type": "Workshop",
   "price": "FREE",
-  "register": "",
+  "register": "/workshops/the-breath/",
   "teachers": "",
-  "status": "Time to confirm",
+  "status": "Scheduled",
   "show": "Yes",
   "notes": ""
  },
