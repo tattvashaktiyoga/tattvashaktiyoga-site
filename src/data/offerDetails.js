@@ -103,15 +103,29 @@ export const details = {
     writeup: "Pranayama is not just breathing exercises: <b class=\"k\">it is the training of prana, the life force, through the breath</b>. A proper foundation is needed before one can step into pranayama, and this course covers it all. Over two months and 24 sessions, build its foundations step by step, the way the tradition teaches them: posture, breath training, and purification with chanting to expand the capacity and settle the mind.",
     chips: [["Live online", "teal"], ["Mon · Wed · Fri, 7:30–8:00 AM IST", "teal"], ["2 months", "teal"], ["Small group", "teal"], ["After Nadi Shodhana", "rose"]],
     // 27 Dec: facts strip, entry note, course stages and cautions (shown instead of chips / outline / safety line)
-    factsStrip: [["Sessions", "24 live classes"], ["Length", "2 months"], ["Days", "Mon · Wed · Fri"], ["Time", "7:30–8:00 AM IST"], ["Contribution", "₹2,000 / $27, or ₹1,100 / $15 a month"]],
+    factsStrip: [["Sessions", "24 live classes"], ["Length", "2 months"], ["Days", "Mon · Wed · Fri"], ["Time", "7:30–8:00 AM IST"], ["Contribution", "₹2,000 / $27 for the course"]],
     gate: { t: "Who can join:", d: "those who have learnt Nadi Shodhana with us. New to it? <a href=\"/nadi-shodhana/\">Start with the FREE Nadi Shodhana workshop →</a>" },
     stages: [
-      { t: "The ground", d: "A steady seated posture, breath awareness, Yogic Breathing revisited, and the parts of a breath." },
-      { t: "Purification", d: "Nadi Shodhana deepened." },
-      { t: "The classical practices", d: "Slow and gentle." },
-      { t: "Steadiness", d: "Building your own daily sequence, and the role of retention, only as the teacher guides." }
+      { t: "The foundation", d: "The posture and breath awareness." },
+      { t: "Expand", d: "Learn techniques to expand your capacity." },
+      { t: "Purify", d: "Purify your pranic energy system." },
+      { t: "Energise", d: "Practise the right techniques to energise yourself." },
+      { t: "Chanting", d: "Chanting that complements the breathwork." }
     ],
-    everyClass: "<b>In every class:</b> a short chant, <em>Om</em> and simple mantras, to settle the mind.",
+    gainsTitle: "What you gain",
+    gainsList: [
+      { t: "Improves respiratory efficiency", d: "Develops better breath control and breathing awareness." },
+      { t: "Calms the mind", d: "Helps reduce stress, anxiety and mental restlessness." },
+      { t: "Balances the nervous system", d: "Supports relaxation and autonomic regulation." },
+      { t: "Enhances mental clarity", d: "Improves attention, focus and concentration." },
+      { t: "Builds inner balance", d: "Cultivates emotional stability, awareness and a sense of well-being." },
+      { t: "Increases spiritual calibre", d: "Eases the transition to a meditative state on the path of Yoga." }
+    ],
+    quotesTitle: "From students who learnt Nadi Shodhana with us",
+    quotes: [
+      { id: "tatyana", text: "After practice I feel balanced energy, calmness, and ready for the demanding world outside." },
+      { id: "manju", text: "Since practising Nadi Shodhana I feel more calm, balanced and grounded — more aware of my breath, more relaxed at night, and my sleep has improved." }
+    ],
     cautions: [
       "Slow before fast: fast and forceful techniques carry more side effects than slow ones.",
       "Breath retention is not for people with heart conditions, high blood pressure or in pregnancy without the teacher's guidance.",

@@ -7,6 +7,7 @@ import NextUp from './NextUp.astro';
 import StickyCta from './StickyCta.astro';
 import { details } from '../data/offerDetails.js';
 import { site } from '../data/site.js';
+import { testimonials } from '../data/testimonials.js';
 const { offer } = Astro.props;            // { ...offering, kind: 'workshop' | 'course' }
 const d = details[offer.slug] || {};
 const course = offer.kind === 'course';
@@ -20,6 +21,7 @@ const facts = [
   course && offer.who ? ['Who can join', offer.who] : null
 ].filter(Boolean);
 const title = offer.name.replace(' · FREE intro', ' intro');
+const quotes = (d.quotes || []).map((q) => ({ ...q, who: testimonials.find((t) => t.id === q.id) })).filter((q) => q.who);
 ---
 <main class="wrap page reg-root offer-page" data-type={type} data-offer={offer.slug}>
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/offerings/">Offerings</a> <span aria-hidden="true">›</span> <a href={course ? '/offerings/#courses' : '/offerings/#workshops'}>{course ? 'Courses' : 'Workshops'}</a> <span aria-hidden="true">›</span> <span aria-current="page">{title}</span></nav>
@@ -58,6 +60,20 @@ const title = offer.name.replace(' · FREE intro', ' intro');
         <section class="card op-sec">
           <h2>{d.outlineTitle || (course ? 'What the course covers' : "What you'll learn")}</h2>
           <ul class="ticks">{d.outline.map((x) => <li set:html={x} />)}</ul>
+        </section>
+      )}
+      {d.gainsList && (
+        <section class="card op-sec">
+          <h2>{d.gainsTitle || 'What you gain'}</h2>
+          <ul class="op-gainlist">{d.gainsList.map((g) => <li><b>{g.t}</b><span>{g.d}</span></li>)}</ul>
+        </section>
+      )}
+      {quotes.length > 0 && (
+        <section class="op-quotes">
+          <h2>{d.quotesTitle || 'What students say'}</h2>
+          <div class="op-qgrid">{quotes.map((q) => (
+            <figure class="op-q"><blockquote>“{q.text}”</blockquote><figcaption>{q.who.photo && <img src={q.who.photo} alt="" width="36" height="36" loading="lazy" />}<span><b>{q.who.name}</b>, {q.who.place}</span></figcaption></figure>
+          ))}</div>
         </section>
       )}
       {d.keepReady && <section class="card op-sec"><h2>Keep ready</h2><p>{d.keepReady}</p></section>}
@@ -141,6 +157,18 @@ const title = offer.name.replace(' · FREE intro', ' intro');
   .op-stages li:last-child { padding-bottom: 4px; } .op-stages li:last-child::after { display: none; }
   .op-stages b { color: var(--maroon); font-weight: 600; font-size: 15.5px; }
   .op-every { margin: 10px 0 0 !important; background: #FBF3E0; border-radius: 8px; padding: 10px 14px; font-size: 14.5px; }
+  .op-gainlist { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px 18px; align-items: start; }
+  .op-gainlist li { display: grid; gap: 2px; padding-left: 26px; position: relative; font-size: 14px; }
+  .op-gainlist li::before { content: "✓"; position: absolute; left: 0; top: 0; width: 18px; height: 18px; border-radius: 50%; background: #FBEFF5; color: var(--maroon); font-size: 11px; display: flex; align-items: center; justify-content: center; }
+  .op-gainlist b { color: var(--maroon); font-weight: 600; font-size: 14.5px; }
+  .op-gainlist span { color: #5c5650; }
+  .op-quotes h2 { font-size: 20px; margin: 0 0 10px; }
+  .op-qgrid { display: grid; gap: 12px; }
+  .op-q { margin: 0; background: #FBF6EE; border-left: 3px solid var(--gold); border-radius: 10px; padding: 14px 16px; }
+  .op-q blockquote { margin: 0 0 10px; font-family: 'Marcellus', Georgia, serif; font-size: 17px; line-height: 1.45; color: var(--maroon); }
+  .op-q figcaption { display: flex; align-items: center; gap: 8px; font-size: 13.5px; color: #5c5650; }
+  .op-q img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; }
+  @media (max-width: 560px) { .op-gainlist { grid-template-columns: minmax(0, 1fr); } }
   .op-caution { border-color: #E9D29A; background: #FFFCF4; }
   .op-caution ul { margin: 0; padding-left: 18px; display: grid; gap: 8px; font-size: 14.5px; }
   @media (max-width: 560px) { .op-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } .op-strip div { border-left: 0; border-top: .5px solid var(--line); } .op-strip div:nth-child(even) { border-left: .5px solid var(--line); } .op-strip div:nth-child(-n+2) { border-top: 0; } .op-strip div:last-child:nth-child(odd) { grid-column: 1 / -1; } }

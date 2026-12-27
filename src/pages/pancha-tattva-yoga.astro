@@ -64,7 +64,7 @@ const before = [
   ['Can I pay monthly?', 'Yes. Choose monthly, quarterly or half-yearly after your FREE trial; we share the contribution details on WhatsApp.']
 ];
 const practice = ['Breathwork', 'Asanas', 'Pranayama', 'Relaxation', 'Meditation'];
-const tradLine = { ay: 'Health is a balance of three doshas, each made of two elements.', na: 'Heals with the elements themselves.', un: 'Works with four elements and the humours that come from them.' };
+const tradLine = { ay: 'Three doshas, each made of two elements.', na: 'Heals with the elements themselves.', un: 'Four elements and their humours.' };
 const doshas = [['Vata', ['air', 'space']], ['Pitta', ['fire', 'water']], ['Kapha', ['earth', 'water']]];
 // "Why our classes are different" (6 Dec, Ashish: bullets in the boxes; growth vs mass apps)
 const why = [
@@ -98,28 +98,26 @@ const icon = {
     </div>
 
     <section class="section pty-glory">
-      <h2>Pancha Mahabhuta, the great five elements: the reality everywhere</h2>
+      <h2>Pancha Mahabhuta — The Five Elements That Shape All Existence</h2>
 
       <div class="pg-pair">
         <div class="pg-panel">
           <div class="pg-head"><span class="pg-n">1</span><h3>The universe</h3></div>
           <div class="rg" set:html={uniRings}></div>
-          <div class="pg-hl">
-            <p>The Vedas sing the glory of the <b class="k">Pancha Mahabhuta</b>, the five elements, describing creation unfolding from the Sound: from it arose space, from space air, from air fire, from fire water, and from water earth.</p>
-            <p>These five, the <b class="k">Pancha Mahabhutas</b>, make up everything we see.</p>
-          </div>
+          <p class="pg-sm">The <cite class="t">Vedas</cite> sing the glory of the Pancha Mahabhuta, the five elements, describing creation unfolding from the Sound: from it arose space, from space air, from air fire, from fire water, and from water earth.</p>
+          <p class="pg-hl">These five, the Pancha Mahabhutas, make up everything we see.</p>
         </div>
 
         <div class="pg-panel">
           <div class="pg-head"><span class="pg-n">2</span><h3>In you: more than the body</h3></div>
           <div class="rg" set:html={youRings}></div>
-          <p>We are not only the body. The <cite class="t">Taittiriya Upanishad</cite> (2.2–2.5) describes five layers, the <b class="k">Pancha Koshas</b>, each subtler and wider than the last.</p>
-          <p>The elements reach beyond the body too: the classical texts link them to the <b class="k">five senses</b>, the sense organs (<i>jnanendriyas</i>) and the organs of action (<i>karmendriyas</i>).</p>
+          <p><b class="k">Tantra</b> says that these five elements reach beyond the body too: the classical texts link them to the five senses, the sense organs (<i>jnanendriyas</i>) and the organs of action (<i>karmendriyas</i>).</p>
+          <p class="pg-hl">You are more than a body: five layers, from body to bliss.</p>
         </div>
       </div>
 
       <div class="pg-panel">
-        <div class="pg-head"><span class="pg-n">3</span><h3>India's healing traditions</h3></div>
+        <div class="pg-head"><span class="pg-n">3</span><h3>Ancient Healing Systems</h3></div>
         <div class="pg-trad">
           <div class="tr">
             <div class="tr-l"><b>Ayurveda</b><span>{tradLine.ay}</span></div>
@@ -136,20 +134,20 @@ const icon = {
             <div class="tr-row">{['earth', 'water', 'fire', 'air'].map((k) => <span class={`mini t-${k}`}><span class="tok-s sm" set:html={E[k].svg}></span>{k}</span>)}</div>
           </div>
         </div>
-        <div class="pg-ignore">
-          <h4>You can't ignore them</h4>
-          <ul>{cantIgnore.map(([k, t]) => <li class={`t-${k}`}><b>{E[k].en}</b><span>{t}</span></li>)}</ul>
-        </div>
       </div>
 
       <div class="pg-panel">
         <div class="pg-head"><span class="pg-n">4</span><h3>And so, Pancha Tattva Yoga</h3></div>
+        <div class="pg-ignore">
+          <h4>You Cannot Escape the Five Elements. They Are Everywhere</h4>
+          <ul>{cantIgnore.map(([k, t]) => <li class={`t-${k}`}><b>{E[k].en}</b><span>{t}</span></li>)}</ul>
+        </div>
         <div class="pg-so">
           <div class="pg-wheel"><TattvaWheel width={172} /></div>
           <div>
             <p><b class="k">When the elements are in balance, we are well.</b> When one is disturbed, body and mind feel it.</p>
             <p>Pancha Tattva Yoga works with all five, in every class.</p>
-            <p class="pg-unique">A unique offering, drawing on both <b>Yoga</b> and <b>Tantra</b>.</p>
+            <p class="pg-hl pg-unique">A unique offering, drawing on both Yoga and Tantra.</p>
           </div>
         </div>
       </div>
@@ -309,8 +307,10 @@ const icon = {
   .pg-pair .pg-head { min-height: 58px; align-items: flex-start; }
   .pg-pair .pg-head .pg-n { margin-top: 2px; }
   .pg-pair .rg { width: 100%; max-width: 250px; margin: 14px auto 2px; }
-  .pg-hl { background: #FBF3E0; border-left: 3px solid var(--gold); border-radius: 8px; padding: 2px 14px 12px; margin-top: 12px; }
-  .pg-hl p { font-size: 15px; }
+  .pg-hl { background: #FBF3E0; border-left: 3px solid var(--gold); border-radius: 8px; padding: 10px 14px; margin-top: 12px !important; font-size: 15px; color: var(--maroon); font-weight: 500; }
+  .pg-pair .pg-panel > .pg-hl { margin-top: auto !important; }
+  .pg-pair .pg-panel > p:not(.pg-hl) { margin-bottom: 12px; }
+  .pg-sm { font-size: 14px; line-height: 1.6; }
   @media (max-width: 680px) { .pg-pair { grid-template-columns: minmax(0, 1fr); } .pg-pair .pg-head { min-height: 0; align-items: center; } }
   .pg-head { display: flex; align-items: center; gap: 10px; }
   .pg-head h3 { margin: 0; color: var(--maroon); }
@@ -392,7 +392,7 @@ const icon = {
   .ps-row:first-child { border-top: 0; }
   .ps-h { background: #FBEFF5; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--maroon); }
   .ps-row .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--c); margin-right: 8px; }
-  .pg-ignore { background: #FBF3E0; border: .5px solid #E9D29A; border-radius: 12px; padding: 16px 18px; margin-top: 16px; }
+  .pg-ignore { background: #FBF3E0; border: .5px solid #E9D29A; border-radius: 12px; padding: 16px 18px; margin-top: 14px; }
   .pg-ignore h4 { margin: 0 0 10px; color: var(--maroon); font-family: 'Marcellus', Georgia, serif; font-weight: 400; font-size: 20px; }
   .pg-ignore ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
   .pg-ignore li { display: grid; gap: 4px; align-content: start; padding-top: 10px; border-top: 3px solid var(--c); font-size: 14px; line-height: 1.4; }
