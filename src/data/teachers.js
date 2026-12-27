@@ -11,8 +11,8 @@ export const teachers = [
     photo: "/assets/teachers/aghdas.jpg",
     short: "A lifetime yogi and energy healer who has studied with masters in Iran, India and the United States.",
     bio: [
-      "Aghdas's journey began in Iran, as a single mother leading a fast-paced, career-focused life in a male-dominated field. One day she walked past a yoga studio and, without quite knowing why, decided to start learning yoga, even with a demanding job and two children to raise. Yoga and healing became, in her words, the best gift she ever gave herself.",
-      "Over the years she has studied with different schools, masters, swamis and gurus in Iran, India and the United States. She is a Tantra practitioner and a volunteer yoga teacher with The Shakti Multiversity, under the guidance of Ma Shakti Devpriya Anandnath ji and Acharya Agyaatadarshan Anandnath ji.",
+      "Aghdas's journey began as a single mother leading a fast-paced, career-focused life in a male-dominated field. One day she walked past a yoga studio and, without quite knowing why, decided to start learning yoga, even with a demanding job and two children to raise. Yoga and healing became, in her words, the best gift she ever gave herself.",
+      "Over the years she has studied with different schools, swamis and gurus. She is a Tantra practitioner and a volunteer yoga teacher with The Shakti Multiversity, under the guidance of Ma Shakti Devpriya Anandnath ji and Acharya Agyaatadarshan Anandnath ji.",
       "Her passion is to share what she has learnt with those who wish to practise and to elevate themselves and others. She teaches in English and Farsi."
     ],
     credentials: [
