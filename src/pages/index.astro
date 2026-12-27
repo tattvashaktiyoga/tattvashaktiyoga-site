@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import { site } from '../data/site.js';
 import { testimonials } from '../data/testimonials.js';
 import { teachers } from '../data/teachers.js';
-import { promise, path, plans, founding, ptyStart } from '../data/offerings.js';
+import { promise, path, plans, founding, ptyStart, courses } from '../data/offerings.js';
 // Home page, Tattva Shakti Yoga brand (Dec 2026).
 // Hero: the five tattvas light up in the order of creation (Taittiriya Upanishad 2.1: space, air, fire, water, earth),
 // then the emblem. If site.tsyHeroVideo is set, that video (concept A, "out of the void") plays once first and then
@@ -26,6 +26,7 @@ const shape = {
 };
 const usps = promise;
 const monthly = plans.find((p) => p.key === 'monthly');
+const pc = courses.find((c) => c.slug === 'pranayama-and-chanting');
 const money = (inr, usd) => '₹' + Number(inr).toLocaleString('en-IN') + ' / $' + usd;
 // Short testimonial line: the excerpt if there is one, else the quote's first sentence (verbatim).
 const short = (t) => t.excerpt || (t.quote.match(/^[^.!?]+[.!?]/) || [t.quote])[0];
@@ -90,6 +91,7 @@ const eventsUrl = site.eventsCsvUrl || '';
 
   <section class="section ptyband">
     <div class="inner">
+      <div class="pcgrid">
       <a class="ptycard" href="/pancha-tattva-yoga/">
         <span class="pc-k">Our main class · live online</span>
         <b class="pc-t">Pancha Tattva Yoga (Basic)</b>
@@ -98,6 +100,14 @@ const eventsUrl = site.eventsCsvUrl || '';
         <span class="pc-found" data-until="2027-01-29T23:59:59+05:30">Founding members: {money(founding.inr, founding.usd)} a month for {founding.months} months, if you join by 29 Jan.</span>
         <span class="pc-go"><span class="btn gold">First class FREE · Book now</span><span class="pc-more">See times and plans →</span></span>
       </a>
+      <a class="ptycard pc2" href={pc.href}>
+        <span class="pc-k">Live course · after Nadi Shodhana</span>
+        <b class="pc-t">Pranayama and Chanting</b>
+        <span class="pc-d">Build the foundations of pranayama, the way the tradition teaches them: posture, breath training, purification and chanting.</span>
+        <span class="pc-facts"><span>24 sessions · 2 months</span><span>Mon · Wed · Fri</span><span>{pc.ctLabel}</span><span>{money(pc.inr, pc.usd)} for the course</span></span>
+        <span class="pc-go"><span class="btn">Register your interest</span><span class="pc-more">See the course →</span></span>
+      </a>
+      </div>
     </div>
   </section>
 
@@ -159,21 +169,8 @@ const eventsUrl = site.eventsCsvUrl || '';
           </a>
         ))}
       </div>
-      <figure class="mandala"><img src="/assets/guru-mandala.jpg" alt="Vande Gurormandalam: the Masters of the lineage" loading="lazy" /></figure>
       <p class="lineage-line">Disciples of Ma Shakti Devpriya Anandnath ji and Acharya Agyaatadarshan Anandnath ji. <a href="/lineage/">Our lineage →</a></p>
       <div class="cta-row"><a class="btn ghost" href="/teachers/">Meet the teachers →</a></div>
-    </div>
-  </section>
-
-  <section class="section guideband">
-    <div class="inner gb">
-      <img src="/assets/guide-cover-tsy.jpg" alt="Cover of The Yogic Breathing Guide" width="560" height="792" loading="lazy" />
-      <div>
-        <div class="kicker">FREE guide</div>
-        <h2>The Yogic Breathing Guide</h2>
-        <p>Not ready to book yet? Start with the breath. A short, practical guide to Yogic Breathing you can try at home today.</p>
-        <div class="cta-row left"><a class="btn" href="/guide/?src=home">Get the FREE guide →</a></div>
-      </div>
     </div>
   </section>
 
@@ -230,29 +227,43 @@ const eventsUrl = site.eventsCsvUrl || '';
       var R = {
         trial: ['A FREE Pancha Tattva Yoga class', 'Try one live class in either slot and see how it feels.', '/sessions/register/?src=finder', 'Book a FREE class'],
         pty: ['Pancha Tattva Yoga (Basic)', 'Live classes three mornings a week, built on the five elements. Your first class is FREE.', '/pancha-tattva-yoga/', 'See times and plans'],
-        breath: ['Breathe Better, Live Better · FREE', 'A one-hour workshop on how the breath shapes stress, sleep and focus.', '/workshops/the-breath/', 'See the next date'],
-        stress: ['Stress Relief · FREE intro', 'How stress shows in the breath and body, with three simple practices to calm it.', '/workshops/stress-relief-intro/', 'See the next date'],
-        nadi: ['Nadi Shodhana · FREE workshop', 'The classical healing breath, taught step by step. It opens the way to the Pranayama course.', '/nadi-shodhana/', 'See the next date'],
+        breath: ['Breathe Better, Live Better · FREE', 'A one-hour workshop on how the breath shapes stress, sleep and focus.', '/workshops/the-breath/', 'See the next date', /breathe better/i],
+        stress: ['Stress Relief · FREE intro', 'How stress shows in the breath and body, with three simple practices to calm it.', '/workshops/stress-relief-intro/', 'See the next date', /stress/i],
+        nadi: ['Nadi Shodhana · FREE workshop', 'The classical healing breath, taught step by step. It opens the way to the Pranayama course.', '/nadi-shodhana/', 'See the next date', /nadi/i],
         pranayama: ['Pranayama and Chanting', 'Two months, 24 sessions to build the foundations of pranayama (after Nadi Shodhana).', '/courses/pranayama-and-chanting/', 'See the course'],
-        pmsk: ['Pancha Mahabhuta Shakti Kriya', 'A weekend workshop to balance the five elements, from our Masters.', '/pancha-mahabhuta-shakti-kriya/', 'See the workshop'],
-        personal: ['1:1 guidance', 'A consultation first, then practice planned for you.', '/personal/', 'How 1:1 works']
+        pmsk: ['Pancha Mahabhuta Shakti Kriya', 'A weekend workshop to balance the five elements, from our Masters.', '/pancha-mahabhuta-shakti-kriya/', 'See the workshop', /mahabhuta/i]
       };
-      function pick() {
-        var a = ans.aim, e = ans.exp, w = ans.want;
-        if (w === 'taste') return a === 'stress' ? 'stress' : a === 'breath' ? 'breath' : a === 'spirit' ? 'nadi' : 'trial';
-        if (w === 'regular') return 'pty';
-        if (a === 'breath') return e === 'regular' ? 'pranayama' : 'nadi';
-        if (a === 'spirit') return e === 'new' ? 'nadi' : 'pmsk';
-        if (a === 'stress') return e === 'regular' ? 'personal' : 'pty';
-        return e === 'regular' ? 'pmsk' : 'pty';
+      // Next date (if any) for a workshop, from the Events sheet list loaded above.
+      function nextDate(k) { var re = R[k][4], w = (window.tsyWorkshops || []).filter(function (x) { return re && re.test(x.title); })[0]; return w ? w.t : null; }
+      function picks() {
+        var a = ans.aim, e = ans.exp, w = ans.want, list;
+        if (a === 'body') return ['trial'];
+        if (a === 'stress') {
+          // Stress Relief intro or Breathe Better, whichever comes first on the calendar; then Nadi Shodhana.
+          var s1 = nextDate('stress'), b1 = nextDate('breath');
+          list = (s1 && b1) ? (s1 <= b1 ? ['stress', 'breath'] : ['breath', 'stress']) : s1 ? ['stress', 'breath'] : b1 ? ['breath', 'stress'] : ['stress', 'breath'];
+          list.push('nadi');
+        }
+        else if (a === 'breath') list = ['breath', 'nadi', 'pty', 'pranayama'];
+        else list = ['nadi', 'pty', 'pranayama', 'pmsk'];   // inner growth
+        // Order by what they want: a taster puts the FREE workshops first, a regular class puts PTY first,
+        // a deeper course puts the courses first. New to Yoga: Pranayama and Chanting comes last (it needs Nadi Shodhana).
+        var rank = { taste: ['stress', 'breath', 'nadi'], regular: ['pty'], deep: ['pranayama', 'pmsk', 'pty'] }[w] || [];
+        list.sort(function (x, y) { var ix = rank.indexOf(x), iy = rank.indexOf(y); return (ix < 0 ? 99 : ix) - (iy < 0 ? 99 : iy); });
+        if (e === 'new') list.sort(function (x, y) { return (x === 'pranayama') - (y === 'pranayama'); });
+        return list;
       }
+      function fmt(d) { return new Intl.DateTimeFormat('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'Asia/Kolkata' }).format(d); }
       box.addEventListener('click', function (ev) {
         var b = ev.target.closest('button'); if (!b) return; var fs = b.closest('fieldset'); if (!fs) return;
         ans[fs.getAttribute('data-q')] = b.getAttribute('data-v');
         fs.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
         if (ans.aim && ans.exp && ans.want) {
-          var r = R[pick()];
-          out.innerHTML = '<span class="fr-k">A good first step</span><b>' + r[0] + '</b><span>' + r[1] + '</span><a class="btn gold" href="' + r[2] + '">' + r[3] + ' →</a>';
+          var ks = picks();
+          out.innerHTML = '<span class="fr-k">' + (ks.length > 1 ? 'Good first steps for you' : 'A good first step') + '</span>' + ks.map(function (k, i) {
+            var r = R[k], d = r[4] ? nextDate(k) : null;
+            return '<a class="fr-item' + (i === 0 ? ' top' : '') + '" href="' + r[2] + '"><b>' + r[0] + '</b><span>' + r[1] + (d ? ' Next: ' + fmt(d) + '.' : '') + '</span><em>' + r[3] + ' →</em></a>';
+          }).join('');
           out.hidden = false;
         }
       });
@@ -328,6 +339,7 @@ const eventsUrl = site.eventsCsvUrl || '';
           else if ((m = ds.match(/^(\d{4})-(\d{2})-(\d{2})$/))) { y = +m[1]; mo = +m[2] - 1; d = +m[3]; } else return;
           var tm = parseTime(col(o, 'time')), t = new Date(Date.UTC(y, mo, d, tm.h, tm.m) - IST * 60000); if (t < now) return;
           list.push({ t: t, title: col(o, 'title') || 'Workshop', mode: col(o, 'location') }); });
+        window.tsyWorkshops = list.slice().sort(function (a, b) { return a.t - b.t; });
         list.sort(function (a, b) { return a.t - b.t; }); list = list.slice(0, 3); if (!list.length) return;
         var nonIST = now.getTimezoneOffset() !== -IST;
         box.innerHTML = list.map(function (w) {
@@ -396,7 +408,10 @@ const eventsUrl = site.eventsCsvUrl || '';
   }
 
   .ptyband { padding-top: 6px; }
-  .ptycard { display: grid; gap: 8px; max-width: 860px; margin: 0 auto; text-align: left; background: linear-gradient(135deg, #FBEFF5, #FBF3E0); border: 1px solid #EDCFE0; border-radius: 18px; padding: 24px 26px; text-decoration: none; color: var(--ink); transition: box-shadow .15s, transform .15s; }
+  .pcgrid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 16px; max-width: 1040px; margin: 0 auto; }
+  @media (max-width: 860px) { .pcgrid { grid-template-columns: minmax(0, 1fr); } }
+  .ptycard.pc2 { background: #fff; border-color: var(--line); }
+  .ptycard { display: grid; gap: 8px; align-content: start; max-width: 860px; margin: 0 auto; width: 100%; text-align: left; background: linear-gradient(135deg, #FBEFF5, #FBF3E0); border: 1px solid #EDCFE0; border-radius: 18px; padding: 24px 26px; text-decoration: none; color: var(--ink); transition: box-shadow .15s, transform .15s; }
   .ptycard:hover { box-shadow: 0 8px 24px rgba(123,20,80,.12); transform: translateY(-2px); }
   .pc-k { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold-ink); }
   .pc-t { font-family: 'Marcellus', Georgia, serif; font-weight: 400; font-size: clamp(24px, 4vw, 30px); color: var(--maroon); }
@@ -426,7 +441,10 @@ const eventsUrl = site.eventsCsvUrl || '';
   .fresult :global(.fr-k) { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold-ink); }
   .fresult :global(b) { font-family: 'Marcellus', Georgia, serif; font-weight: 400; font-size: 22px; color: var(--maroon); }
   .fresult :global(span:not(.fr-k)) { font-size: 15px; color: #4a4640; }
-  .fresult :global(.btn) { justify-self: start; margin-top: 6px; width: auto; }
+  .fresult :global(.fr-item) { display: grid; gap: 3px; text-decoration: none; color: var(--ink); padding: 12px 14px; border-radius: 10px; border: .5px solid var(--line); background: #fff; }
+  .fresult :global(.fr-item.top) { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold) inset; }
+  .fresult :global(.fr-item b) { font-size: 18px; }
+  .fresult :global(.fr-item em) { font-style: normal; font-size: 14px; font-weight: 600; color: var(--maroon); }
   @media (max-width: 560px) {
     .ptycard { padding: 20px 18px; }
     .gb { grid-template-columns: 96px minmax(0, 1fr); gap: 16px; } .gb img { width: 96px; }
