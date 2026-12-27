@@ -68,7 +68,7 @@ const tradLine = { ay: 'Three doshas, each made of two elements.', na: 'Heals wi
 const doshas = [['Vata', ['air', 'space']], ['Pitta', ['fire', 'water']], ['Kapha', ['earth', 'water']]];
 // "Why our classes are different" (6 Dec, Ashish: bullets in the boxes; growth vs mass apps)
 const why = [
-  { t: 'Built on the five elements', ico: 'five', lead: 'Every class works with the <b class="k">five elements</b>, so you understand <em>why</em> a practice helps.', pts: ['Learn which practice balances which element', 'Tailor your practice to your own make-up', 'Rooted in the <b class="k">Guru–Shishya Parampara</b> and the classical texts'] },
+  { t: 'Built on the five elements', ico: 'five', lead: 'Every class works with the <b class="k">five elements</b>, so you understand <em>why</em> a practice helps.', pts: ['Rooted in the principles of Tantra and <a href="https://shaktimultiversity.com/course/tattva-shakti-vigyaan-first-initiation" target="_blank" rel="noopener">Tattva Shakti Vigyaan</a>', 'Learn which practice balances which element', 'Tailor your practice to your own make-up'] },
   { t: 'Your growth, not a crowd', ico: 'group', lead: 'Unlike mass yoga apps and recorded videos, <b class="k">our focus is your growth</b>, in live classes where real interaction is possible.', pts: ['No more than <b class="k">20 people</b> in a class', 'The teacher can <b class="k">see and guide</b> the group', 'Room to ask questions, in class or on WhatsApp'] },
   { t: 'Teachers who know you', ico: 'teacher', lead: 'A <b class="k">small family of teachers</b> who come to know you and your practice.', pts: ['They come to know your level and any health condition you share', 'Guidance on adapting the practice to you'] }
 ];
@@ -362,6 +362,7 @@ const icon = {
   .pw h3 { color: var(--maroon); margin: 0 0 6px; }
   .pw p { margin: 0; }
   .pw .ticks { margin: 10px 0 0; }
+  .pw .ticks :global(a) { color: var(--maroon); font-weight: 600; }
   @media (max-width: 600px) {
     .pty-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .pw { grid-template-columns: minmax(0, 1fr); }

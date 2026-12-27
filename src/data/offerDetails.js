@@ -131,7 +131,7 @@ export const details = {
       "Breath retention is not for people with heart conditions, high blood pressure or in pregnancy without the teacher's guidance.",
       "Tell your teacher about any health condition before you begin."
     ],
-    intro: "<b class=\"k\">Why foundations first:</b> the <cite class=\"t\">Vedas</cite> declare that one disciplined by yama, niyama and asana first purifies the nadis, then practises pranayama. The <cite class=\"t\">Hatha Yoga Pradeepika</cite> (2.16) warns that pranayama <em>done properly removes disease, and done wrongly creates it</em>. So the course builds slowly, and teaches the cautions with every practice.",
+    intro: "<b class=\"k\">Why foundations first?</b> The <cite class=\"t\">Vedas</cite> set an order: yama, niyama and asana, then purifying the nadis, and only then pranayama.<br>The <cite class=\"t\">Hatha Yoga Pradeepika</cite> (2.16) is clear: <em>done properly, pranayama removes disease; done wrongly, it creates it.</em><br>So we build slowly, and teach the cautions with every practice.",
     outlineTitle: "What the course covers",
     outline: [
       "The ground: a steady seated posture, breath awareness, Yogic Breathing revisited, and the parts of a breath.",
