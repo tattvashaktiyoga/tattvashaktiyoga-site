@@ -50,8 +50,8 @@ const youRings = nest([
   { t: 'Anandamaya', w: 'bliss', fill: '#F7E3EC' }, { t: 'Vijnanamaya', w: 'wisdom', fill: '#F1D3E1' }, { t: 'Manomaya', w: 'mind', fill: '#EAC5D7' }, { t: 'Pranamaya', w: 'energy', fill: '#E2B6CC' }, { t: 'Annamaya', w: 'body', fill: '#F3E7CC' }
 ], 'Five layers: anandamaya (bliss), the widest, then vijnanamaya (wisdom), manomaya (mind), pranamaya (energy), and annamaya (the body) at the core', true);
 const cantIgnore = [['earth', 'You stand on it and live on what grows from it'], ['water', 'Most of your body is water'], ['fire', 'Warmth and digestion keep you alive'], ['air', 'You breathe it in, thousands of times a day'], ['space', 'Everything, in you and around you, happens in it']];
-// Who teaches (Schedule and Teachers tab: Ashish, Alpna, Aghdas; Jhankhna from 1 March 2027)
-const team = ['ashish', 'alpna', 'aghdas', 'jhankhna'].map((id) => teachers.find((t) => t.id === id)).filter(Boolean);
+// Who teaches, in Ashish's order (27 Dec): Aghdas, Alpna, Ashish, Jhankhna (from 1 March 2027)
+const team = ['aghdas', 'alpna', 'ashish', 'jhankhna'].map((id) => teachers.find((t) => t.id === id)).filter(Boolean);
 const quotes = ['vijay', 'pablo'].map((id) => testimonials.find((t) => t.id === id)).filter(Boolean);
 const monthly = plans.find((p) => p.key === 'monthly');
 const india = slots.find((x) => x.key === 'india'), us = slots.find((x) => x.key === 'us');
