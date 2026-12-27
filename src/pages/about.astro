@@ -26,7 +26,8 @@ let count = 0;
       <div class="about-title">
         <div class="kicker">Guru–Shishya Parampara</div>
         <h1>About Tattva Shakti Yoga</h1>
-        <p class="hero-tag">Authentic Yoga, Pranayama and Tantra, rooted in the Pancha Tattvas, the five elements of earth, water, fire, air and space.</p>
+        <p class="hero-tag">Authentic Yoga, Pranayama and Tantra, rooted in the wisdom of the Tattvas and drawing on our rich tradition of Yoga and Tantra.</p>
+        <p class="about-intro">Inspired by the union of consciousness and energy symbolised in its emblem, Tattva Shakti Yoga explores Yoga with and beyond physical postures, as a path of awareness, balance and inner transformation. This volunteer-led initiative is run by the disciples of Ma Shakti Devpriya Anandnath ji and Acharya Agyaatadarshan Anandnath ji, rooted in the principles of Yoga and Tantra.</p>
       </div>
     </div>
 
@@ -45,7 +46,18 @@ let count = 0;
       <p><b>Tattva</b> (तत्त्व) literally means "thatness": truth, or the true essence of things (from <i>tat</i>, "that", with <i>-tva</i>, a suffix denoting quality or state). Across Indian philosophies, tattvas are the fundamental principles or elements of existence that build the universe and shape human experience.</p>
       <p>Systematised by Patanjali, Yoga is a practical, methodical path toward perfection that works through the hierarchy of tattvas, the gross and subtle elements of existence. Rooted in Samkhya philosophy, the Yoga system works within the framework of the <a href="#tattvas">25 tattvas</a>.</p>
       <ul class="frames">
-        <li><b>Samkhya and Yoga:</b> 25 tattvas, from Purusha (absolute consciousness) and Prakriti (primordial nature), through intellect, ego, mind and the organs of sense and action, the subtle elements, down to the five gross elements.</li>
+        <li><b>Samkhya and Yoga:</b> 25 tattvas, from Purusha (absolute consciousness) and Prakriti (primordial nature), through intellect, ego, mind and the organs of sense and action, the subtle elements, down to the five gross elements.
+          <details class="tattva-dd" id="tattvas">
+            <summary>The 25 tattvas of Samkhya</summary>
+      <p>From the subtlest to the most tangible. Yoga works its way back up this ladder, from the body and the elements towards pure awareness.</p>
+      <ol class="ladder">
+        {tiers.map((t) => {
+          const from = count + 1; count += t.n; const label = t.n === 1 ? `${from}` : `${from}–${count}`;
+          return <li><span class="num">{label}</span><span class="tname">{t.name}</span><span class="tnote">{t.note}</span></li>;
+        })}
+      </ol>
+          </details>
+        </li>
         <li><b>Shaivism and Tantra:</b> expand the model to 36 tattvas beyond Purusha, a ladder of consciousness with Shiva and Shakti as the highest.</li>
         <li><b>The five elements (Pancha Mahabhutas):</b> at the most tangible level, earth, water, fire, air and space, which compose the material world and correspond to the energy centres (chakras) in the body.</li>
       </ul>
@@ -59,17 +71,6 @@ let count = 0;
       <p class="verse-attr">Saundarya Lahari (Sri Adi Shankaracharya), Verse 1</p>
       <p>Yoga practices at Tattva Shakti Yoga are rooted in the wisdom of the Yogic and Tantric traditions, and guided with the intention to empower you with a deeper understanding and experience of the practices.</p>
     </div>
-
-    <details class="section tattva-dd" id="tattvas">
-      <summary><h2>The 25 tattvas of Samkhya</h2></summary>
-      <p>From the subtlest to the most tangible. Yoga works its way back up this ladder, from the body and the elements towards pure awareness.</p>
-      <ol class="ladder">
-        {tiers.map((t) => {
-          const from = count + 1; count += t.n; const label = t.n === 1 ? `${from}` : `${from}–${count}`;
-          return <li><span class="num">{label}</span><span class="tname">{t.name}</span><span class="tnote">{t.note}</span></li>;
-        })}
-      </ol>
-    </details>
 
     <div class="section">
       <h2>The lineage</h2>
@@ -95,15 +96,20 @@ let count = 0;
       <div class="cta-row"><a class="cta" href="/offerings/">See our offerings</a> <a class="cta gold" href="/sessions/register/">Try a FREE class</a></div>
     </div>
   </main>
+  <script is:inline>
+    // The "25 tattvas" link opens the dropdown under Samkhya and Yoga.
+    (function () { var d = document.getElementById('tattvas'); if (!d) return;
+      function o() { if (location.hash === '#tattvas') d.open = true; }
+      document.querySelectorAll('a[href="#tattvas"]').forEach(function (a) { a.addEventListener('click', function () { d.open = true; }); });
+      o(); window.addEventListener('hashchange', o); })();
+  </script>
 
   <style>
-    .tattva-dd > summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 10px; margin-top: 26px; }
-    .tattva-dd > summary h2 { margin: 0; }
-    .tattva-dd > summary::-webkit-details-marker { display: none; }
-    .tattva-dd > summary::before { content: "▸"; color: var(--maroon); font-size: 16px; transition: transform .15s; line-height: 1; }
-    .tattva-dd[open] > summary::before { transform: rotate(90deg); }
-    .tattva-dd > summary h2 { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
-    .tattva-dd[open] > summary h2 { text-decoration: none; }
+    .tattva-dd { margin: 10px 0 4px; }
+    .tattva-dd > summary { cursor: pointer; font-size: 14.5px; color: var(--maroon); padding: 4px 0; text-decoration: underline; text-underline-offset: 3px; }
+    .tattva-dd[open] > summary { margin-bottom: 6px; }
+    .tattva-dd p { font-size: 14.5px; }
+    .about-intro { max-width: 640px; margin: 12px auto 0; font-size: 15.5px; color: #4a4440; }
     .about-top { display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center; margin-bottom: 8px; }
     .about-painting { margin: 0; width: min(78vw, 340px); }
     .about-painting img { display: block; width: 100%; height: auto; border-radius: 50%; }
