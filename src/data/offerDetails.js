@@ -102,6 +102,21 @@ export const details = {
     kicker: "Live course · the foundations of pranayama",
     writeup: "Pranayama is not just breathing exercises: <b class=\"k\">it is the training of prana, the life force, through the breath</b>. A proper foundation is needed before one can step into pranayama, and this course covers it all. Over two months and 24 sessions, build its foundations step by step, the way the tradition teaches them: posture, breath training, and purification with chanting to expand the capacity and settle the mind.",
     chips: [["Live online", "teal"], ["Mon · Wed · Fri, 7:30–8:00 AM IST", "teal"], ["2 months", "teal"], ["Small group", "teal"], ["After Nadi Shodhana", "rose"]],
+    // 27 Dec: facts strip, entry note, course stages and cautions (shown instead of chips / outline / safety line)
+    factsStrip: [["Sessions", "24 live classes"], ["Length", "2 months"], ["Days", "Mon · Wed · Fri"], ["Time", "7:30–8:00 AM IST"], ["Contribution", "₹2,000 / $27, or ₹1,100 / $15 a month"]],
+    gate: { t: "Who can join:", d: "those who have learnt Nadi Shodhana with us. New to it? <a href=\"/nadi-shodhana/\">Start with the FREE Nadi Shodhana workshop →</a>" },
+    stages: [
+      { t: "The ground", d: "A steady seated posture, breath awareness, Yogic Breathing revisited, and the parts of a breath." },
+      { t: "Purification", d: "Nadi Shodhana deepened." },
+      { t: "The classical practices", d: "Slow and gentle." },
+      { t: "Steadiness", d: "Building your own daily sequence, and the role of retention, only as the teacher guides." }
+    ],
+    everyClass: "<b>In every class:</b> a short chant, <em>Om</em> and simple mantras, to settle the mind.",
+    cautions: [
+      "Slow before fast: fast and forceful techniques carry more side effects than slow ones.",
+      "Breath retention is not for people with heart conditions, high blood pressure or in pregnancy without the teacher's guidance.",
+      "Tell your teacher about any health condition before you begin."
+    ],
     intro: "<b class=\"k\">Why foundations first:</b> the <cite class=\"t\">Vedas</cite> declare that one disciplined by yama, niyama and asana first purifies the nadis, then practises pranayama. The <cite class=\"t\">Hatha Yoga Pradeepika</cite> (2.16) warns that pranayama <em>done properly removes disease, and done wrongly creates it</em>. So the course builds slowly, and teaches the cautions with every practice.",
     outlineTitle: "What the course covers",
     outline: [

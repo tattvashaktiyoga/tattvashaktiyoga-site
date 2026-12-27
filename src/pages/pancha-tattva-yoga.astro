@@ -98,27 +98,23 @@ const icon = {
     </div>
 
     <section class="section pty-glory">
-      <h2>Five elements make up the universe. They make you too.</h2>
+      <h2>Pancha Mahabhuta, the great five elements: the reality everywhere</h2>
 
-      <div class="pg-panel">
-        <div class="pg-head"><span class="pg-n">1</span><h3>The universe</h3></div>
-        <div class="pg-rings">
+      <div class="pg-pair">
+        <div class="pg-panel">
+          <div class="pg-head"><span class="pg-n">1</span><h3>The universe</h3></div>
           <div class="rg" set:html={uniRings}></div>
-          <div>
-            <p>The <cite class="t">Taittiriya Upanishad</cite> (2.1) describes creation unfolding from the Self: from it arose <b class="k">space</b>, from space air, from air fire, from fire water, and from water <b class="k">earth</b>.</p>
+          <div class="pg-hl">
+            <p>The Vedas sing the glory of the <b class="k">Pancha Mahabhuta</b>, the five elements, describing creation unfolding from the Sound: from it arose space, from space air, from air fire, from fire water, and from water earth.</p>
             <p>These five, the <b class="k">Pancha Mahabhutas</b>, make up everything we see.</p>
           </div>
         </div>
-      </div>
 
-      <div class="pg-panel">
-        <div class="pg-head"><span class="pg-n">2</span><h3>In you: more than the body</h3></div>
-        <div class="pg-rings">
+        <div class="pg-panel">
+          <div class="pg-head"><span class="pg-n">2</span><h3>In you: more than the body</h3></div>
           <div class="rg" set:html={youRings}></div>
-          <div>
-            <p>We are not only the body. The <cite class="t">Taittiriya Upanishad</cite> (2.2–2.5) describes five layers, the <b class="k">Pancha Koshas</b>, each subtler and wider than the last.</p>
-            <p>The elements reach beyond the body too: the classical texts link them to the <b class="k">five senses</b>, the sense organs (<i>jnanendriyas</i>) and the organs of action (<i>karmendriyas</i>).</p>
-          </div>
+          <p>We are not only the body. The <cite class="t">Taittiriya Upanishad</cite> (2.2–2.5) describes five layers, the <b class="k">Pancha Koshas</b>, each subtler and wider than the last.</p>
+          <p>The elements reach beyond the body too: the classical texts link them to the <b class="k">five senses</b>, the sense organs (<i>jnanendriyas</i>) and the organs of action (<i>karmendriyas</i>).</p>
         </div>
       </div>
 
@@ -308,6 +304,14 @@ const icon = {
   .pty-glory { display: grid; gap: 14px; }
   .pg-panel { background: #fff; border: .5px solid var(--line); border-radius: 16px; padding: 20px 22px; }
   .pg-panel p { margin: 12px 0 0; }
+  .pg-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .pg-pair .pg-panel { display: flex; flex-direction: column; }
+  .pg-pair .pg-head { min-height: 58px; align-items: flex-start; }
+  .pg-pair .pg-head .pg-n { margin-top: 2px; }
+  .pg-pair .rg { width: 100%; max-width: 250px; margin: 14px auto 2px; }
+  .pg-hl { background: #FBF3E0; border-left: 3px solid var(--gold); border-radius: 8px; padding: 2px 14px 12px; margin-top: 12px; }
+  .pg-hl p { font-size: 15px; }
+  @media (max-width: 680px) { .pg-pair { grid-template-columns: minmax(0, 1fr); } .pg-pair .pg-head { min-height: 0; align-items: center; } }
   .pg-head { display: flex; align-items: center; gap: 10px; }
   .pg-head h3 { margin: 0; color: var(--maroon); }
   .pg-n { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: #FBEFF5; color: var(--maroon); font-family: 'Marcellus', Georgia, serif; font-size: 15px; flex: 0 0 28px; }

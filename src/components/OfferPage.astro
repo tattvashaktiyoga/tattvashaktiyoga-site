@@ -26,7 +26,10 @@ const title = offer.name.replace(' · FREE intro', ' intro');
   <div class="kicker">{d.kicker || (course ? 'Live course' : 'Live workshop')}</div>
   <h1>{title}</h1>
   <p class="lead" set:html={d.writeup || offer.what} />
-  {d.chips && <div class="chips">{d.chips.map(([t, tone]) => <span class={`chip ${tone}`}>{t}</span>)}</div>}
+  {d.factsStrip ? (
+    <dl class="op-strip">{d.factsStrip.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+  ) : d.chips && <div class="chips">{d.chips.map(([t, tone]) => <span class={`chip ${tone}`}>{t}</span>)}</div>}
+  {d.gate && <p class="op-gate"><b>{d.gate.t}</b> <span set:html={d.gate.d} /></p>}
   <div class="next-bar op-next" data-next-card hidden>
     <span><b>{course ? 'Next batch' : 'Next date'}:</b> <span data-next-date></span></span>
     <span class="next-rel" data-next-rel></span>
@@ -44,7 +47,14 @@ const title = offer.name.replace(' · FREE intro', ' intro');
         </section>
       )}
       {d.intro && <p class="op-intro" set:html={d.intro} />}
-      {d.outline && (
+      {d.stages && (
+        <section class="card op-sec">
+          <h2>{d.outlineTitle || 'What the course covers'}</h2>
+          <ol class="op-stages">{d.stages.map((x) => <li><b>{x.t}</b><span set:html={x.d} /></li>)}</ol>
+          {d.everyClass && <p class="op-every" set:html={d.everyClass} />}
+        </section>
+      )}
+      {!d.stages && d.outline && (
         <section class="card op-sec">
           <h2>{d.outlineTitle || (course ? 'What the course covers' : "What you'll learn")}</h2>
           <ul class="ticks">{d.outline.map((x) => <li set:html={x} />)}</ul>
@@ -58,7 +68,12 @@ const title = offer.name.replace(' · FREE intro', ' intro');
         </section>
       )}
       {d.note && <p class="small">{d.note}</p>}
-      {d.safety && <p class="disclaimer">{d.safety}</p>}
+      {d.cautions ? (
+        <section class="card op-sec op-caution">
+          <h2>Practise safely</h2>
+          <ul>{d.cautions.map((x) => <li set:html={x} />)}</ul>
+        </section>
+      ) : d.safety && <p class="disclaimer">{d.safety}</p>}
       {d.next && (
         <a class="card op-nextstep" href={d.next.href}>
           <span>Also explore</span><b>{d.next.label} →</b><small>{d.next.text}</small>
@@ -111,6 +126,24 @@ const title = offer.name.replace(' · FREE intro', ' intro');
 <StickyCta text={title + (free ? ' · FREE' : '')} label={free ? 'Register FREE' : 'Register'} href="#register" hideOn="#register" />
 <style>
   .offer-page .lead { max-width: 760px; }
+  .op-strip { margin: 16px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); background: #fff; border: .5px solid var(--line); border-radius: 14px; overflow: hidden; }
+  .op-strip div { padding: 10px 12px; border-left: .5px solid var(--line); }
+  .op-strip div:first-child { border-left: 0; }
+  .op-strip dt { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--gold-ink); }
+  .op-strip dd { margin: 2px 0 0; font-size: 14px; line-height: 1.35; }
+  .op-gate { margin: 14px 0 0; background: #FBEFF5; border-left: 3px solid var(--maroon); border-radius: 8px; padding: 10px 14px; font-size: 14.5px; max-width: 760px; }
+  .op-gate b { color: var(--maroon); }
+  .op-gate a { color: var(--maroon); font-weight: 600; }
+  .op-stages { list-style: none; margin: 4px 0 0; padding: 0; counter-reset: st; display: grid; gap: 0; }
+  .op-stages li { counter-increment: st; position: relative; padding: 0 0 16px 46px; display: grid; gap: 2px; font-size: 14.5px; }
+  .op-stages li::before { content: counter(st); position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%; background: var(--maroon); color: #fff; font-size: 14px; display: flex; align-items: center; justify-content: center; }
+  .op-stages li::after { content: ""; position: absolute; left: 14.5px; top: 32px; bottom: 2px; width: 1px; background: #E2C8D6; }
+  .op-stages li:last-child { padding-bottom: 4px; } .op-stages li:last-child::after { display: none; }
+  .op-stages b { color: var(--maroon); font-weight: 600; font-size: 15.5px; }
+  .op-every { margin: 10px 0 0 !important; background: #FBF3E0; border-radius: 8px; padding: 10px 14px; font-size: 14.5px; }
+  .op-caution { border-color: #E9D29A; background: #FFFCF4; }
+  .op-caution ul { margin: 0; padding-left: 18px; display: grid; gap: 8px; font-size: 14.5px; }
+  @media (max-width: 560px) { .op-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } .op-strip div { border-left: 0; border-top: .5px solid var(--line); } .op-strip div:nth-child(even) { border-left: .5px solid var(--line); } .op-strip div:nth-child(-n+2) { border-top: 0; } .op-strip div:last-child:nth-child(odd) { grid-column: 1 / -1; } }
   .offer-page .op-next { max-width: 560px; }
   .op-jump { margin: 14px 0 0; }
   .op-body { display: grid; gap: 14px; }
