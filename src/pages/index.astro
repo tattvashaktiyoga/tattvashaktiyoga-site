@@ -82,32 +82,9 @@ const eventsUrl = site.eventsCsvUrl || '';
   <section class="section">
     <div class="inner intro">
       <div class="atha"><span class="dev">अथ</span> Tattva Shakti Yoga</div>
-      <p class="lead-line">Tattva Shakti Yoga is a space to come back to yourself — to restore your natural state of balance, and create the conditions for healing.</p>
-      <p>This space is run by the disciples of Ma Shakti Devpriya Anandnath ji and Acharya Agyaatadarshan Anandnath ji, drawing on our rich tradition of Yoga and Tantra.</p>
-      <p>The theme: to work on the Tattvas for better health, control and transformation.</p>
+      <p class="lead-line">Tattva Shakti Yoga is a space to come back to yourself — to restore your natural state of balance by working on the Pancha Tattvas in your being.</p>
+      <p>This harmony in the Tattvas creates the conditions for natural healing, leading to a healthy body and mind.</p>
       <div class="cta-row"><a class="btn ghost" href="/about/">Know more →</a></div>
-    </div>
-  </section>
-
-  <section class="section ptyband">
-    <div class="inner">
-      <div class="pcgrid">
-      <a class="ptycard" href="/pancha-tattva-yoga/">
-        <span class="pc-k">Our main class · live online</span>
-        <b class="pc-t">Pancha Tattva Yoga (Basic)</b>
-        <span class="pc-d">A full yoga practice built on the five elements: breathwork, asanas, pranayama, relaxation and meditation.</span>
-        <span class="pc-facts"><span>Mon · Wed · Fri</span><span>45 min</span><span>India and US friendly timings</span><span>{money(monthly.inr, monthly.usd)} a month</span></span>
-        <span class="pc-found" data-until="2027-01-29T23:59:59+05:30">Founding members: {money(founding.inr, founding.usd)} a month for {founding.months} months, if you join by 29 Jan.</span>
-        <span class="pc-go"><span class="btn gold">First class FREE · Book now</span><span class="pc-more">See times and plans →</span></span>
-      </a>
-      <a class="ptycard pc2" href={pc.href}>
-        <span class="pc-k">Live course · after Nadi Shodhana</span>
-        <b class="pc-t">Pranayama and Chanting</b>
-        <span class="pc-d">Build the foundations of pranayama, the way the tradition teaches them: posture, breath training, purification and chanting.</span>
-        <span class="pc-facts"><span>24 sessions · 2 months</span><span>Mon · Wed · Fri</span><span>{pc.ctLabel}</span><span>{money(pc.inr, pc.usd)} for the course</span></span>
-        <span class="pc-go"><span class="btn">Register your interest</span><span class="pc-more">See the course →</span></span>
-      </a>
-      </div>
     </div>
   </section>
 
@@ -148,7 +125,11 @@ const eventsUrl = site.eventsCsvUrl || '';
       <div class="kicker">Coming up</div>
       <h2>FREE workshops and new classes</h2>
       <div class="rule"></div>
-      <div class="wsstart" data-until="2027-02-01T08:00:00+05:30"><a class="wscard wsclass" href="/pancha-tattva-yoga/"><span class="wsbadge cls">New classes</span><b>Pancha Tattva Yoga (Basic) begins</b><span class="wswhen">{ptyStart} · first class FREE</span><span class="wsgo">See times →</span></a></div>
+      <div class="wsstart"><a class="wscard wsclass" href="/pancha-tattva-yoga/" data-from="2027-02-01T06:30:00+05:30">
+        <span class="wsbadge cls" data-pre>New classes</span><span class="wsbadge cls" data-post hidden>Ongoing</span>
+        <b><span data-pre>Pancha Tattva Yoga (Basic) begins</span><span data-post hidden>Pancha Tattva Yoga (Basic)</span></b>
+        <span class="wswhen"><span data-pre>{ptyStart} · </span><span data-post hidden>Mon · Wed · Fri · </span>Join any Monday · first class FREE</span>
+        <span class="wsgo">See times →</span></a></div>
       <div class="wslist" id="wslist" data-events={eventsUrl}>
         <p class="wsnone" id="wsnone">New dates are announced on the <a href="/calendar/">Calendar</a> page and in our WhatsApp community.</p>
       </div>
@@ -219,6 +200,8 @@ const eventsUrl = site.eventsCsvUrl || '';
   </section>
 
   <script is:inline>
+    // Class card: "New classes · begins 1 Feb" until the start, then "Ongoing".
+    document.querySelectorAll('[data-from]').forEach(function (el) { if (new Date() >= new Date(el.getAttribute('data-from'))) { el.querySelectorAll('[data-pre]').forEach(function (x) { x.hidden = true; }); el.querySelectorAll('[data-post]').forEach(function (x) { x.hidden = false; }); } });
     // Hide time-limited items once their date has passed (founding offer, class start).
     document.querySelectorAll('[data-until]').forEach(function (el) { if (new Date() > new Date(el.getAttribute('data-until'))) el.hidden = true; });
     // "Which practice suits me?": three answers -> a suggested first step (existing offerings only).
@@ -235,23 +218,30 @@ const eventsUrl = site.eventsCsvUrl || '';
       };
       // Next date (if any) for a workshop, from the Events sheet list loaded above.
       function nextDate(k) { var re = R[k][4], w = (window.tsyWorkshops || []).filter(function (x) { return re && re.test(x.title); })[0]; return w ? w.t : null; }
+      // Matches the "Practice finder" table confirmed on 27 Dec 2026 (Offerings Framework doc).
+      // Pranayama and Chanting never comes before Nadi Shodhana. Up to 4 cards.
       function picks() {
-        var a = ans.aim, e = ans.exp, w = ans.want, list;
-        if (a === 'body') return ['trial'];
+        var a = ans.aim, e = ans.exp, w = ans.want;
+        if (a === 'body') return (w === 'regular' || w === 'deep') ? ['trial', 'pty'] : ['trial'];
         if (a === 'stress') {
           // Stress Relief intro or Breathe Better, whichever comes first on the calendar; then Nadi Shodhana.
           var s1 = nextDate('stress'), b1 = nextDate('breath');
-          list = (s1 && b1) ? (s1 <= b1 ? ['stress', 'breath'] : ['breath', 'stress']) : s1 ? ['stress', 'breath'] : b1 ? ['breath', 'stress'] : ['stress', 'breath'];
+          var list = (s1 && b1) ? (s1 <= b1 ? ['stress', 'breath'] : ['breath', 'stress']) : b1 && !s1 ? ['breath', 'stress'] : ['stress', 'breath'];
           list.push('nadi');
+          if (w === 'regular') list.unshift('pty');
+          return list;
         }
-        else if (a === 'breath') list = ['breath', 'nadi', 'pty', 'pranayama'];
-        else list = ['nadi', 'pty', 'pranayama', 'pmsk'];   // inner growth
-        // Order by what they want: a taster puts the FREE workshops first, a regular class puts PTY first,
-        // a deeper course puts the courses first. New to Yoga: Pranayama and Chanting comes last (it needs Nadi Shodhana).
-        var rank = { taste: ['stress', 'breath', 'nadi'], regular: ['pty'], deep: ['pranayama', 'pmsk', 'pty'] }[w] || [];
-        list.sort(function (x, y) { var ix = rank.indexOf(x), iy = rank.indexOf(y); return (ix < 0 ? 99 : ix) - (iy < 0 ? 99 : iy); });
-        if (e === 'new') list.sort(function (x, y) { return (x === 'pranayama') - (y === 'pranayama'); });
-        return list;
+        var deepNew = (w === 'deep' && e === 'new');
+        if (a === 'breath') {
+          if (w === 'regular') return ['pty', 'breath', 'nadi', 'pranayama'];
+          if (deepNew) return ['pty', 'nadi', 'pranayama', 'breath'];
+          if (w === 'deep') return ['nadi', 'pranayama', 'pty', 'breath'];
+          return ['breath', 'nadi', 'pty', 'pranayama'];
+        }
+        // inner growth
+        if (w === 'regular' || deepNew) return ['pty', 'nadi', 'pranayama', 'pmsk'];
+        if (w === 'deep') return ['nadi', 'pranayama', 'pmsk', 'pty'];
+        return ['nadi', 'pty', 'pranayama', 'pmsk'];
       }
       function fmt(d) { return new Intl.DateTimeFormat('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'Asia/Kolkata' }).format(d); }
       box.addEventListener('click', function (ev) {
