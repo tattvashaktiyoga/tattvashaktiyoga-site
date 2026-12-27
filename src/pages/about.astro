@@ -2,6 +2,8 @@
 import Base from '../layouts/Base.astro';
 import { teachers } from '../data/teachers.js';
 import Leaf from '../components/Leaf.astro';
+import { testimonials } from '../data/testimonials.js';
+const quote = testimonials.find((t) => t.id === 'vijay');
 // Content: Alpna's inputs (04_Content/Inputs from Alpna: About Tattva Shakti Yoga, AboutTSY_3), Dec 2026.
 const tiers = [
   { n: 1, name: "Purusha", note: "pure consciousness, the witness" },
@@ -26,25 +28,28 @@ let count = 0;
       <div class="about-title">
         <div class="kicker">Guru–Shishya Parampara</div>
         <h1>About Tattva Shakti Yoga</h1>
-        <p class="hero-tag">Authentic Yoga, Pranayama and Tantra, rooted in the wisdom of the Tattvas and drawing on our rich tradition of Yoga and Tantra.</p>
-        <p class="about-intro">Inspired by the union of consciousness and energy symbolised in its emblem, Tattva Shakti Yoga explores Yoga with and beyond physical postures, as a path of awareness, balance and inner transformation. This volunteer-led initiative is run by the disciples of Ma Shakti Devpriya Anandnath ji and Acharya Agyaatadarshan Anandnath ji, rooted in the principles of Yoga and Tantra.</p>
+        <p class="hero-tag">Authentic Yoga, Pranayama and Tantra, rooted in the wisdom of the Tattvas.</p>
+        <p class="about-intro">Inspired by the union of consciousness and energy in its emblem, Tattva Shakti Yoga explores Yoga with and beyond the postures, as a path of awareness, balance and inner transformation.</p>
+        <p class="about-trust">A volunteer-led initiative under The Shakti Multiversity Trust, a non-profit focused on making applied spiritual wisdom available worldwide.</p>
       </div>
     </div>
+    <nav class="about-jump" aria-label="On this page"><a href="#what">What it is</a><a href="#name">The name</a><a href="#lineage">Lineage</a><a href="#teachers">Teachers</a><a href="#offerings">Offerings</a></nav>
 
-    <div class="section">
+    <div class="section" id="what">
       <h2>What is Tattva Shakti Yoga</h2>
-      <p class="lead">This is a space for sincere practitioners who want to learn authentic yoga the right way.</p>
-      <p>While we offer steady guidance and support as you build mastery, we focus most on helping you genuinely understand what you are practising, so you can bring it into your everyday life with real dedication and adapt it to fit your own journey.</p>
-      <p>Tattva Shakti Yoga is a space to come back to yourself. The practices work through movement, conscious breath, stillness and inner awareness to restore our natural state of balance, creating the conditions for greater wellbeing, healing and inner harmony.</p>
-      <p>The teachings are grounded, systematic and unhurried. Whether the journey begins with an aim to regain strength and mobility, energy, or better stress, sleep and focus, or simply the desire for a calmer mind, the practice meets you where you are: from beginners taking their first steps in Yoga to seasoned practitioners seeking to go deeper.</p>
+      <p class="lead">Tattva Shakti Yoga is a space to come back to yourself.</p>
+      <p>The practices work through movement, conscious breath, stillness and inner awareness to restore our natural state of balance, creating the conditions for greater wellbeing, healing and inner harmony.</p>
+      <p>It is for sincere practitioners who want to learn yoga as it was meant to be practised. We offer steady guidance as you build mastery, but most of all we help you understand what you are practising, so you can bring it into everyday life and make it your own.</p>
+      <p>The teachings are grounded, systematic and unhurried, and meet you where you are, from your first steps in Yoga to going deeper. People come to us for:</p>
+      <ul class="aims"><li>Strength and mobility</li><li>Energy</li><li>Stress, sleep and focus</li><li>A calmer mind</li></ul>
       <p class="pullline">The journey begins with the body and breath. But it does not end there…</p>
     </div>
 
-    <div class="section">
+    <div class="section" id="name">
       <h2>Why is it called Tattva Shakti Yoga</h2>
       <h3>Tattva</h3>
       <p><b>Tattva</b> (तत्त्व) literally means "thatness": truth, or the true essence of things (from <i>tat</i>, "that", with <i>-tva</i>, a suffix denoting quality or state). Across Indian philosophies, tattvas are the fundamental principles or elements of existence that build the universe and shape human experience.</p>
-      <p>Systematised by Patanjali, Yoga is a practical, methodical path toward perfection that works through the hierarchy of tattvas, the gross and subtle elements of existence. Rooted in Samkhya philosophy, the Yoga system works within the framework of the <a href="#tattvas">25 tattvas</a>.</p>
+      <p>Systematised by Patanjali, Yoga is a practical, step-by-step path to stillness of the mind that works through the hierarchy of tattvas, the gross and subtle elements of existence. Rooted in Samkhya philosophy, the Yoga system works within the framework of the <a href="#tattvas">25 tattvas</a>.</p>
       <ul class="frames">
         <li><b>Samkhya and Yoga:</b> 25 tattvas, from Purusha (absolute consciousness) and Prakriti (primordial nature), through intellect, ego, mind and the organs of sense and action, the subtle elements, down to the five gross elements.
           <details class="tattva-dd" id="tattvas">
@@ -70,14 +75,15 @@ let count = 0;
       <p class="verse">"It is through Shakti that Shiva, the pure consciousness, manifests; without Shakti, Shiva cannot even stir. Such is the greatness of the Divine Mother Shakti, worshipped even by the highest of the Gods, that to bow before Her or sing Her praise is itself the fruit of great merit."</p>
       <p class="verse-attr">Saundarya Lahari (Sri Adi Shankaracharya), Verse 1</p>
       <p>Yoga practices at Tattva Shakti Yoga are rooted in the wisdom of the Yogic and Tantric traditions, and guided with the intention to empower you with a deeper understanding and experience of the practices.</p>
+      <p class="pullline">Tattva Shakti Yoga: working with the tattvas, through Shakti, by the path of Yoga.</p>
     </div>
 
-    <div class="section">
+    <div class="section" id="lineage">
       <h2>The lineage</h2>
-      <p>The teachers and instructors at Tattva Shakti Yoga are disciples of revered Tantra Masters, <b>Ma Shakti Devpriya Anandnath ji</b> and <b>Acharya Agyaatadarshan Anandnath ji</b>, carrying a living tradition, the Guru–Shishya Parampara, into everyday practice. <a href="/lineage/" class="inline">Read about our Guru Mandala →</a></p>
+      <p>The teachers at Tattva Shakti Yoga are disciples of revered Tantra Masters, <b>Ma Shakti Devpriya Anandnath ji</b> and <b>Acharya Agyaatadarshan Anandnath ji</b>, carrying a living tradition, the Guru–Shishya Parampara, into everyday practice. <a href="/lineage/" class="inline">Read about our Guru Mandala →</a></p>
     </div>
 
-    <div class="section">
+    <div class="section" id="teachers">
       <h2>Our teachers</h2>
       <div class="tstrip">
         {teachers.map((t) => (
@@ -90,10 +96,13 @@ let count = 0;
       <div class="cta-row"><a class="cta ghostish" href="/teachers/">Meet the teachers</a></div>
     </div>
 
-    <div class="section">
+    {quote && <figure class="about-quote"><blockquote>"{quote.excerpt}"</blockquote><figcaption>{quote.name}, {quote.place} · <a href="/testimonials/">More from our students →</a></figcaption></figure>}
+
+    <div class="section" id="offerings">
       <h2>Classes, workshops and retreats</h2>
       <p>Our classes, workshops and retreats help you become aware of the Pancha Mahabhutas (Akasha, Vayu, Agni, Jala and Prithvi): how they work uniquely through each of us, and how Asana and Pranayama can be tailored to the make-up we are born with and to the imbalances that arise as life moves along.</p>
       <div class="cta-row"><a class="cta" href="/offerings/">See our offerings</a> <a class="cta gold" href="/sessions/register/">Try a FREE class</a></div>
+      <p class="small join">Pancha Tattva Yoga (Basic) classes: join any Monday, and your first class is FREE.</p>
     </div>
   </main>
   <script is:inline>
@@ -105,6 +114,18 @@ let count = 0;
   </script>
 
   <style>
+    .about-trust { max-width: 640px; margin: 10px auto 0; font-size: 13.5px; color: var(--muted); }
+    .about-jump { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 18px 0 4px; }
+    .about-jump a { font-size: 13.5px; color: var(--maroon); text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; background: #fff; }
+    .about-jump a:hover { border-color: var(--maroon); }
+    .about .section { scroll-margin-top: 80px; }
+    .aims { list-style: none; padding: 0; margin: 10px 0 14px; display: flex; flex-wrap: wrap; gap: 8px; }
+    .aims li { font-size: 14px; color: var(--maroon); background: #f6ece4; border-radius: 999px; padding: 6px 14px; }
+    .about-quote { margin: 8px 0 0; padding: 18px 22px; border-left: 3px solid var(--gold); background: #fff; border-radius: 0 12px 12px 0; }
+    .about-quote blockquote { margin: 0; font-family: 'Marcellus', Georgia, serif; font-size: 18px; color: var(--ink); line-height: 1.5; }
+    .about-quote figcaption { margin-top: 8px; font-size: 13.5px; color: var(--muted); }
+    .about-quote a { color: var(--maroon); }
+    .join { margin-top: 12px; color: var(--muted); }
     .tattva-dd { margin: 10px 0 4px; }
     .tattva-dd > summary { cursor: pointer; font-size: 14.5px; color: var(--maroon); padding: 4px 0; text-decoration: underline; text-underline-offset: 3px; }
     .tattva-dd[open] > summary { margin-bottom: 6px; }
