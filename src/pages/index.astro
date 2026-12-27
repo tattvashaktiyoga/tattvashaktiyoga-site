@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import { site } from '../data/site.js';
 import { testimonials } from '../data/testimonials.js';
 import { teachers } from '../data/teachers.js';
-import { promise, path } from '../data/offerings.js';
+import { promise, path, plans, founding, ptyStart } from '../data/offerings.js';
 // Home page, Tattva Shakti Yoga brand (Dec 2026).
 // Hero: the five tattvas light up in the order of creation (Taittiriya Upanishad 2.1: space, air, fire, water, earth),
 // then the emblem. If site.tsyHeroVideo is set, that video (concept A, "out of the void") plays once first and then
@@ -25,6 +25,10 @@ const shape = {
   prithvi: '<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="9" y="9" width="22" height="22" fill="currentColor"/></svg>'
 };
 const usps = promise;
+const monthly = plans.find((p) => p.key === 'monthly');
+const money = (inr, usd) => '₹' + Number(inr).toLocaleString('en-IN') + ' / $' + usd;
+// Short testimonial line: the excerpt if there is one, else the quote's first sentence (verbatim).
+const short = (t) => t.excerpt || (t.quote.match(/^[^.!?]+[.!?]/) || [t.quote])[0];
 // What makes us different (27 Dec): four cards, the five elements first.
 const diff = [
   { t: 'Five elements focus', d: 'Every class works with earth, water, fire, air and space, so you learn why a practice helps and how to fit it to you.',
@@ -84,6 +88,19 @@ const eventsUrl = site.eventsCsvUrl || '';
     </div>
   </section>
 
+  <section class="section ptyband">
+    <div class="inner">
+      <a class="ptycard" href="/pancha-tattva-yoga/">
+        <span class="pc-k">Our main class · live online</span>
+        <b class="pc-t">Pancha Tattva Yoga (Basic)</b>
+        <span class="pc-d">A full yoga practice built on the five elements: breathwork, asanas, pranayama, relaxation and meditation.</span>
+        <span class="pc-facts"><span>Mon · Wed · Fri</span><span>45 min</span><span>India and US friendly timings</span><span>{money(monthly.inr, monthly.usd)} a month</span></span>
+        <span class="pc-found" data-until="2027-01-29T23:59:59+05:30">Founding members: {money(founding.inr, founding.usd)} a month for {founding.months} months, if you join by 29 Jan.</span>
+        <span class="pc-go"><span class="btn gold">First class FREE · Book now</span><span class="pc-more">See times and plans →</span></span>
+      </a>
+    </div>
+  </section>
+
   <section class="section alt">
     <div class="inner">
       <div class="kicker">What makes us different</div>
@@ -119,8 +136,9 @@ const eventsUrl = site.eventsCsvUrl || '';
   <section class="section alt">
     <div class="inner">
       <div class="kicker">Coming up</div>
-      <h2>FREE workshops</h2>
+      <h2>FREE workshops and new classes</h2>
       <div class="rule"></div>
+      <div class="wsstart" data-until="2027-02-01T08:00:00+05:30"><a class="wscard wsclass" href="/pancha-tattva-yoga/"><span class="wsbadge cls">New classes</span><b>Pancha Tattva Yoga (Basic) begins</b><span class="wswhen">{ptyStart} · first class FREE</span><span class="wsgo">See times →</span></a></div>
       <div class="wslist" id="wslist" data-events={eventsUrl}>
         <p class="wsnone" id="wsnone">New dates are announced on the <a href="/calendar/">Calendar</a> page and in our WhatsApp community.</p>
       </div>
@@ -141,8 +159,21 @@ const eventsUrl = site.eventsCsvUrl || '';
           </a>
         ))}
       </div>
+      <figure class="mandala"><img src="/assets/guru-mandala.jpg" alt="Vande Gurormandalam: the Masters of the lineage" loading="lazy" /></figure>
       <p class="lineage-line">Disciples of Ma Shakti Devpriya Anandnath ji and Acharya Agyaatadarshan Anandnath ji. <a href="/lineage/">Our lineage →</a></p>
       <div class="cta-row"><a class="btn ghost" href="/teachers/">Meet the teachers →</a></div>
+    </div>
+  </section>
+
+  <section class="section guideband">
+    <div class="inner gb">
+      <img src="/assets/guide-cover-tsy.jpg" alt="Cover of The Yogic Breathing Guide" width="560" height="792" loading="lazy" />
+      <div>
+        <div class="kicker">FREE guide</div>
+        <h2>The Yogic Breathing Guide</h2>
+        <p>Not ready to book yet? Start with the breath. A short, practical guide to Yogic Breathing you can try at home today.</p>
+        <div class="cta-row left"><a class="btn" href="/guide/?src=home">Get the FREE guide →</a></div>
+      </div>
     </div>
   </section>
 
@@ -156,7 +187,7 @@ const eventsUrl = site.eventsCsvUrl || '';
           <div class="tctrack" id="tctrack" tabindex="0" role="region" aria-label="Testimonials">
             {homeTestimonials.map((t) => (
               <div class="tcard">
-                <div class="q">“{t.quote}”</div>
+                <div class="q short">“{short(t)}”</div>
                 <div class="who">{t.photo ? (<img src={t.photo} alt={t.name} />) : (<span class="avatar" aria-hidden="true">{t.name.charAt(0)}</span>)}<div><b>{t.name}</b><span>{t.place}{t.tag === "nadi-shodhana" ? " · Nadi Shodhana workshop" : t.tag === "sessions" ? " · Live yoga classes" : ""}</span></div></div>
               </div>
             ))}
@@ -172,7 +203,16 @@ const eventsUrl = site.eventsCsvUrl || '';
   <section class="endband">
     <div class="inner">
       <h2>Not sure where to begin?</h2>
-      <p>Start with a FREE class or a FREE workshop. Your teacher will suggest the next step.</p>
+      <p>Which practice suits you? Answer three quick questions.</p>
+      <div class="finder" id="finder">
+        <fieldset data-q="aim"><legend>What brings you here?</legend>
+          <button type="button" data-v="stress">Stress and sleep</button><button type="button" data-v="body">Strength and flexibility</button><button type="button" data-v="breath">Breath and energy</button><button type="button" data-v="spirit">Inner growth</button></fieldset>
+        <fieldset data-q="exp"><legend>Your experience with Yoga?</legend>
+          <button type="button" data-v="new">New to it</button><button type="button" data-v="some">Some practice</button><button type="button" data-v="regular">I practise regularly</button></fieldset>
+        <fieldset data-q="want"><legend>What are you looking for?</legend>
+          <button type="button" data-v="taste">A one-time taster</button><button type="button" data-v="regular">A regular class</button><button type="button" data-v="deep">A deeper course</button></fieldset>
+        <div class="fresult" id="fresult" hidden aria-live="polite"></div>
+      </div>
       <div class="th-cta center">
         <a class="btn gold" href={trial}>Book a FREE trial class</a>
         <a class="btn ghost-light" href={site.whatsappDirect} target="_blank" rel="noopener">Ask us on WhatsApp</a>
@@ -182,6 +222,41 @@ const eventsUrl = site.eventsCsvUrl || '';
   </section>
 
   <script is:inline>
+    // Hide time-limited items once their date has passed (founding offer, class start).
+    document.querySelectorAll('[data-until]').forEach(function (el) { if (new Date() > new Date(el.getAttribute('data-until'))) el.hidden = true; });
+    // "Which practice suits me?": three answers -> a suggested first step (existing offerings only).
+    (function () {
+      var box = document.getElementById('finder'); if (!box) return; var ans = {}, out = document.getElementById('fresult');
+      var R = {
+        trial: ['A FREE Pancha Tattva Yoga class', 'Try one live class in either slot and see how it feels.', '/sessions/register/?src=finder', 'Book a FREE class'],
+        pty: ['Pancha Tattva Yoga (Basic)', 'Live classes three mornings a week, built on the five elements. Your first class is FREE.', '/pancha-tattva-yoga/', 'See times and plans'],
+        breath: ['Breathe Better, Live Better · FREE', 'A one-hour workshop on how the breath shapes stress, sleep and focus.', '/workshops/the-breath/', 'See the next date'],
+        stress: ['Stress Relief · FREE intro', 'How stress shows in the breath and body, with three simple practices to calm it.', '/workshops/stress-relief-intro/', 'See the next date'],
+        nadi: ['Nadi Shodhana · FREE workshop', 'The classical healing breath, taught step by step. It opens the way to the Pranayama course.', '/nadi-shodhana/', 'See the next date'],
+        pranayama: ['Pranayama and Chanting', 'Two months, 24 sessions to build the foundations of pranayama (after Nadi Shodhana).', '/courses/pranayama-and-chanting/', 'See the course'],
+        pmsk: ['Pancha Mahabhuta Shakti Kriya', 'A weekend workshop to balance the five elements, from our Masters.', '/pancha-mahabhuta-shakti-kriya/', 'See the workshop'],
+        personal: ['1:1 guidance', 'A consultation first, then practice planned for you.', '/personal/', 'How 1:1 works']
+      };
+      function pick() {
+        var a = ans.aim, e = ans.exp, w = ans.want;
+        if (w === 'taste') return a === 'stress' ? 'stress' : a === 'breath' ? 'breath' : a === 'spirit' ? 'nadi' : 'trial';
+        if (w === 'regular') return 'pty';
+        if (a === 'breath') return e === 'regular' ? 'pranayama' : 'nadi';
+        if (a === 'spirit') return e === 'new' ? 'nadi' : 'pmsk';
+        if (a === 'stress') return e === 'regular' ? 'personal' : 'pty';
+        return e === 'regular' ? 'pmsk' : 'pty';
+      }
+      box.addEventListener('click', function (ev) {
+        var b = ev.target.closest('button'); if (!b) return; var fs = b.closest('fieldset'); if (!fs) return;
+        ans[fs.getAttribute('data-q')] = b.getAttribute('data-v');
+        fs.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        if (ans.aim && ans.exp && ans.want) {
+          var r = R[pick()];
+          out.innerHTML = '<span class="fr-k">A good first step</span><b>' + r[0] + '</b><span>' + r[1] + '</span><a class="btn gold" href="' + r[2] + '">' + r[3] + ' →</a>';
+          out.hidden = false;
+        }
+      });
+    })();
     // Hero: play the creation video once, then fade into the tattva wheel (which keeps looping).
     (function () {
       var v = document.getElementById('heroVid'), m = v && v.parentNode;
@@ -320,6 +395,44 @@ const eventsUrl = site.eventsCsvUrl || '';
     .th-cta { justify-content: flex-start; }
   }
 
+  .ptyband { padding-top: 6px; }
+  .ptycard { display: grid; gap: 8px; max-width: 860px; margin: 0 auto; text-align: left; background: linear-gradient(135deg, #FBEFF5, #FBF3E0); border: 1px solid #EDCFE0; border-radius: 18px; padding: 24px 26px; text-decoration: none; color: var(--ink); transition: box-shadow .15s, transform .15s; }
+  .ptycard:hover { box-shadow: 0 8px 24px rgba(123,20,80,.12); transform: translateY(-2px); }
+  .pc-k { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold-ink); }
+  .pc-t { font-family: 'Marcellus', Georgia, serif; font-weight: 400; font-size: clamp(24px, 4vw, 30px); color: var(--maroon); }
+  .pc-d { font-size: 15.5px; color: #4a4640; }
+  .pc-facts { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pc-facts span { background: #fff; border: .5px solid var(--line); border-radius: 20px; padding: 5px 12px; font-size: 13.5px; color: var(--maroon); }
+  .pc-found { font-size: 14px; color: #5a3d08; background: #F6E3B0; border-radius: 8px; padding: 6px 12px; justify-self: start; }
+  .pc-go { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 4px; }
+  .pc-more { color: var(--maroon); font-weight: 500; font-size: 15px; }
+  .wsstart { display: flex; justify-content: center; margin: 0 auto 12px; }
+  .wsstart .wscard { display: flex; flex-direction: column; gap: 4px; text-align: left; background: #FBEFF5; border: .5px solid #EDCFE0; border-radius: 14px; padding: 16px; text-decoration: none; color: var(--ink); width: 100%; max-width: 320px; }
+  .wsstart .wsbadge { align-self: flex-start; font-size: 11px; padding: 2px 10px; border-radius: 20px; color: #fff; background: var(--maroon); }
+  .wsstart b { font-weight: 500; font-size: 16px; } .wsstart .wswhen { font-size: 14px; color: var(--maroon); } .wsstart .wsgo { margin-top: 6px; font-size: 14px; font-weight: 500; color: var(--maroon); }
+  .gb { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 26px; align-items: center; max-width: 760px; margin: 0 auto; text-align: left; }
+  .gb img { width: 150px; height: auto; border-radius: 10px; border: 1px solid var(--line); box-shadow: 0 8px 22px rgba(43,43,43,.14); transform: rotate(-3deg); }
+  .gb h2 { margin: 4px 0 8px; } .gb p { margin: 0; color: #4a4640; }
+  .cta-row.left { justify-content: flex-start; }
+  .tcard .q.short { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; font-family: 'Marcellus', Georgia, serif; font-style: normal; font-size: 18px; line-height: 1.5; color: var(--maroon); }
+  .mandala { margin: 18px auto 0; max-width: 520px; } .mandala img { width: 100%; height: auto; border-radius: 12px; display: block; }
+  .finder { display: grid; gap: 14px; margin: 18px auto 20px; max-width: 640px; text-align: left; }
+  .finder fieldset { border: 0; margin: 0; padding: 0; }
+  .finder legend { font-size: 14px; color: #F3D98B; margin-bottom: 8px; letter-spacing: .02em; }
+  .finder button { font: inherit; font-size: 14px; cursor: pointer; margin: 0 8px 8px 0; padding: 8px 14px; border-radius: 20px; border: 1px solid rgba(255,248,236,.45); background: transparent; color: #FFF8EC; }
+  .finder button:hover { border-color: #F3D98B; }
+  .finder button[aria-pressed="true"] { background: #F3D98B; color: #3A2A08; border-color: #F3D98B; }
+  .fresult { display: grid; gap: 6px; background: #FFF8EC; color: var(--ink); border-radius: 14px; padding: 18px 20px; }
+  .fresult :global(.fr-k) { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold-ink); }
+  .fresult :global(b) { font-family: 'Marcellus', Georgia, serif; font-weight: 400; font-size: 22px; color: var(--maroon); }
+  .fresult :global(span:not(.fr-k)) { font-size: 15px; color: #4a4640; }
+  .fresult :global(.btn) { justify-self: start; margin-top: 6px; width: auto; }
+  @media (max-width: 560px) {
+    .ptycard { padding: 20px 18px; }
+    .gb { grid-template-columns: 96px minmax(0, 1fr); gap: 16px; } .gb img { width: 96px; }
+    .tchip { width: 64px; font-size: 13px; } .tchip img, .tchip .ph { width: 58px; height: 58px; } .tstrip { gap: 12px; }
+    .tcard .q.short { font-size: 16.5px; }
+  }
   .diff { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; max-width: 1040px; margin: 0 auto; text-align: left; }
   .dcard { background: #fff; border: .5px solid var(--line); border-radius: 14px; padding: 18px; display: grid; gap: 6px; align-content: start; }
   .dico { width: 52px; height: 52px; border-radius: 50%; background: #FBF3E0; color: var(--maroon); display: flex; align-items: center; justify-content: center; margin-bottom: 4px; }
@@ -339,7 +452,7 @@ const eventsUrl = site.eventsCsvUrl || '';
   .uspcard.first { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold) inset; }
 
   .steps { list-style: none; padding: 0; margin: 0 auto; max-width: 1040px; display: grid; gap: 12px; grid-template-columns: 1fr; text-align: left; }
-  @media (min-width: 720px) { .steps { grid-template-columns: repeat(4, 1fr); align-items: end; } .steps li:nth-child(1) a { height: 215px; } .steps li:nth-child(2) a { height: 265px; } .steps li:nth-child(3) a { height: 315px; } .steps li:nth-child(4) a { height: 365px; } .steps.ladder { position: relative; padding-bottom: 6px; } .steps.ladder::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; border-radius: 2px; background: linear-gradient(90deg, #E9D29A, var(--maroon)); } .steps.ladder li { position: relative; } .steps.ladder li + li::before { content: "→"; position: absolute; left: -11px; bottom: 18px; color: var(--gold-ink); font-size: 14px; } }
+  @media (min-width: 720px) { .steps { grid-template-columns: repeat(4, 1fr); align-items: end; } .steps li:nth-child(1) a { height: 168px; } .steps li:nth-child(2) a { height: 222px; } .steps li:nth-child(3) a { height: 244px; } .steps li:nth-child(4) a { height: 270px; } .steps.ladder { position: relative; padding-bottom: 6px; } .steps.ladder::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; border-radius: 2px; background: linear-gradient(90deg, #E9D29A, var(--maroon)); } .steps.ladder li { position: relative; } .steps.ladder li + li::before { content: "→"; position: absolute; left: -11px; bottom: 18px; color: var(--gold-ink); font-size: 14px; } }
   @media (max-width: 719px) { .steps.ladder li:nth-child(2) { margin-left: 14px; } .steps.ladder li:nth-child(3) { margin-left: 28px; } .steps.ladder li:nth-child(4) { margin-left: 42px; } }
   .steps a { display: flex; flex-direction: column; gap: 4px; background: #fff; border: .5px solid var(--line); border-radius: 14px; padding: 16px; text-decoration: none; color: var(--ink); height: 100%; box-sizing: border-box; }
   .steps a:hover { border-color: var(--maroon); }
