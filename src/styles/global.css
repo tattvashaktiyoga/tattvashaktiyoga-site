@@ -153,6 +153,7 @@ a{color:inherit}
 .followrow svg{display:block}
 .foot-note{margin-top:16px;font-size:13px;color:var(--muted);line-height:1.6;max-width:520px;margin-left:auto;margin-right:auto}
 .foot-note a{color:var(--teal)}
+.foot-motto{font-family:'Marcellus',Georgia,serif;font-size:17px;color:var(--maroon);margin:20px auto 0;max-width:520px}
 
 /* ---------- buttons (homepage) ---------- */
 .btn{display:inline-flex;align-items:center;gap:8px;justify-content:center;padding:12px 22px;border-radius:26px;text-decoration:none;font-size:15px;font-weight:500;border:1.5px solid var(--gold);background:var(--gold);color:#3A2A08;cursor:pointer}

@@ -66,13 +66,13 @@ let count = 0;
         <li><b>The five elements (Pancha Mahabhutas):</b> earth, water, fire, air and space, which make up the material world and our body.</li>
       </ul>
 
-      <h3>Shakti</h3>
+      <h3 id="shakti">Shakti</h3>
       <p>In the Yogic and Tantric traditions, <b>Shakti</b> is the dynamic power of life: the force through which consciousness manifests, moves and transforms.</p>
       <Leaf leaf="verse" source="सौन्दर्य लहरी" lines={["शिवः शक्त्या युक्तो यदि भवति शक्तः प्रभवितुं", "न चेदेवं देवो न खलु कुशलः स्पन्दितुमपि ।", "अतस्त्वामाराध्यां हरिहरविरिञ्चादिभिरपि प्रणन्तुं", "स्तोतुं वा कथमकृतपुण्यः प्रभवति ॥ १ ॥"]} />
       <p class="verse">"It is through Shakti that Shiva, the pure consciousness, manifests; without Shakti, Shiva cannot even stir. Such is the greatness of the Divine Mother Shakti, worshipped even by the highest of the Gods, that to bow before Her or sing Her praise is itself the fruit of great merit."</p>
       <p class="verse-attr">Saundarya Lahari (Sri Adi Shankaracharya), Verse 1</p>
       <p>Yoga practices at Tattva Shakti Yoga are rooted in the wisdom of the Yogic and Tantric traditions, and guided with the intention to empower you with a deeper understanding and experience of the practices.</p>
-      <p class="pullline">The Wisdom of Tattvas. The Power of Shakti. The Path of Yoga.</p>
+      <nav class="motto-strip" aria-label="The Wisdom of Tattvas. The Power of Shakti. The Path of Yoga."><a href="#name"><small>The Wisdom of</small>Tattvas</a><a href="#shakti"><small>The Power of</small>Shakti</a><a href="#offerings"><small>The Path of</small>Yoga</a></nav>
     </div>
 
     <div class="section" id="lineage">
@@ -112,6 +112,11 @@ let count = 0;
   </script>
 
   <style>
+    .motto-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 22px 0 4px; }
+    .motto-strip a { display: flex; flex-direction: column; align-items: center; text-align: center; text-decoration: none; padding: 14px 8px; border-radius: 12px; background: #fff; border: 1px solid var(--line); border-top: 3px solid var(--gold); font-family: 'Marcellus', Georgia, serif; font-size: 22px; color: var(--maroon); }
+    .motto-strip a:hover { border-color: var(--maroon); border-top-color: var(--gold); }
+    .motto-strip small { font-family: 'Poppins', sans-serif; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+    #shakti { scroll-margin-top: 80px; }
     .about-emblem { float: left; width: 52px; height: 52px; margin: 4px 14px 4px 0; }
     @media (max-width: 759px) { .about-emblem { float: none; display: block; margin: 0 auto 10px; } }
     @media (min-width: 760px) {
