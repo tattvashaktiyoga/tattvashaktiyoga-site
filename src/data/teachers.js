@@ -33,8 +33,10 @@ export const teachers = [
     photo: "/assets/teachers/alpna.jpg",
     short: "A dedicated Tantra practitioner who has taught yoga across the US and India for 10 years, with a special love for guiding Yoga Nidra.",
     bio: [
-      "Following a rewarding corporate career spanning more than two decades, Alpna transitioned into full-time teaching to share the transformative power of yoga. Over the last 10 years, she has taught students across both the US and India, offering sessions rooted in grounding, healing, and deep self-discovery.",
-      "A dedicated Tantra practitioner under the guidance of Acharya Agyaatadarshan Anandnath ji and Ma Shakti Devpriya Anandnath ji, Alpna integrates the foundational wisdom of Yoga and Tantra into her teaching. She feels that it is easier to work on yourself once you understand the role of the Pancha Mahabhutas and higher tattvas in your life’s experiences. For her, a sincere yoga practice does more than give health and happiness—it brings one closer to one’s True Self. She is passionate about empowering her students with the philosophy and deeper meaning behind each practice, and holds a special love for guiding Yoga Nidra. Through regular Yoga Nidra, she helps students experience profound relaxation, master Pratyahara (withdrawal of the senses), and plant positive intentions at the subconscious level."
+      "Alpna is a Yoga instructor and a Tantra practitioner. She is a disciple of Ma Shakti Devpriya Anandnath ji and Acharya Agyaatadarshan Anandnath ji.",
+      "After a rewarding corporate career of more than two decades, she turned to teaching full time, to share what yoga and her spiritual practice had given her. For the last 10 years she has taught students across both the US and India, offering sessions rooted in grounding, healing, and self-discovery.",
+      "Alpna integrates the foundational wisdom of Yoga and Tantra into her teaching. She feels that it is easier to work on yourself once you understand the role of Panch Mahabhutas and higher tattvas in your life’s experiences. For her, a sincere practice gives more than health and happiness: it brings you closer to your true Self. She is passionate about empowering her students with the philosophy and deeper meaning behind each practice.",
+      "Alpna holds a special love for guiding Yoga Nidra. Through regular Yoga Nidra, she helps students experience profound relaxation, master Pratyahara (withdrawal of the senses), and plant positive intentions at the subconscious level."
     ],
     credentials: [
       "Certified Yoga Instructor, Kaivalyadhama Yoga & Research Center, Lonavala",
@@ -87,10 +89,10 @@ export const teachers = [
     photo: "/assets/teachers/ashish.jpg",
     short: "Brings together traditional yogic learning and the realities of contemporary life.",
     bio: [
-      "Ashish Anant is a Yoga teacher and a Tantra practitioner whose journey brings together years of disciplined practice and the realities of contemporary life. He is a disciple of Ma Shakti Devpriya Anandnath ji and Acharya Agyaatadarshan Anandnath ji, and has also received the blessings of Yoga Param Guru Shri Balendu Giri Maharaj ji.",
-      "He believes that true learning comes from experience, and that only the Masters can facilitate it. Alongside his sadhana under their guidance, he has trained formally in Yoga at Sivananda and S-VYASA, where he is also pursuing a Master's degree in Yoga.",
-      "His corporate background brings a practical, grounded perspective, making traditional yogic wisdom relevant to modern life. His teaching is progressive and experiential. It draws on traditional practices, classical texts and contemporary research, while staying rooted in the lineage from which he has learnt.",
-      "He also volunteers with Shri Anand Shakti Ashram and The Shakti Multiversity, helping make authentic yogic knowledge accessible to sincere seekers."
+      "Ashish Anant is a Yoga teacher and Tantra practitioner whose journey brings together years of dedicated sadhana, traditional wisdom and an understanding of contemporary life. He is a disciple of Ma Shakti Devpriya Anandnath ji and Acharya Agyaatadarshan Anandnath ji, and has also received the blessings of Yoga Param Guru Shri Balendu Giri Maharaj ji.",
+      "For Ashish, Yoga is not merely a discipline to be studied, but a journey to be experienced. He believes that while sincere practice prepares the seeker, the guidance and grace of the Masters make deeper learning possible. His own journey continues under their guidance, complemented by formal training in Yoga at Sivananda and S-VYASA, where he is pursuing his Master's degree in Yoga.",
+      "His corporate background brings a practical and grounded perspective to his teaching, helping bridge the depth of traditional yogic wisdom with the demands of modern life. His approach is progressive and experiential, drawing from classical yogic practices, traditional texts and contemporary research, while remaining rooted in the Guru-Shishya tradition.",
+      "Beyond his personal practice and teaching, Ashish volunteers with Shri Anand Shakti Ashram and The Shakti Multiversity, contributing towards making authentic yogic knowledge accessible to sincere seekers."
     ],
     credentials: [
       "Certification Course in Yoga, Sivananda",
