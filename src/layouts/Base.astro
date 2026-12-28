@@ -26,6 +26,7 @@ const jsonld = JSON.stringify({
       "url": SITE,
       "alternateName": "Tattva Shakti Yoga, an initiative under The Shakti Multiversity Trust",
       "logo": SITE + "assets/brand/emblem-512.png",
+      "parentOrganization": { "@type": "Organization", "name": "The Shakti Multiversity Trust", "description": "A non-profit focused on making applied spiritual wisdom available worldwide." },
       "email": site.contact.general,
       "sameAs": site.socials.map((s) => s.href)
     },

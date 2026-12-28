@@ -18,7 +18,7 @@ const tiers = [
 ];
 let count = 0;
 ---
-<Base title="About · Tattva Shakti Yoga" description="Tattva Shakti Yoga: a space for sincere practitioners to learn authentic Yoga, rooted in the Yogic and Tantric traditions and the Guru–Shishya Parampara." active="/about/">
+<Base title="About · Tattva Shakti Yoga" description="Tattva Shakti Yoga: a space to come back to yourself, with Yoga, Pranayama and Tantra rooted in the wisdom of the Tattvas. A volunteer-led initiative under The Shakti Multiversity Trust, a non-profit." active="/about/" schema={[{ "@type": "AboutPage", "name": "About Tattva Shakti Yoga", "url": new URL("/about/", Astro.site || "https://tattvashaktiyoga.com/").href, "about": { "@id": (Astro.site ? Astro.site.href : "https://tattvashaktiyoga.com/").replace(/\/?$/, "/") + "#org" } }]}>
   <main class="wrap page about">
     <div class="about-top">
       <figure class="about-painting">
@@ -29,8 +29,8 @@ let count = 0;
         <div class="kicker">Guru–Shishya Parampara</div>
         <h1>About Tattva Shakti Yoga</h1>
         <p class="hero-tag">Authentic Yoga, Pranayama and Tantra, rooted in the wisdom of the Tattvas.</p>
-        <p class="about-intro">Inspired by the union of consciousness and energy in its emblem, Tattva Shakti Yoga explores Yoga with and beyond the postures, as a path of awareness, balance and inner transformation.</p>
-        <p class="about-trust">A volunteer-led initiative under The Shakti Multiversity Trust, a non-profit focused on making applied spiritual wisdom available worldwide.</p>
+        <p class="about-intro"><img class="about-emblem" src="/assets/brand/emblem-128.png" width="128" height="128" alt="Tattva Shakti Yoga emblem" />Inspired by the union of consciousness and energy in its emblem, Tattva Shakti Yoga* explores Yoga with and beyond the postures, as a path of awareness, balance and inner transformation.</p>
+        <p class="about-trust">*A volunteer-led initiative under The Shakti Multiversity Trust, a non-profit focused on making applied spiritual wisdom available worldwide.</p>
       </div>
     </div>
     <nav class="about-jump" aria-label="On this page"><a href="#what">What it is</a><a href="#name">Tattva and Shakti</a><a href="#lineage">Lineage</a><a href="#teachers">Teachers</a><a href="#offerings">Offerings</a></nav>
@@ -47,10 +47,10 @@ let count = 0;
 
     <div class="section" id="name">
       <h3>Tattva</h3>
-      <p><b>Tattva</b> (तत्त्व) literally means "thatness": truth, or the true essence of things (from <i>tat</i>, "that", with <i>-tva</i>, a suffix denoting quality or state). Across Indian philosophies, tattvas are the fundamental principles or elements of existence that build the universe and shape human experience.</p>
-      <p>Systematised by Patanjali, Yoga is a practical, step-by-step path to stillness of the mind that works through the hierarchy of tattvas, the gross and subtle elements of existence. Rooted in Samkhya philosophy, the Yoga system works within the framework of the <a href="#tattvas">25 tattvas</a>.</p>
+      <p><b>Tattva</b> (तत्त्व) means "thatness": the true essence of things. Tattvas are the building blocks of existence, from pure consciousness down to the five elements we can touch.</p>
+      <p>Yoga, as systematised by Patanjali, is a step-by-step path to stillness of the mind. It works through these tattvas, from the gross to the subtle.</p>
       <ul class="frames">
-        <li><b>Samkhya and Yoga:</b> 25 tattvas, from Purusha (absolute consciousness) and Prakriti (primordial nature), through intellect, ego, mind and the organs of sense and action, the subtle elements, down to the five gross elements.
+        <li><b>Samkhya and Yoga:</b> 25 tattvas, from Purusha (consciousness) and Prakriti (nature) down to the five elements.
           <details class="tattva-dd" id="tattvas">
             <summary>The 25 tattvas of Samkhya</summary>
       <p>From the subtlest to the most tangible. Yoga works its way back up this ladder, from the body and the elements towards pure awareness.</p>
@@ -62,11 +62,9 @@ let count = 0;
       </ol>
           </details>
         </li>
-        <li><b>Shaivism and Tantra:</b> expand the model to 36 tattvas beyond Purusha, a ladder of consciousness with Shiva and Shakti as the highest.</li>
-        <li><b>The five elements (Pancha Mahabhutas):</b> at the most tangible level, earth, water, fire, air and space, which compose the material world and correspond to the energy centres (chakras) in the body.</li>
+        <li><b>Shaivism and Tantra:</b> 36 tattvas, with Shiva and Shakti at the top.</li>
+        <li><b>The five elements (Pancha Mahabhutas):</b> earth, water, fire, air and space, which make up the material world and our body.</li>
       </ul>
-      <p>Asana and Pranayama are widely practised today for wellbeing. Their benefits go deeper, and last longer, when you understand what happens beneath the surface: <b>Nadi Shuddhi</b>, the purification of the energy channels, and <b>Tattva Shuddhi</b>, the purification of the elements that make up body and mind. Tattva Shakti Yoga gives you that clarity, so you can practise in full depth and bring it into daily life.</p>
-      <p class="about-hl">Through Asana and Pranayama, we balance the Pancha Mahabhutas (Prithvi, Jala, Agni, Vayu and Akasha) in the gross and subtle bodies.</p>
 
       <h3>Shakti</h3>
       <p>In the Yogic and Tantric traditions, <b>Shakti</b> is the dynamic power of life: the force through which consciousness manifests, moves and transforms.</p>
@@ -74,7 +72,7 @@ let count = 0;
       <p class="verse">"It is through Shakti that Shiva, the pure consciousness, manifests; without Shakti, Shiva cannot even stir. Such is the greatness of the Divine Mother Shakti, worshipped even by the highest of the Gods, that to bow before Her or sing Her praise is itself the fruit of great merit."</p>
       <p class="verse-attr">Saundarya Lahari (Sri Adi Shankaracharya), Verse 1</p>
       <p>Yoga practices at Tattva Shakti Yoga are rooted in the wisdom of the Yogic and Tantric traditions, and guided with the intention to empower you with a deeper understanding and experience of the practices.</p>
-      <p class="pullline">Tattva Shakti Yoga: working with the tattvas, through Shakti, by the path of Yoga.</p>
+      <p class="pullline">The Wisdom of Tattvas. The Power of Shakti. The Path of Yoga.</p>
     </div>
 
     <div class="section" id="lineage">
@@ -99,7 +97,8 @@ let count = 0;
 
     <div class="section" id="offerings">
       <h2>Classes, workshops and retreats</h2>
-      <p>Our classes, workshops and retreats help you become aware of the Pancha Mahabhutas (Akasha, Vayu, Agni, Jala and Prithvi): how they work uniquely through each of us, and how Asana and Pranayama can be tailored to the make-up we are born with and to the imbalances that arise as life moves along.</p>
+      <p>Asana and Pranayama go deeper, and last longer, when you understand what happens beneath the surface: <b>Nadi Shuddhi</b>, purifying the energy channels, and <b>Tattva Shuddhi</b>, purifying the elements of body and mind. Our classes, workshops and retreats help you see how the Pancha Mahabhutas work uniquely in you, and tailor your practice to your make-up and to the imbalances life brings.</p>
+      <p class="about-hl">Through Asana and Pranayama, we balance the Pancha Mahabhutas (Prithvi, Jala, Agni, Vayu and Akasha) in the gross and subtle bodies.</p>
       <div class="cta-row"><a class="cta" href="/offerings/">See our offerings</a> <a class="cta gold" href="/sessions/register/">Try a FREE class</a></div>
       <p class="small join">Pancha Tattva Yoga (Basic) classes: join any Monday, and your first class is FREE.</p>
     </div>
@@ -113,8 +112,15 @@ let count = 0;
   </script>
 
   <style>
+    .about-emblem { float: left; width: 52px; height: 52px; margin: 4px 14px 4px 0; }
+    @media (max-width: 759px) { .about-emblem { float: none; display: block; margin: 0 auto 10px; } }
+    @media (min-width: 760px) {
+      .about-top { gap: 32px !important; }
+      .about-painting { flex: 0 0 270px !important; width: 270px !important; }
+      .about-title h1 { font-size: 30px; white-space: nowrap; }
+    }
     .about-hl { background: #FBF3E0; border-left: 3px solid var(--gold); border-radius: 8px; padding: 10px 14px; font-size: 15px !important; color: var(--maroon) !important; font-weight: 500 !important; }
-    .about-trust { max-width: 640px; margin: 10px auto 0; font-size: 13.5px; color: var(--muted); }
+    .about-trust { max-width: 640px; margin: 10px auto 0; font-size: 13px; font-style: italic; color: var(--maroon); }
     .about-jump { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 18px 0 4px; }
     .about-jump a { font-size: 13.5px; color: var(--maroon); text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; background: #fff; }
     .about-jump a:hover { border-color: var(--maroon); }
