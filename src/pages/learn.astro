@@ -1,0 +1,117 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site.js';
+const guide = "/guide/?src=website";
+// Learn with us (30 Dec 2026): replaces /resources/ (which now forwards here). Order agreed with Ashish:
+// Watch and learn (Masters' playlists) · Read (books + Masters' blogs) · Guides. Restructure once our blog starts.
+// Thumbnails are stored on the site (no YouTube embed, no tracking until a visitor clicks).
+const videos = [
+  { title: "Patanjali Yoga Sutras", sub: "Discourse playlist", by: "Explained by Acharya Agyaatadarshan Anandnath Ji", img: "/assets/learn-patanjali-yoga-sutras.jpg", href: "https://www.youtube.com/watch?v=lQ4L7GQDyoU&list=PLXIZhgO2mfLue_ExCXeB1rQbmITcwKLUI" },
+  { title: "Swara Yoga", sub: "Full playlist", by: "Explained by Ma Shakti Devpriya Ji", img: "/assets/learn-swara-yoga.jpg", href: "https://www.youtube.com/watch?v=FMRhXn93sfQ&list=PLXIZhgO2mfLviYHy3IDbuA08akAOt7nT2" }
+];
+---
+<Base title="Learn with us · Tattva Shakti Yoga" description="Learn with Tattva Shakti Yoga: discourses on the Patanjali Yoga Sutras and Swara Yoga from our Masters, books and blogs for the journey, and FREE guides to practise between classes." active="/learn/">
+  <main class="wrap page">
+    <div class="kicker">For you</div>
+    <h1>Learn with us</h1>
+    <p class="lead">FREE teachings, reading and guides to practise on your own, between classes.</p>
+
+    <div class="section">
+      <h2>Watch and learn</h2>
+      <p>Discourses from our Masters on the classical texts.</p>
+      <div class="vgrid">
+        {videos.map((v) => (
+          <a class="vcard" href={v.href} target="_blank" rel="noopener">
+            <span class="vthumb"><img src={v.img} alt="" width="800" height="450" loading="lazy" /><span class="vplay" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></span>
+            <span class="vbody"><small>{v.sub}</small><b>{v.title}</b><span>{v.by}</span><em>Watch on YouTube →</em></span>
+          </a>
+        ))}
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Read</h2>
+      <div class="card">
+        <span class="badge">Books</span>
+        <h3>Books for the journey</h3>
+        <p>A short, carefully chosen reading list: books that inspire and orient the seeker, plus authentic works from our lineage.</p>
+        <a class="btn ghost" href="/reading/">Browse the books →</a>
+      </div>
+      <div class="card" style="margin-top:14px">
+        <span class="badge">From our lineage</span>
+        <h3>Blogs of the Masters</h3>
+        <ul class="rlist ic-list">
+          <li><a class="ic blog" href="https://agyaatdarshan.wordpress.com/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></a><span><a href="https://agyaatdarshan.wordpress.com/" target="_blank" rel="noopener">Acharya Agyaatadarshan Anandnath Ji — blog</a></span></li>
+          <li><a class="ic blog" href="https://tattvashakti.wordpress.com/author/tattvashakti/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></a><span><a href="https://tattvashakti.wordpress.com/author/tattvashakti/" target="_blank" rel="noopener">Ma Shakti Devpriya Ji — Tattva Shakti blog</a></span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Guides</h2>
+      <div class="card">
+        <div class="guide-feature">
+          <a class="gf-cover" href={guide} aria-hidden="true" tabindex="-1"><img src="/assets/guide-cover-tsy.jpg" alt="" width="560" height="792" loading="lazy" /></a>
+          <div class="gf-body">
+            <span class="gf-tag">FREE PDF · 3 steps · 5 minutes a day</span>
+            <h4><a href={guide}>The Yogic Breathing Guide</a></h4>
+            <p class="gf-desc">A simple yet powerful conscious breathing process.</p>
+          </div>
+          <div class="gf-benefits"><span>Eases stress &amp; anxiety</span><span>Calms the nervous system</span><span>Supports focus</span><span>May help lower blood pressure</span><span>Better breathing</span></div>
+          <div class="gf-actions">
+            <a class="btn" href={guide}>Get the guide →</a>
+            <a class="gf-link" href="/research/">See the research →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section learn-next">
+      <p>Ready to practise with a teacher?</p>
+      <div class="cta-row"><a class="cta" href="/offerings/">See our offerings</a> <a class="cta gold" href="/sessions/register/">Try a FREE class</a></div>
+    </div>
+  </main>
+
+  <style>
+    .vgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 12px; }
+    .vcard { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; text-decoration: none; color: var(--ink); transition: transform .15s ease, box-shadow .15s ease; }
+    .vcard:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(43,43,43,.10); }
+    .vthumb { position: relative; display: block; aspect-ratio: 16 / 9; background: #2e0820; }
+    .vthumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .vplay { position: absolute; right: 14px; bottom: 14px; width: 50px; height: 50px; border-radius: 50%; background: rgba(255,0,0,.92); color: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 14px rgba(0,0,0,.3); }
+    .vbody { display: flex; flex-direction: column; gap: 3px; padding: 14px 16px 16px; }
+    .vbody small { font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+    .vbody b { font-family: 'Marcellus', Georgia, serif; font-weight: 400; font-size: 22px; color: var(--maroon); }
+    .vbody span { font-size: 14px; color: #4a4640; }
+    .vbody em { font-style: normal; font-size: 14px; color: var(--maroon); margin-top: 6px; }
+    @media (max-width: 640px) { .vgrid { grid-template-columns: minmax(0, 1fr); } }
+    .learn-next { text-align: center; }
+    .learn-next p { font-family: 'Marcellus', Georgia, serif; font-size: 20px; color: var(--maroon); }
+    .learn-next .cta-row { justify-content: center; }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+    .chip { background: #e8f0f2; color: var(--teal); font-weight: 500; font-size: 13px; padding: 5px 12px; border-radius: 20px; line-height: 1.3; }
+    .ic-list { list-style: none; padding-left: 0; }
+    .ic-list li { display: grid; grid-template-columns: 34px 1fr; gap: 10px; align-items: start; margin-bottom: 10px; }
+    .ic { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; }
+    .ic.yt { background: #FDECEC; color: #FF0000; }
+    .ic.blog { background: #E8F0F2; color: var(--teal); }
+    a.ic { text-decoration: none; transition: transform .15s ease, filter .15s ease; }
+    a.ic:hover { transform: scale(1.08); filter: brightness(.96); }
+    .guide-feature { display: grid; grid-template-columns: 132px 1fr; gap: 10px 20px; align-items: start; margin: 6px 0 4px; }
+    .gf-cover { grid-row: span 3; }
+    .gf-cover img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); box-shadow: 0 6px 16px rgba(43,43,43,.10); }
+    .gf-tag { display: inline-block; font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: #2e5b34; margin-bottom: 4px; }
+    .guide-feature h4 { font-size: 20px; font-weight: 500; margin: 0 0 4px; }
+    .guide-feature h4 a { color: var(--ink); text-decoration: none; }
+    .guide-feature h4 a:hover { color: var(--teal); }
+    .gf-desc { margin: 0 0 6px !important; color: var(--ink) !important; flex: none !important; }
+    .gf-benefits, .gf-actions { grid-column: 2; }
+    .gf-benefits { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; }
+    .gf-benefits span { background: #fff; border: 1px solid var(--line); color: var(--muted); font-size: 12.5px; padding: 4px 11px; border-radius: 20px; line-height: 1.35; }
+    .gf-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+    .gf-actions .btn { align-self: auto; }
+    .gf-link { font-size: 14px; color: var(--teal); }
+    @media (max-width: 560px) { .guide-feature { grid-template-columns: 92px 1fr; gap: 0 16px; align-items: center; } .gf-body { display: contents; } .gf-cover { grid-row: 1 / span 2; margin-bottom: 14px; } .gf-tag { grid-column: 2; align-self: end; margin: 0 0 4px; } .guide-feature h4 { grid-column: 2; align-self: start; font-size: 19px; line-height: 1.25; margin: 0 0 14px; } .gf-desc, .gf-benefits, .gf-actions { grid-column: 1 / -1; } .gf-desc { margin: 0 0 12px !important; } }
+  </style>
+</Base>
