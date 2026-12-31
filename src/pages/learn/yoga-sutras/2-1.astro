@@ -1,0 +1,73 @@
+---
+// SAMPLE (31 Dec 2026), hidden: noindex, not in the sitemap, not linked from the site.
+// Template for the Scriptures project (Offerings doc → Scriptures project tab). Text sources:
+// - Sutra: Patanjali Yoga Sutras 2.1 (public domain).
+// - Translation: Swami Vivekananda, Raja Yoga (1896, public domain), "Concentration: Its practice", aphorism 1.
+// - Word meanings: standard glosses, to be checked by a teacher.
+// - Explanation and practice note: to be drafted from Acharya Agyaatadarshan Anandnath Ji's discourse and reviewed by him.
+import Base from '../../../layouts/Base.astro';
+const s = {
+  pada: "Sadhana Pada", padaNo: 2, no: "2.1",
+  dev: "तपःस्वाध्यायेश्वरप्रणिधानानि क्रियायोगः ॥ १ ॥",
+  iast: "tapaḥ-svādhyāya-īśvara-praṇidhānāni kriyā-yogaḥ",
+  words: [
+    ["tapaḥ", "तपः", "austerity, disciplined effort (literally, heat)"],
+    ["svādhyāya", "स्वाध्याय", "study of the scriptures; self-study"],
+    ["īśvara-praṇidhāna", "ईश्वरप्रणिधान", "surrender to Ishvara, the Lord"],
+    ["kriyā-yogaḥ", "क्रियायोगः", "the yoga of action; the preliminary practice"]
+  ],
+  translation: "Mortification, study, and surrendering fruits of work to God are called Kriya-yoga.",
+  translationBy: "Swami Vivekananda, Raja Yoga (1896)",
+  video: "https://www.youtube.com/watch?v=lQ4L7GQDyoU&list=PLXIZhgO2mfLue_ExCXeB1rQbmITcwKLUI"
+};
+---
+<Base title={`Yoga Sutra ${s.no} · Kriya Yoga · Tattva Shakti Yoga`} description="Patanjali Yoga Sutra 2.1 with word-by-word meaning, translation and explanation from our lineage." active="/learn/" noindex={true}>
+  <main class="wrap page ys">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/learn/">Learn</a> › <span>Patanjali Yoga Sutras</span> › <span>{s.pada}</span></nav>
+    <p class="sample-note">Sample page for review. Explanation and practice note will come from Acharya ji's discourse.</p>
+    <div class="kicker">Patanjali Yoga Sutras · {s.pada}</div>
+    <h1>Sutra {s.no}: Kriya Yoga</h1>
+
+    <section class="sutra">
+      <p class="dev">{s.dev}</p>
+      <p class="iast">{s.iast}</p>
+    </section>
+
+    <h2>Word by word</h2>
+    <dl class="words">
+      {s.words.map(([w, d, m]) => <div><dt><span class="wd">{d}</span> <i>{w}</i></dt><dd>{m}</dd></div>)}
+    </dl>
+
+    <h2>Translation</h2>
+    <blockquote class="tr">“{s.translation}”<cite>{s.translationBy}</cite></blockquote>
+
+    <h2>Explanation</h2>
+    <div class="pending">To be drafted from Acharya Agyaatadarshan Anandnath Ji's discourse on this sutra, and reviewed by him before publishing.</div>
+
+    <h2>Bringing it into practice</h2>
+    <div class="pending">A short practice note, from the same discourse, linking this sutra to daily practice and to our classes.</div>
+
+    <a class="vlink" href={s.video} target="_blank" rel="noopener"><span class="vp" aria-hidden="true">▶</span><span><b>Watch the discourse</b><small>Patanjali Yoga Sutras · explained by Acharya Agyaatadarshan Anandnath Ji (minute to be added)</small></span></a>
+
+    <nav class="pager" aria-label="Sutras"><span class="dis">← 1.51 (Samadhi Pada)</span><span class="dis">2.2 →</span></nav>
+  </main>
+  <style>
+    .crumbs { font-size: 13px; color: var(--muted); margin-bottom: 10px; } .crumbs a { color: var(--maroon); }
+    .sample-note { background: #FBF3E0; border: 1px dashed var(--gold); border-radius: 10px; padding: 8px 12px; font-size: 13.5px; color: #6b5a2e; }
+    .sutra { text-align: center; background: #fff; border: 1px solid var(--line); border-top: 3px solid var(--gold); border-radius: 14px; padding: 26px 18px; margin: 18px 0 8px; }
+    .dev { font-family: 'Mukta', sans-serif; font-size: clamp(24px, 5vw, 34px); color: var(--maroon); margin: 0 0 8px; line-height: 1.4; }
+    .iast { font-style: italic; color: #4a4640; font-size: 17px; margin: 0; }
+    .words { display: grid; gap: 8px; margin: 10px 0 0; }
+    .words div { display: grid; grid-template-columns: minmax(0, 230px) minmax(0, 1fr); gap: 14px; padding: 10px 4px; border-bottom: .5px solid var(--line); }
+    .words dt { font-weight: 500; color: var(--maroon); } .words .wd { font-family: 'Mukta', sans-serif; font-size: 18px; } .words dt i { color: #4a4640; font-weight: 400; margin-left: 6px; }
+    .words dd { margin: 0; color: #4a4640; }
+    @media (max-width: 560px) { .words div { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
+    .tr { margin: 8px 0; padding: 14px 18px; border-left: 3px solid var(--gold); background: #fff; border-radius: 0 12px 12px 0; font-family: 'Marcellus', Georgia, serif; font-size: 19px; }
+    .tr cite { display: block; font-family: 'Poppins', sans-serif; font-style: normal; font-size: 13px; color: var(--muted); margin-top: 6px; }
+    .pending { border: 1px dashed var(--line); border-radius: 12px; padding: 14px 16px; color: var(--muted); font-style: italic; background: #fff; }
+    .vlink { display: flex; gap: 14px; align-items: center; margin: 22px 0; padding: 14px 16px; background: #fff; border: 1px solid var(--line); border-radius: 14px; text-decoration: none; color: var(--ink); }
+    .vlink .vp { width: 44px; height: 44px; border-radius: 50%; background: #f00; color: #fff; display: flex; align-items: center; justify-content: center; flex: none; }
+    .vlink b { display: block; color: var(--maroon); } .vlink small { color: var(--muted); }
+    .pager { display: flex; justify-content: space-between; margin-top: 18px; font-size: 14px; } .pager .dis { color: var(--muted); }
+  </style>
+</Base>

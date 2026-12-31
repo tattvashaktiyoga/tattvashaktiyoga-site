@@ -65,9 +65,9 @@ export const calendar = [
   "title": "Pranayama and Chanting, batch 1",
   "type": "Course",
   "price": "₹2,000 / $55",
-  "register": "/offerings/#courses",
+  "register": "/courses/pranayama-and-chanting/",
   "teachers": "",
-  "status": "Date to confirm",
+  "status": "Scheduled",
   "show": "Yes",
   "notes": "Only for those who have learnt Nadi Shodhana with us"
  },
@@ -205,9 +205,9 @@ export const calendar = [
   "title": "Pranayama and Chanting, batch 2",
   "type": "Course",
   "price": "₹2,000 / $55",
-  "register": "/offerings/#courses",
+  "register": "/courses/pranayama-and-chanting/",
   "teachers": "",
-  "status": "Date to confirm",
+  "status": "Scheduled",
   "show": "Yes",
   "notes": ""
  },
