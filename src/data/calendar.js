@@ -72,7 +72,7 @@ export const calendar = [
   "notes": "Only for those who have learnt Nadi Shodhana with us"
  },
  {
-  "date": "2027-02-07",
+  "date": "2027-02-28",
   "end": "",
   "shown": "",
   "time": "",
@@ -212,7 +212,7 @@ export const calendar = [
   "notes": ""
  },
  {
-  "date": "2027-04-04",
+  "date": "2027-04-25",
   "end": "",
   "shown": "",
   "time": "",
