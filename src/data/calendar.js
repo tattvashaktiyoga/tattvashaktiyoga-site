@@ -58,9 +58,9 @@ export const calendar = [
   "notes": ""
  },
  {
-  "date": "2027-02-01",
+  "date": "2027-03-01",
   "end": "",
-  "shown": "Starts Feb 2027",
+  "shown": "Starts Mon 1 Mar 2027",
   "time": "Mon · Wed · Fri, 7:15–7:55 AM IST",
   "title": "Pranayama and Chanting, batch 1",
   "type": "Course",
@@ -198,9 +198,9 @@ export const calendar = [
   "notes": "After the FREE awareness workshop"
  },
  {
-  "date": "2027-04-02",
+  "date": "2027-05-03",
   "end": "",
-  "shown": "Starts Apr 2027",
+  "shown": "Starts Mon 3 May 2027",
   "time": "Mon · Wed · Fri, 7:15–7:55 AM IST",
   "title": "Pranayama and Chanting, batch 2",
   "type": "Course",
