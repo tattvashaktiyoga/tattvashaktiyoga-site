@@ -100,10 +100,10 @@ export const details = {
 
   "pranayama-and-chanting": {
     kicker: "Live course · the foundations of pranayama",
-    writeup: "Pranayama is not just breathing exercises: <b class=\"k\">it is the training of prana, the life force, through the breath</b>. A proper foundation is needed before one can step into pranayama, and this course covers it all. Over two months and 24 sessions, build its foundations step by step, the way the tradition teaches them: posture, breath training, and purification with chanting to expand the capacity and settle the mind.",
-    chips: [["Live online", "teal"], ["Mon · Wed · Fri, 7:15–7:55 AM IST", "teal"], ["2 months", "teal"], ["Small group", "teal"], ["After Nadi Shodhana", "rose"]],
+    writeup: "Pranayama is not just breathing exercises: <b class=\"k\">it is the training of prana, the life force, through the breath</b>. A proper foundation is needed before one can step into pranayama, and this course covers it all. Over six weeks and 18 sessions, build its foundations step by step, the way the tradition teaches them: posture, breath training, and purification with chanting to expand the capacity and settle the mind.",
+    chips: [["Live online", "teal"], ["Mon · Wed · Fri, 7:15–7:55 AM IST", "teal"], ["6 weeks", "teal"], ["Small group", "teal"], ["After Nadi Shodhana", "rose"]],
     // 27 Dec: facts strip, entry note, course stages and cautions (shown instead of chips / outline / safety line)
-    factsStrip: [["Sessions", "24 live classes"], ["Length", "2 months"], ["Days", "Mon · Wed · Fri"], ["Time", "7:15–7:55 AM IST"], ["Contribution", "₹2,000 / $27 for the course"]],
+    factsStrip: [["Sessions", "18 live classes of 40 min"], ["Length", "6 weeks"], ["Days", "Mon · Wed · Fri"], ["Time", "7:15–7:55 AM IST"], ["Contribution", "₹2,000 / $55 for the course"]],
     unique: "A unique offering, drawn from our rich Yoga and Tantra tradition, to build the foundation of pranayama.",
     gate: { t: "Who can join:", d: "those who have learnt Nadi Shodhana with us. New to it? <a href=\"/nadi-shodhana/\">Start with the FREE Nadi Shodhana workshop →</a>" },
     stages: [
