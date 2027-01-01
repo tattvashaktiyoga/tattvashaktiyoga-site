@@ -61,7 +61,7 @@ const before = [
   ['How do I join?', 'Live online. Once you have booked, the joining link comes on WhatsApp before each class.'],
   ['What do I need?', 'A mat, a quiet space with room to stretch, comfortable clothes, and a device with a camera. Practise on a light stomach.'],
   ['I have a health condition.', 'Tell your teacher before your first class so the practice can be adapted. For heart conditions, high blood pressure and similar, check with your doctor first.'],
-  ['Can I pay monthly?', 'Yes. Choose monthly, quarterly or half-yearly after your FREE trial; we share the contribution details on WhatsApp.']
+  ['Can I pay monthly?', 'Yes. Choose monthly, quarterly, half-yearly or yearly after your FREE trial; we share the contribution details on WhatsApp.']
 ];
 const practice = ['Breathwork', 'Asanas', 'Pranayama', 'Relaxation', 'Meditation'];
 const tradLine = { ay: 'Three doshas, each made of two elements.', na: 'Heals with the elements themselves.', un: 'Four elements and their humours.' };
@@ -417,7 +417,8 @@ const icon = {
     .pty-week span { font-size: 12px; }
   }
 
-  .pty-plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin: 14px 0; }
+  .pty-plans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 14px 0; }
+  @media (max-width: 520px) { .pty-plans { grid-template-columns: 1fr; } }
   .pty-plan { display: grid; gap: 6px; text-decoration: none; color: var(--ink); padding: 18px; transition: border-color .15s, transform .15s; }
   .pty-plan:hover, .pty-founding:hover { border-color: var(--maroon); transform: translateY(-2px); }
   .pty-plan.feat { border: 1.5px solid var(--maroon); }

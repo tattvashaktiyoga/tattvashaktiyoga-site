@@ -184,9 +184,9 @@ export const calendar = [
   "notes": ""
  },
  {
-  "date": "2027-04-01",
+  "date": "2027-05-01",
   "end": "",
-  "shown": "Starts Apr 2027",
+  "shown": "Starts May 2027",
   "time": "Weekends",
   "title": "Women Wellness course",
   "type": "Course",

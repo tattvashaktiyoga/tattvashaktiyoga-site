@@ -174,13 +174,13 @@ const waIcon = '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentCol
     var qs = new URLSearchParams(location.search);
     var raw = qs.get('src') || '';
     var source = SRC_MAP[raw.toLowerCase()] || (/^[A-Za-z0-9-]{2,40}$/.test(raw) ? raw : defaultSource);
-    // Plan chosen on the Offerings page (?plan=monthly|quarterly|halfyearly|founding): shown on the form and,
+    // Plan chosen on the Offerings page (?plan=monthly|quarterly|halfyearly|yearly|founding): shown on the form and,
     // when the visitor has no ?src of their own, added to the SOURCE tag the engine already logs.
     // Coupon code from the link (?code=REG-PRIYA): fills and opens the "Have a code?" box
     var codeIn = form.querySelector('input[name="code"]');
     var urlCode = (qs.get('code') || '').toUpperCase().replace(/[^A-Z0-9-]/g, '').slice(0, 30);
     if (codeIn && urlCode) { codeIn.value = urlCode; var cb = form.querySelector('[data-codebox]'); if (cb) cb.open = true; }
-    var PLANS = { monthly: 'Monthly', quarterly: 'Quarterly', halfyearly: 'Half-yearly', founding: 'Founding member' };
+    var PLANS = { monthly: 'Monthly', quarterly: 'Quarterly', halfyearly: 'Half-yearly', yearly: 'Yearly', founding: 'Founding member' };
     var plan = (qs.get('plan') || '').toLowerCase(); if (!PLANS[plan]) plan = '';
     if (plan) {
       var pn = wrap.querySelector('[data-plan]');
