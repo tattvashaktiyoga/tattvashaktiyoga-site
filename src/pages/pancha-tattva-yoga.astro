@@ -204,7 +204,7 @@ const icon = {
       <div class="pty-plans">
         {plans.map((p) => (
           <a class={`card pty-plan ${p.key === 'quarterly' ? 'feat' : ''}`} href={book + '?plan=' + p.key}>
-            <span class="pn">{p.name}</span><span class="pp">{money(p.inr, p.usd)}</span><span class="pd2">{p.per}</span>{p.note && <span class="chip gold">{p.note}</span>}
+            <span class="pn">{p.name}</span><span class="pp">{money(p.inr, p.usd)}</span><span class="pd2">{p.pm}</span>{p.note && <span class="chip gold">{p.note}</span>}
             <span class="go">Choose →</span>
           </a>
         ))}
@@ -419,13 +419,15 @@ const icon = {
 
   .pty-plans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 14px 0; }
   @media (max-width: 520px) { .pty-plans { grid-template-columns: 1fr; } }
-  .pty-plan { display: grid; gap: 6px; text-decoration: none; color: var(--ink); padding: 18px; transition: border-color .15s, transform .15s; }
+  .pty-plan { display: grid; grid-template-columns: 1fr auto; grid-template-areas: 'pn chip' 'pp pp' 'pd go'; align-items: center; gap: 2px 10px; text-decoration: none; color: var(--ink); padding: 14px 18px; transition: border-color .15s, transform .15s; }
+  .pty-plan .pn { grid-area: pn; } .pty-plan .pp { grid-area: pp; line-height: 1.25; } .pty-plan .pd2 { grid-area: pd; white-space: nowrap; } .pty-plan .chip { grid-area: chip; } .pty-plan .go { grid-area: go; justify-self: end; }
+  .pty-plan .pn { min-height: 28px; display: flex; align-items: center; }
   .pty-plan:hover, .pty-founding:hover { border-color: var(--maroon); transform: translateY(-2px); }
   .pty-plan.feat { border: 1.5px solid var(--maroon); }
   .pty-plan .pn { font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--gold-ink); }
   .pty-plan .pp { font-size: 24px; color: var(--maroon); font-family: 'Marcellus', Georgia, serif; }
   .pty-plan .pd2 { color: #5c5650; font-size: 14px; }
-  .pty-plan .chip { justify-self: start; }
+  .pty-plan .chip { justify-self: end; font-size: 12px; padding: 3px 10px; }
   .go { color: var(--maroon); font-weight: 600; font-size: 14px; }
   .pty-founding { display: block; padding: 14px 18px; text-decoration: none; color: var(--ink); background: #FBF3E0; border-color: #E9D29A; }
   .op-nextstep { display: grid; gap: 3px; padding: 16px 18px; background: #FBEFF5; border-color: #EDCFE0; text-decoration: none; color: var(--ink); }

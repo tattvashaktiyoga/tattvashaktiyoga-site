@@ -35,10 +35,10 @@ export const tattvaCycle = [
 ];
 
 export const plans = [
-  { key: "monthly", name: "Monthly", inr: 1100, usd: 30, per: "1 month", note: "" },
-  { key: "quarterly", name: "Quarterly", inr: 2999, usd: 82, per: "3 months", note: "Save about 9%" },
-  { key: "halfyearly", name: "Half-yearly", inr: 5499, usd: 150, per: "6 months", note: "Save about 17%" },
-  { key: "yearly", name: "Yearly", inr: 9999, usd: 275, per: "12 months", note: "Save about 24%" }
+  { key: "monthly", name: "Monthly", inr: 1100, usd: 30, per: "1 month", pm: "Pay month to month", note: "" },
+  { key: "quarterly", name: "Quarterly", inr: 2999, usd: 82, per: "3 months", pm: "₹1,000 / $27 a month", note: "Save about 9%" },
+  { key: "halfyearly", name: "Half-yearly", inr: 5499, usd: 150, per: "6 months", pm: "₹917 / $25 a month", note: "Save about 17%" },
+  { key: "yearly", name: "Yearly", inr: 9999, usd: 275, per: "12 months", pm: "₹833 / $23 a month", note: "Save about 24%" }
 ];
 export const founding = { inr: 799, usd: 22, months: 3, window: "15 Jan – 29 Jan 2027", cap: 50 };
 
