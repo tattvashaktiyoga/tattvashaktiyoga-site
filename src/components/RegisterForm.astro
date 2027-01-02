@@ -182,6 +182,8 @@ const waIcon = '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentCol
     if (codeIn && urlCode) { codeIn.value = urlCode; var cb = form.querySelector('[data-codebox]'); if (cb) cb.open = true; }
     var PLANS = { monthly: 'Monthly', quarterly: 'Quarterly', halfyearly: 'Half-yearly', yearly: 'Yearly', founding: 'Founding member' };
     var plan = (qs.get('plan') || '').toLowerCase(); if (!PLANS[plan]) plan = '';
+    // Founding plan: no codes on top of the founding price (2 Jan 2027, Ashish)
+    if (plan === 'founding') { var cbx = form.querySelector('[data-codebox]'); if (cbx) cbx.remove(); }
     if (plan) {
       var pn = wrap.querySelector('[data-plan]');
       if (pn) { pn.textContent = 'Your plan: ' + PLANS[plan] + '. Start with your FREE trial class; we\'ll confirm the plan and payment with you on WhatsApp after it.'; pn.hidden = false; }

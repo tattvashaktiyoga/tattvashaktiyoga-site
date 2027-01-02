@@ -473,3 +473,5 @@ a.k{text-decoration:underline;text-underline-offset:3px}
 .theme-heal cite.t{color:#0E4A5E}
 .cal-go,.blink,.tlink,.gf-link{display:inline-block;min-height:24px;padding:3px 0}
 @media (max-width:620px){.offer-page .lead{font-size:15.5px}}
+
+.founding-closed{background:#FBF3E0;border:1px solid #E9D29A;border-radius:12px;padding:14px 16px;font-size:15px;line-height:1.6}

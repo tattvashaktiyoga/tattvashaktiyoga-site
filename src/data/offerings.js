@@ -40,7 +40,7 @@ export const plans = [
   { key: "halfyearly", name: "Half-yearly", inr: 5499, usd: 150, per: "6 months", pm: "₹917 / $25 a month", note: "Save about 17%" },
   { key: "yearly", name: "Yearly", inr: 9999, usd: 275, per: "12 months", pm: "₹833 / $23 a month", note: "Save about 24%" }
 ];
-export const founding = { inr: 799, usd: 22, months: 3, window: "15 Jan – 29 Jan 2027", cap: 50 };
+export const founding = { inr: 799, usd: 22, months: 3, window: "15 Jan – 29 Jan 2027", cap: 30, until: "2027-01-29T23:59:59+05:30" };
 
 export const workshops = [
   { slug: "the-breath", name: "Breathe Better, Live Better", aka: ["The Breath"], len: "1 hr", inr: null, usd: null, often: "Every 2 months", what: "How breathing works, why it shapes stress, sleep and focus, and Yogic Breathing taught and practised in full.", next: "Leads to the Nadi Shodhana workshop, a Pancha Tattva Yoga (Basic) trial, and Swara Yoga with the Masters.", href: "/workshops/the-breath/" },

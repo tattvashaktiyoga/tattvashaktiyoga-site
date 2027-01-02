@@ -90,7 +90,7 @@ const ogImage = /^https?:/.test(ogImageIn) ? ogImageIn : new URL(ogImageIn.repla
   <div id="maincontent" tabindex="-1"><slot /></div>
   <Footer />
   <ClassTimes />
-  <script is:inline>
+  <script is:inline define:vars={{ FOUNDING_CSV: site.classTimesCsvUrl || '' }}>
     // One currency per visitor (2 Jan 2027): India time zone sees only ₹, everyone else only $.
     // Any "₹A / $B" text on the page (built or loaded later, e.g. the calendar) is reduced to one side. No JS = both shown.
     (function(){
@@ -104,6 +104,24 @@ const ogImage = /^https?:/.test(ogImageIn) ? ogImageIn : new URL(ogImageIn.repla
         list.forEach(function(t){ var v=t.nodeValue.replace(RX,function(m,a,b){ return cur==='inr'?'₹'+a:'$'+b; }); if(v!==t.nodeValue) t.nodeValue=v; });
       }
       fix(document.body);
+      // Founding offer (2 Jan 2027): hidden after 29 Jan 11:59 PM IST, or as soon as the 'founding' row in the
+      // TSY Classes tab says Closed (set when 30 founding members have joined). The founding form then shows a note.
+      (function(){
+        var els=document.querySelectorAll('[data-founding]'), isReg=/[?&]plan=founding(&|$)/i.test(location.search);
+        if(!els.length && !isReg) return;
+        function close(){
+          els.forEach(function(e){ e.hidden=true; });
+          if(isReg){ document.querySelectorAll('.rform').forEach(function(f){ var n=document.createElement('p'); n.className='founding-closed';
+            n.innerHTML='The founding member offer has closed. Thank you for your interest! <a href="/pancha-tattva-yoga/#plans">See the current plans</a> and start with a FREE class.';
+            f.parentNode.insertBefore(n,f); f.hidden=true; }); }
+        }
+        if(Date.now()>Date.parse('2027-01-29T23:59:59+05:30')){ close(); return; }
+        var u=FOUNDING_CSV; if(!u||!window.fetch) return;
+        fetch(u+(u.indexOf('?')>-1?'&':'?')+'cb='+Date.now()).then(function(r){return r.ok?r.text():'';}).then(function(t){
+          var line=(t||'').split(/\r?\n/).filter(function(l){ return /^"?founding"?,/i.test(l); })[0];
+          if(line && /,\s*"?closed"?\s*(,|$)/i.test(line)) close();
+        }).catch(function(){});
+      })();
       new MutationObserver(function(ms){ ms.forEach(function(m){ if(m.type==='characterData'){ fix(m.target.parentNode||document.body); } else { m.addedNodes.forEach(function(x){ if(x.nodeType===1) fix(x); else if(x.nodeType===3 && x.parentNode) fix(x.parentNode); }); } }); })
         .observe(document.body,{childList:true,subtree:true,characterData:true});
     })();

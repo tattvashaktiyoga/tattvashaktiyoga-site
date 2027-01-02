@@ -210,7 +210,7 @@ const icon = {
           </a>
         ))}
       </div>
-      <a class="card pty-founding" href={book + '?plan=founding'}><b>Founding members:</b> join from {founding.window.replace(" – ", " to ")} and pay {money(founding.inr, founding.usd)} a month for your first {founding.months} months. <span class="go">Choose →</span></a>
+      <a class="card pty-founding" data-founding href={book + '?plan=founding'}><b>Founding members:</b> join from {founding.window.replace(" – ", " to ")} and pay {money(founding.inr, founding.usd)} a month for your first {founding.months} months. <span class="go">Choose →</span></a>
       <p class="pty-cur">Prices are shown for where you live. Seeing the wrong currency? <a href={site.whatsappCurrency} target="_blank" rel="noopener">Message us on WhatsApp</a></p>
     </section>
 
