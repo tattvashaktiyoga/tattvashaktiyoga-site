@@ -55,7 +55,7 @@ export const site = {
   // waGroup = the WhatsApp sub-group link shown on the thank-you screen (blank = we say we'll message them).
   registration: {
     shakti: { path: "/sessions/register/",      defaultSource: "Website-Sessions", waGroup: "https://chat.whatsapp.com/Bw1tcHDpqcvJqFRCP2I2tp" },
-    heal:   { path: "/nadi-shodhana/register/", defaultSource: "Website-Nadi",     waGroup: "https://chat.whatsapp.com/E4TKKeTqnDC3cI13wqdT1M" }
+    heal:   { path: "/nadi-shodhana/register/", defaultSource: "Website-Nadi",     waGroup: "https://chat.whatsapp.com/Bw1tcHDpqcvJqFRCP2I2tp" }  // 2 Jan 2027: workshops use the Updates group (old classes group); old HEAL group E4TK… retired
   },
 
   // One registration page per workshop / course: /register/<slug>/ (slugs in src/data/offerings.js).
