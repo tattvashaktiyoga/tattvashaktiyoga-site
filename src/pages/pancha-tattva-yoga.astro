@@ -9,6 +9,7 @@ import { slots, plans, founding, ptyStart } from '../data/offerings.js';
 import { teachers } from '../data/teachers.js';
 import { testimonials } from '../data/testimonials.js';
 import StickyCta from '../components/StickyCta.astro';
+import { site } from '../data/site.js';
 const book = '/sessions/register/';
 const money = (inr, usd) => '₹' + Number(inr).toLocaleString('en-IN') + ' / $' + usd;
 const els = [
@@ -210,6 +211,7 @@ const icon = {
         ))}
       </div>
       <a class="card pty-founding" href={book + '?plan=founding'}><b>Founding members:</b> join from {founding.window.replace(" – ", " to ")} and pay {money(founding.inr, founding.usd)} a month for your first {founding.months} months. <span class="go">Choose →</span></a>
+      <p class="pty-cur">Prices are shown for where you live. Seeing the wrong currency? <a href={site.whatsappCurrency} target="_blank" rel="noopener">Message us on WhatsApp</a></p>
     </section>
 
     <section class="section">
@@ -429,6 +431,7 @@ const icon = {
   .pty-plan .pd2 { color: #5c5650; font-size: 14px; }
   .pty-plan .chip { justify-self: end; font-size: 12px; padding: 3px 10px; }
   .go { color: var(--maroon); font-weight: 600; font-size: 14px; }
+  .pty-cur { font-size: 13.5px; color: #5c5650; margin: 10px 0 0; }
   .pty-founding { display: block; padding: 14px 18px; text-decoration: none; color: var(--ink); background: #FBF3E0; border-color: #E9D29A; }
   .op-nextstep { display: grid; gap: 3px; padding: 16px 18px; background: #FBEFF5; border-color: #EDCFE0; text-decoration: none; color: var(--ink); }
   .op-nextstep span { font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; color: #7B1450; }

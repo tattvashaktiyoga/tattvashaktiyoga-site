@@ -28,9 +28,7 @@ const sections = [["path","Your path"],["classes","Classes"],["workshops","Works
         <a class="btn ghost" href="#workshops">See the FREE workshops</a>
       </div>
       <div class="cur" role="group" aria-label="Currency">
-        <span>Contributions in</span>
-        <button type="button" data-cur="inr" aria-pressed="true">₹ INR</button>
-        <button type="button" data-cur="usd" aria-pressed="false">$ USD</button>
+        <span>Prices are shown for where you live. Seeing the wrong currency? <a href={site.whatsappCurrency} target="_blank" rel="noopener">Message us on WhatsApp</a></span>
       </div>
     </div>
   </header>
@@ -150,20 +148,13 @@ const sections = [["path","Your path"],["classes","Classes"],["workshops","Works
 
   <script is:inline>
     (function () {
-      var KEY = 'tsy-cur';
       function fmt(cur, el) {
         var v = Number(el.getAttribute('data-' + cur));
         el.textContent = cur === 'inr' ? '₹' + v.toLocaleString('en-IN') : '$' + v.toLocaleString('en-US');
       }
-      function setCur(cur) {
-        document.querySelectorAll('.pr').forEach(function (el) { fmt(cur, el); });
-        document.querySelectorAll('[data-cur]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-cur') === cur ? 'true' : 'false'); });
-        try { localStorage.setItem(KEY, cur); } catch (e) {}
-      }
       var tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
-      var saved = null; try { saved = localStorage.getItem(KEY); } catch (e) {}
-      setCur(saved || (tz === 'Asia/Kolkata' || tz === 'Asia/Calcutta' ? 'inr' : 'usd'));
-      document.querySelectorAll('[data-cur]').forEach(function (b) { b.addEventListener('click', function () { setCur(b.getAttribute('data-cur')); }); });
+      var cur = (tz === 'Asia/Kolkata' || tz === 'Asia/Calcutta') ? 'inr' : 'usd';
+      document.querySelectorAll('.pr').forEach(function (el) { fmt(cur, el); });
 
       // Show each class slot in the visitor's own time zone
       function offsetMin(zone, d) {
@@ -235,6 +226,7 @@ const sections = [["path","Your path"],["classes","Classes"],["workshops","Works
     .ohero-cta { display: flex; flex-wrap: wrap; gap: 10px; }
     .ohero .btn.teal { background: var(--gold-btn); border-color: var(--gold-btn); color: #3A2A08; }
     .ohero .btn.ghost { color: #FAF6EF; border-color: rgba(250, 246, 239, .5); }
+    .cur a { color: #F2DFA8; text-decoration: underline; text-underline-offset: 2px; }
     .cur { margin-top: 22px; display: flex; align-items: center; gap: 8px; font-size: 13px; color: #e9dcc6; }
     .cur button { font: inherit; font-size: 13px; padding: 6px 12px; border-radius: 16px; border: 1px solid rgba(250, 246, 239, .45); background: transparent; color: #FAF6EF; cursor: pointer; min-height: 36px; }
     .cur button[aria-pressed="true"] { background: #FAF6EF; color: var(--maroon); border-color: #FAF6EF; }

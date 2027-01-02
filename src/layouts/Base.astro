@@ -90,6 +90,24 @@ const ogImage = /^https?:/.test(ogImageIn) ? ogImageIn : new URL(ogImageIn.repla
   <div id="maincontent" tabindex="-1"><slot /></div>
   <Footer />
   <ClassTimes />
+  <script is:inline>
+    // One currency per visitor (2 Jan 2027): India time zone sees only ₹, everyone else only $.
+    // Any "₹A / $B" text on the page (built or loaded later, e.g. the calendar) is reduced to one side. No JS = both shown.
+    (function(){
+      var tz=''; try{ tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''; }catch(e){}
+      var cur=(tz==='Asia/Kolkata'||tz==='Asia/Calcutta')?'inr':'usd';
+      document.documentElement.setAttribute('data-cur',cur);
+      var RX=/₹\s?([0-9][0-9,]*(?:\.[0-9]+)?)\s*\/\s*\$\s?([0-9][0-9,]*(?:\.[0-9]+)?)/g;
+      function fix(root){
+        var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),n,list=[];
+        while((n=w.nextNode())){ if(n.nodeValue.indexOf('₹')>-1 && n.nodeValue.indexOf('$')>-1) list.push(n); }
+        list.forEach(function(t){ var v=t.nodeValue.replace(RX,function(m,a,b){ return cur==='inr'?'₹'+a:'$'+b; }); if(v!==t.nodeValue) t.nodeValue=v; });
+      }
+      fix(document.body);
+      new MutationObserver(function(ms){ ms.forEach(function(m){ if(m.type==='characterData'){ fix(m.target.parentNode||document.body); } else { m.addedNodes.forEach(function(x){ if(x.nodeType===1) fix(x); else if(x.nodeType===3 && x.parentNode) fix(x.parentNode); }); } }); })
+        .observe(document.body,{childList:true,subtree:true,characterData:true});
+    })();
+  </script>
 
   <aside id="consent" aria-label="Cookie choice">
     <div class="row">

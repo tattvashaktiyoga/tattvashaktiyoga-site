@@ -82,6 +82,7 @@ export const site = {
   // in a specific session/workshop — those have their own sub-groups, entered via registration.
   whatsappCommunity: "https://chat.whatsapp.com/LVShguYTaB64N99IV1qMxf",
   // Direct 1:1 WhatsApp for quick questions near CTAs (wa.me needs country code, no +/spaces)
+  whatsappCurrency: "https://wa.me/917065317849?text=" + encodeURIComponent("Namaste! The Tattva Shakti Yoga website shows me the wrong currency for where I live."),
   whatsappDirect: "https://wa.me/917065317849?text=" + encodeURIComponent("Namaste! I have a question about the Tattva Shakti Yoga sessions."),
 
   links: [
