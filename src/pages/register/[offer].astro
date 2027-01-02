@@ -17,7 +17,7 @@ const { o } = Astro.props;
 const keep = o.slug === 'pancha-mahabhuta-shakti-kriya';
 ---
 {keep ? (
-  <Base title={'Register: ' + o.name + ' · Tattva Shakti Yoga'} description={o.what} active="/offerings/" ogImage="/assets/og/og-class.jpg" ogImageAlt={o.name + ' · Tattva Shakti Yoga'}>
+  <Base title={'Register: ' + o.name + ' · Tattva Shakti Yoga'} description={(o.what + ' Register online; taught live by Tattva Shakti Yoga.').slice(0, 160)} active="/offerings/" ogImage="/assets/og/og-class.jpg" ogImageAlt={o.name + ' · Tattva Shakti Yoga'}>
     <OfferRegisterPage offer={o} />
   </Base>
 ) : (

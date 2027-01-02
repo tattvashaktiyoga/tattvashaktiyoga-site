@@ -33,7 +33,7 @@ const workshops = [
         <p class="lead"><b>Nadi Shodhana (Nadi Shuddhi)</b> is an <b>ancient, foundational practice</b> — <b>hailed in the <cite class="t">Vedas</cite> and the yogic and tantric scriptures</b> such as the <cite class="t">Hatha Yoga Pradeepika</cite>, <cite class="t">Gheranda Samhita</cite> and <cite class="t">Shiva Samhita</cite>. <b>These classical texts state that Nadi Shodhana is the one practice to master before any other pranayama.</b></p>
         <p>Yet this profound practice is rarely taught in its complete form today — it has largely slipped out of mainstream yoga, preserved instead within authentic, living traditions. For this, we remain deeply grateful to the <a href="/lineage/" style="color:var(--teal)">Gurumandala</a> — the living lineage through which these timeless teachings and practices have been preserved and transmitted across generations.</p>
       </div>
-      <figure class="nh-photo"><img src="/assets/nadi-side.jpg" alt="Ashish Anant practising Nadi Shodhana" /></figure>
+      <figure class="nh-photo"><img src="/assets/nadi-side.jpg" width="780" height="955" alt="Ashish Anant practising Nadi Shodhana" /></figure>
     </div>
 
     <div class="section">
@@ -95,7 +95,7 @@ const workshops = [
           {feats.map((t) => (
             <div class="tcard">
               <div class="q">“{t.quote}”</div>
-              <div class="who">{t.photo ? (<img src={t.photo} alt={t.name} />) : (<span class="avatar" aria-hidden="true">{t.name.charAt(0)}</span>)}<div><b>{t.name}</b><span>{t.place}</span></div></div>
+              <div class="who">{t.photo ? (<img src={t.photo} alt={t.name} width="420" height="420" />) : (<span class="avatar" aria-hidden="true">{t.name.charAt(0)}</span>)}<div><b>{t.name}</b><span>{t.place}</span></div></div>
             </div>
           ))}
         </div>

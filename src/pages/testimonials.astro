@@ -12,7 +12,7 @@ import { testimonials } from '../data/testimonials.js';
     {testimonials.map((t) => (
       <div class="tcard">
         <div class="q">“{t.quote}”</div>
-        <div class="who">{t.photo ? (<img src={t.photo} alt={t.name} />) : (<span class="avatar" aria-hidden="true">{t.name.charAt(0)}</span>)}<div><b>{t.name}</b><span>{t.place}{t.tag === "nadi-shodhana" ? " · Nadi Shodhana workshop" : t.tag === "sessions" ? " · Live yoga classes" : ""}</span></div></div>
+        <div class="who">{t.photo ? (<img src={t.photo} alt={t.name} width="420" height="420" />) : (<span class="avatar" aria-hidden="true">{t.name.charAt(0)}</span>)}<div><b>{t.name}</b><span>{t.place}{t.tag === "nadi-shodhana" ? " · Nadi Shodhana workshop" : t.tag === "sessions" ? " · Live yoga classes" : ""}</span></div></div>
       </div>
     ))}
 

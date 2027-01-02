@@ -85,7 +85,7 @@ let count = 0;
       <div class="tstrip">
         {teachers.map((t) => (
           <a class="tchip" href={`/teachers/#${t.id}`}>
-            {t.photo ? <img src={t.photo} alt="" /> : <span class="ph"><img src="/assets/brand/emblem-128.png" alt="" /></span>}
+            {t.photo ? <img src={t.photo} alt="" width="640" height="800" /> : <span class="ph"><img src="/assets/brand/emblem-128.png" alt="" width="128" height="128" /></span>}
             <b>{t.name.split(' ')[0]}</b>
           </a>
         ))}

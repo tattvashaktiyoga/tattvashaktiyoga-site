@@ -19,8 +19,8 @@ const schema = personSchemas(teachers, SITE);
       <article class="tcardx" id={t.id}>
         <div class="tphoto">
           {t.photo
-            ? <img src={t.photo} alt={`${t.name}`} loading="lazy" />
-            : <div class="tph" aria-hidden="true"><img src="/assets/brand/emblem-256.png" alt="" /><span>Photo coming soon</span></div>}
+            ? <img src={t.photo} alt={`${t.name}`} width="640" height="800" loading="lazy" />
+            : <div class="tph" aria-hidden="true"><img src="/assets/brand/emblem-256.png" alt="" width="256" height="256" /><span>Photo coming soon</span></div>}
         </div>
         <div class="tbody">
           <h2>{t.name}</h2>

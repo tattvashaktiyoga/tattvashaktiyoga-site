@@ -145,7 +145,7 @@ const eventsUrl = site.eventsCsvUrl || '';
       <div class="tstrip">
         {teachers.map((t) => (
           <a class="tchip" href={`/teachers/#${t.id}`}>
-            {t.photo ? <img src={t.photo} alt="" loading="lazy" /> : <span class="ph"><img src="/assets/brand/emblem-128.png" alt="" /></span>}
+            {t.photo ? <img src={t.photo} alt="" width="640" height="800" loading="lazy" /> : <span class="ph"><img src="/assets/brand/emblem-128.png" alt="" width="128" height="128" /></span>}
             <b>{t.name.split(' ')[0]}</b>
           </a>
         ))}
@@ -166,7 +166,7 @@ const eventsUrl = site.eventsCsvUrl || '';
             {homeTestimonials.map((t) => (
               <div class="tcard">
                 <div class="q short">“{short(t)}”</div>
-                <div class="who">{t.photo ? (<img src={t.photo} alt={t.name} />) : (<span class="avatar" aria-hidden="true">{t.name.charAt(0)}</span>)}<div><b>{t.name}</b><span>{t.place}{t.tag === "nadi-shodhana" ? " · Nadi Shodhana workshop" : t.tag === "sessions" ? " · Live yoga classes" : ""}</span></div></div>
+                <div class="who">{t.photo ? (<img src={t.photo} alt={t.name} width="420" height="420" />) : (<span class="avatar" aria-hidden="true">{t.name.charAt(0)}</span>)}<div><b>{t.name}</b><span>{t.place}{t.tag === "nadi-shodhana" ? " · Nadi Shodhana workshop" : t.tag === "sessions" ? " · Live yoga classes" : ""}</span></div></div>
               </div>
             ))}
           </div>
