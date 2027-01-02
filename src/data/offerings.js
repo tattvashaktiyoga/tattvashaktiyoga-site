@@ -1,6 +1,6 @@
 // Offerings of Tattva Shakti Yoga. Source: "Offerings Framework" Claude Doc (Dec 2026).
 // Prices are the doc's suggested prices: change them here only. inr / usd as numbers; null = FREE.
-// USD rule: about 1.5 x INR at ~Rs 88/$; Rs 1,100 items stay at $15.
+// USD rule (2 Jan 2027, Ashish): $ ≈ ₹ ÷ 36.5, rounded (₹1,100 = $30, ₹2,000 = $55, ₹499 = $14, ₹1,500 = $40, ₹5,000 = $135, ₹9,000 = $245).
 // Exception (27 Dec 2026, Ashish): Pancha Tattva Yoga plans in USD are $30 a month, $82 quarterly, $150 half-yearly, $275 yearly (same savings as INR). Yearly ₹9,999 / $275 added 1 Jan 2027.
 
 export const promise = [
@@ -48,7 +48,7 @@ export const workshops = [
   { slug: "yoga-nidra", later: true, name: "Yoga Nidra", len: "45 min", inr: null, usd: null, often: "Monthly", what: "Guided yogic sleep for deep rest and a quieter mind.", next: "Leads to the Pancha Tattva Yoga Nidra and the Stress Relief course.", href: "/workshops/yoga-nidra/" },
   { slug: "women-wellness-awareness", later: true, name: "Women Wellness Awareness", len: "1 hr", inr: null, usd: null, often: "Every 2 months", what: "Awareness of women's health through the stages of life, with gentle practices.", next: "Leads to the Women Wellness course.", href: "/workshops/women-wellness-awareness/" },
   { slug: "stress-relief-intro", name: "Stress Relief · FREE intro", len: "About 1 hr", inr: null, usd: null, often: "New dates on the calendar", what: "How stress starts in the mind and shows in the breath and body, with three simple practices to calm it.", next: "Leads to the Stress Relief course.", href: "/workshops/stress-relief-intro/" },
-  { slug: "pancha-mahabhuta-shakti-kriya", page: "/pancha-mahabhuta-shakti-kriya/", name: "Pancha Mahabhuta Shakti Kriya", len: "2 × 2 hrs, one weekend", inr: 1100, usd: 15, often: "Monthly", what: "Practices to balance the five elements, earth, water, fire, air and space, in body and mind.", next: "Open to all; leads to Tattva Shakti Vigyaan with the Masters, 1:1 guidance and retreats.", href: "/register/pancha-mahabhuta-shakti-kriya/" }
+  { slug: "pancha-mahabhuta-shakti-kriya", page: "/pancha-mahabhuta-shakti-kriya/", name: "Pancha Mahabhuta Shakti Kriya", len: "2 × 2 hrs, one weekend", inr: 1100, usd: 30, often: "Monthly", what: "Practices to balance the five elements, earth, water, fire, air and space, in body and mind.", next: "Open to all; leads to Tattva Shakti Vigyaan with the Masters, 1:1 guidance and retreats.", href: "/register/pancha-mahabhuta-shakti-kriya/" }
 ];
 
 // Special sessions (intro shown above them on the Offerings page)
@@ -61,16 +61,16 @@ export const specials = [
 // page = its own info page, where one exists · slug = the registration page /register/<slug>/ (Nadi Shodhana keeps /nadi-shodhana/register/)
 export const courses = [
   { slug: "pranayama-and-chanting", href: "/courses/pranayama-and-chanting/", name: "Pranayama and Chanting", len: "6 weeks", sched: "Mon · Wed · Fri, 7:15–7:55 AM IST", ctLabel: "7:15–7:55 AM IST", tz: "Asia/Kolkata", h: 7, m: 15, inr: 2000, usd: 55, alt: "", who: "Only for those who have learnt Nadi Shodhana with us" },
-  { slug: "pancha-tattva-yoga-intermediate", href: "/courses/pancha-tattva-yoga-intermediate/", name: "Pancha Tattva Yoga (Intermediate)", len: "2 months", sched: "Weekends", inr: 2000, usd: 27, alt: "or ₹1,100 / $15 a month", who: "Open: the next step after Pancha Tattva Yoga (Basic), leading to Pancha Mahabhuta Shakti Kriya and Tattva Shakti Vigyaan" },
-  { slug: "women-wellness", later: true, href: "/courses/women-wellness/", name: "Women Wellness", len: "1 month", sched: "Weekends", inr: 1100, usd: 15, alt: "", who: "Women, after the FREE awareness workshop" },
-  { slug: "stress-relief", href: "/courses/stress-relief/", name: "Stress Relief", len: "1 month", sched: "Weekends", inr: 1100, usd: 15, alt: "", who: "Open to all" },
-  { slug: "pancha-tattva-yoga-nidra", later: true, href: "/courses/pancha-tattva-yoga-nidra/", name: "Pancha Tattva Yoga Nidra", len: "4 sessions of 45 min", sched: "Weekends", inr: 499, usd: 8, alt: "", who: "Open to all" }
+  { slug: "pancha-tattva-yoga-intermediate", href: "/courses/pancha-tattva-yoga-intermediate/", name: "Pancha Tattva Yoga (Intermediate)", len: "2 months", sched: "Weekends", inr: 2000, usd: 55, alt: "or ₹1,100 / $30 a month", who: "Open: the next step after Pancha Tattva Yoga (Basic), leading to Pancha Mahabhuta Shakti Kriya and Tattva Shakti Vigyaan" },
+  { slug: "women-wellness", later: true, href: "/courses/women-wellness/", name: "Women Wellness", len: "1 month", sched: "Weekends", inr: 1100, usd: 30, alt: "", who: "Women, after the FREE awareness workshop" },
+  { slug: "stress-relief", href: "/courses/stress-relief/", name: "Stress Relief", len: "1 month", sched: "Weekends", inr: 1100, usd: 30, alt: "", who: "Open to all" },
+  { slug: "pancha-tattva-yoga-nidra", later: true, href: "/courses/pancha-tattva-yoga-nidra/", name: "Pancha Tattva Yoga Nidra", len: "4 sessions of 45 min", sched: "Weekends", inr: 499, usd: 14, alt: "", who: "Open to all" }
 ];
 
 export const personal = [
-  { name: "Consultation", what: "60 min: health history, goals and a first practice plan", inr: 1500, usd: 25 },
-  { name: "Guided practice", what: "4 × 60 min over a month, with a written practice plan", inr: 5000, usd: 85 },
-  { name: "Yoga therapy", what: "8 × 60 min over 6–8 weeks, plan adjusted each week, WhatsApp check-ins", inr: 9000, usd: 150 }
+  { name: "Consultation", what: "60 min: health history, goals and a first practice plan", inr: 1500, usd: 40 },
+  { name: "Guided practice", what: "4 × 60 min over a month, with a written practice plan", inr: 5000, usd: 135 },
+  { name: "Yoga therapy", what: "8 × 60 min over 6–8 weeks, plan adjusted each week, WhatsApp check-ins", inr: 9000, usd: 245 }
 ];
 
 export const retreats = [
